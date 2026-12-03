@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS वॉल्यूम और म्यूट: ग्रुप, स्पीकर, रिसीवर - AVR Maestro</title>
+<meta name="description" content="ग्रुप वॉल्यूम, हर स्पीकर के लिए एक स्लाइडर, और HEOS सक्षम रिसीवर का अपना प्लेयर HEOS वॉल्यूम लिखना क्यों स्वीकार नहीं करता जबकि स्टैंडअलोन प्लेयर वॉल्यूम और म्यूट रखते हैं।" />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="hi_IN" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOS वॉल्यूम और म्यूट: ग्रुप, स्पीकर, रिसीवर - AVR Maestro" />
+<meta property="og:description" content="ग्रुप वॉल्यूम, हर स्पीकर के लिए एक स्लाइडर, और HEOS सक्षम रिसीवर का अपना प्लेयर HEOS वॉल्यूम लिखना क्यों स्वीकार नहीं करता जबकि स्टैंडअलोन प्लेयर वॉल्यूम और म्यूट रखते हैं।" />
+<meta property="og:url" content="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS वॉल्यूम और म्यूट: ग्रुप, स्पीकर, रिसीवर - AVR Maestro" />
+<meta name="twitter:description" content="ग्रुप वॉल्यूम, हर स्पीकर के लिए एक स्लाइडर, और HEOS सक्षम रिसीवर का अपना प्लेयर HEOS वॉल्यूम लिखना क्यों स्वीकार नहीं करता जबकि स्टैंडअलोन प्लेयर वॉल्यूम और म्यूट रखते हैं।" />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro एक स्वतंत्र ऐप है, जो आपके लोकल नेटवर्क पर Denon और Marantz AV रिसीवर को कंट्रोल करता है।",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "hi"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOS वॉल्यूम और म्यूट: ग्रुप, स्पीकर और रिसीवर",
+      "description": "ग्रुप वॉल्यूम, हर स्पीकर के लिए एक स्लाइडर, और HEOS सक्षम रिसीवर का अपना प्लेयर HEOS वॉल्यूम लिखना क्यों स्वीकार नहीं करता जबकि स्टैंडअलोन प्लेयर वॉल्यूम और म्यूट रखते हैं।",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "hi"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "मेरे रिसीवर के अपने प्लेयर के लिए HEOS वॉल्यूम स्लाइडर क्यों नहीं है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "मल्टी-ज़ोन रिसीवर पर उसके अपने प्लेयर का HEOS वॉल्यूम सबसे तेज़ ज़ोन रिपोर्ट करता है और एक लिखना हर ज़ोन को खिसका देता है। AVR Maestro इसकी जगह रिसीवर का अपना वॉल्यूम इस्तेमाल करता है, ताकि एक ज़ोन कभी दूसरों को न हिलाए।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या स्टैंडअलोन HEOS स्पीकर वॉल्यूम और म्यूट रखते हैं?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "हां, जहां प्लेयर उनका जवाब देता है। वे ट्रांसपोर्ट बार, अभी चल रहा कार्ड और, म्यूट के लिए, Multi-Room विजेट पर दिखते हैं।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ग्रुप में दो रूम को कैसे बैलेंस करूं?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ग्रुप कार्ड पर स्पीकर की आवाज़ पर टैप करें और हर सदस्य का स्लाइडर चलाएं। बड़ा स्लाइडर सभी को एक साथ चलाता है।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "क्या ज़ोन स्लाइडर मुख्य ज़ोन को बदलता है?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "नहीं। रूम में ज़ोन का अपना वॉल्यूम स्लाइडर होता है जो केवल उसी ज़ोन को बदलता है।"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "होम",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "उपयोगकर्ता गाइड",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "मल्टी-रूम",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "वॉल्यूम और म्यूट",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">सामग्री पर जाएँ</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/hi/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="मेन्यू" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="गाइड में खोजें..." data-i18n-empty="कोई परिणाम नहीं मिला:" data-i18n-language="भाषा">
+      <a href="/hi/">होम</a>
+      <a href="/hi/guide/">उपयोगकर्ता गाइड</a>
+      <a href="/hi/receivers/">रिसीवर</a>
+      <a href="/hi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/hi/best-denon-marantz-app/">बदलाव क्यों करें</a>
+      <a href="/hi/#top" class="cta">डाउनलोड करें</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/hi/">होम</a> &rsaquo; <a href="/hi/guide/">यूज़र गाइड</a> &rsaquo; <a href="/hi/guide/multi-room/">Multi-Room</a> &rsaquo; वॉल्यूम और म्यूट</div>
+      <div class="eyebrow">वॉल्यूम और म्यूट</div>
+      <h1>HEOS <span class="g">वॉल्यूम</span> और म्यूट, ग्रुप दर ग्रुप</h1>
+      <p>ग्रुप का एक वॉल्यूम स्लाइडर होता है और हर स्पीकर का अपना। स्टैंडअलोन HEOS प्लेयर वॉल्यूम और म्यूट रखता है। HEOS सक्षम रिसीवर का अपना प्लेयर HEOS वॉल्यूम लिखना स्वीकार नहीं करता, क्योंकि मल्टी-ज़ोन रिसीवर पर वह हर ज़ोन को हिला देगा।</p>
+    </div>
+    <div class="hero-shot"><img alt="खुले हुए स्पीकर वॉल्यूम, हर सदस्य के लिए एक स्लाइडर और म्यूट बटन" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">समूह</div>
+      <h2>एक ग्रुप वॉल्यूम, हर स्पीकर के लिए एक स्लाइडर</h2>
+    </div>
+    <ul class="plain">
+      <li>ग्रुप कार्ड का बड़ा स्लाइडर <b>ग्रुप वॉल्यूम</b> है। उसे चलाएं और हर सदस्य एक साथ चलता है।</li>
+      <li>हर सदस्य के लिए अपने म्यूट के साथ एक स्लाइडर पाने के लिए <b>स्पीकर की आवाज़</b> पर टैप करें। इससे शांत रूम को तेज़ रूम के साथ बैलेंस करें।</li>
+      <li>म्यूट किया गया स्पीकर <b>अनम्यूट</b> दिखाता है और 0% पढ़ता है।</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="खुले हुए स्पीकर वॉल्यूम, हर सदस्य के लिए एक स्लाइडर और म्यूट बटन" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">स्टैंडअलोन प्लेयर</div>
+      <h2>HEOS स्ट्रीमिंग प्लेयर पर वॉल्यूम और म्यूट</h2>
+    </div>
+    <ul class="plain">
+      <li>स्टैंडअलोन HEOS प्लेयर, जब वह जवाब देता है, ट्रांसपोर्ट बार और अभी चल रहा कार्ड पर वॉल्यूम और म्यूट दिखाता है, और Multi-Room विजेट पर म्यूट।</li>
+      <li>कंट्रोल दिखता है या नहीं, यह प्लेयर पर चलाई गई जांच से तय होता है: जवाब मिला तो दिखता है, अस्वीकार हुआ तो छिपता है, नहीं पढ़ा जा सका तो अज्ञात रहता है।</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">रिसीवर</div>
+      <h2>रिसीवर का अपना प्लेयर HEOS वॉल्यूम क्यों नहीं लेता</h2>
+    </div>
+    <ul class="plain">
+      <li>Marantz Cinema 30 पर मापा गया: रिसीवर के अपने प्लेयर का HEOS वॉल्यूम सबसे तेज़ ज़ोन रिपोर्ट करता है, और HEOS वॉल्यूम लिखना मुख्य ज़ोन, Zone 2 और Zone 3 को उसी कदम से खिसका देता है।</li>
+      <li>इसलिए AVR Maestro रिसीवर के अपने प्लेयर के लिए HEOS वॉल्यूम और म्यूट छिपाता और अस्वीकार करता है। वॉल्यूम रिसीवर के ज़रिए ही जाता है, जैसा <a href="/hi/guide/volume/">वॉल्यूम कंट्रोल</a> पेज पर है, और ज़ोन स्लाइडर केवल उसी ज़ोन को बदलता है।</li>
+      <li>स्टैंडअलोन प्लेयर पर कोई असर नहीं पड़ता, और टोन शीट बनी रहती है। <a href="/hi/guide/multi-room/native-tone/">टोन कंट्रोल</a> देखें।</li>
+      <li>एक ज्ञात कमी: जो रिसीवर उस IP पते से अलग पते से जुड़ा है जिसके तहत वह खुद को सूचीबद्ध करता है, वह रिसीवर का अपना प्लेयर नहीं पहचाना जाता।</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">आम सवाल</div>
+      <h2>वॉल्यूम के अक्सर पूछे जाने वाले सवाल</h2>
+    </div>
+    <details open><summary>मेरे रिसीवर के अपने प्लेयर के लिए HEOS वॉल्यूम स्लाइडर क्यों नहीं है?</summary><div class="body">मल्टी-ज़ोन रिसीवर पर उसके अपने प्लेयर का HEOS वॉल्यूम सबसे तेज़ ज़ोन रिपोर्ट करता है और एक लिखना हर ज़ोन को खिसका देता है। AVR Maestro इसकी जगह रिसीवर का अपना वॉल्यूम इस्तेमाल करता है, ताकि एक ज़ोन कभी दूसरों को न हिलाए।</div></details>
+    <details><summary>क्या स्टैंडअलोन HEOS स्पीकर वॉल्यूम और म्यूट रखते हैं?</summary><div class="body">हां, जहां प्लेयर उनका जवाब देता है। वे ट्रांसपोर्ट बार, अभी चल रहा कार्ड और, म्यूट के लिए, Multi-Room विजेट पर दिखते हैं।</div></details>
+    <details><summary>ग्रुप में दो रूम को कैसे बैलेंस करूं?</summary><div class="body">ग्रुप कार्ड पर स्पीकर की आवाज़ पर टैप करें और हर सदस्य का स्लाइडर चलाएं। बड़ा स्लाइडर सभी को एक साथ चलाता है।</div></details>
+    <details><summary>क्या ज़ोन स्लाइडर मुख्य ज़ोन को बदलता है?</summary><div class="body">नहीं। रूम में ज़ोन का अपना वॉल्यूम स्लाइडर होता है जो केवल उसी ज़ोन को बदलता है।</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">और पढ़ें</div>
+      <h2>संबंधित गाइड</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/hi/guide/multi-room/">मल्टी-रूम</a></h3><p>Multi-Room स्क्रीन का हर हिस्सा: ग्रुप, रूम, म्यूज़िक, खोज और कतार।</p></div>
+      <div class="gcard"><h3><a href="/hi/guide/volume/">वॉल्यूम कंट्रोल</a></h3><p>रिसीवर वॉल्यूम, म्यूट, सीमाएं और लेवल डिस्प्ले।</p></div>
+      <div class="gcard"><h3><a href="/hi/heos-compatible-denon-marantz-app/">HEOS सक्षम रिसीवर के साथ काम करता है</a></h3><p>AVR Maestro HEOS सक्षम Denon और Marantz रिसीवर के साथ क्या करता है, और HEOS ऐप के लिए क्या छोड़ता है।</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">गाइड के और हिस्से</div>
+      <h2>AVR Maestro की अन्य गाइड</h2>
+    </div>
+    <p class="lead"><a href="/hi/guide/getting-started/">शुरुआत करें</a> &middot; <a href="/hi/guide/receivers/">रिसीवर प्रबंधित करें</a> &middot; <a href="/hi/guide/navigation/">ऐप में नेविगेशन</a> &middot; <a href="/hi/guide/search/">खोज</a> &middot; <a href="/hi/guide/home/">होम स्क्रीन</a> &middot; <a href="/hi/guide/volume/">वॉल्यूम नियंत्रण</a> &middot; <a href="/hi/guide/remote/">रिमोट</a> &middot; <a href="/hi/guide/multi-zone/">ज़ोन</a> &middot; <a href="/hi/guide/multi-room/">मल्टी-रूम</a> &middot; <a href="/hi/guide/now-playing/">अभी चल रहा</a> &middot; <a href="/hi/guide/scenes/">सीन</a> &middot; <a href="/hi/guide/sound/">साउंड</a> &middot; <a href="/hi/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/hi/guide/speakers/">स्पीकर</a> &middot; <a href="/hi/guide/locked-controls/">कंट्रोल लॉक क्यों है</a> &middot; <a href="/hi/guide/settings/">सेटिंग्स</a> &middot; <a href="/hi/guide/widgets/">विजेट</a> &middot; <a href="/hi/guide/custom-icons/">कस्टम आइकन</a> &middot; <a href="/hi/guide/on-screen-display/">ऑन-स्क्रीन डिस्प्ले</a> &middot; <a href="/hi/guide/languages/">भाषाएं</a> &middot; <a href="/hi/guide/assistant/">असिस्टेंट</a> &middot; <a href="/hi/guide/home-automation/">होम ऑटोमेशन</a> &middot; <a href="/hi/guide/home-assistant-dashboard/">Home Assistant डैशबोर्ड</a> &middot; <a href="/hi/guide/backup/">बैकअप और रीस्टोर</a> &middot; <a href="/hi/guide/glossary/">शब्दावली</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>अपने फ़ोन से हर रूम बैलेंस करें</h2>
+    <p class="lead" style="margin:0 auto 24px">एक बार की खरीदारी, कोई विज्ञापन नहीं, कोई सब्सक्रिप्शन नहीं। एक मिनट से भी कम में कनेक्ट करें।</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Google Play पर पाएँ" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="App Store से डाउनलोड करें" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Mac App Store से डाउनलोड करें" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Microsoft Store पर पाएँ" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/hi/guide/">पूरी यूज़र गाइड पर वापस जाएँ &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/hi/">होम</a>
+      <a href="/hi/guide/">उपयोगकर्ता गाइड</a>
+      <a href="/hi/guide/getting-started/">शुरुआत करें</a>
+      <a href="/hi/receivers/">रिसीवर</a>
+      <a href="/hi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/hi/audyssey-vs-dirac/">Audyssey बनाम Dirac</a>
+      <a href="/hi/best-denon-marantz-app/">बदलाव क्यों करें</a>
+      <a href="/hi/help/">सहायता</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">गोपनीयता नीति</a>
+      <a href="https://www.miyarahub.com/terms.html">उपयोग की शर्तें</a>
+    </div>
+    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC का एक स्वतंत्र ऐप है और इसका Denon, Marantz, HEOS, Sound United, Masimo Corporation या इस पेज पर नामित किसी अन्य कंपनी से कोई संबंध या अनुमोदन नहीं है। HEOS अपने स्वामी का ट्रेडमार्क है। Denon, Marantz, HEOS, Audyssey और Dirac Live अपने-अपने स्वामियों के ट्रेडमार्क हैं, जिनका यहां उपयोग केवल यह बताने के लिए है कि AVR Maestro किन प्रोडक्ट के साथ काम करता है।</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

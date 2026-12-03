@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hu" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Mély, magas és balansz HEOS hangszórókhoz - AVR Maestro</title>
+<meta name="description" content="Állítsa be a mély és magas hangot, a mélysugárzót, a balanszt és a hangmódot a HEOS streamelő lejátszókon az AVR Maestro Hang lapján. Csak akkor jelenik meg, ha a lejátszó válaszol." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="hu_HU" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Mély, magas és balansz HEOS hangszórókhoz - AVR Maestro" />
+<meta property="og:description" content="Állítsa be a mély és magas hangot, a mélysugárzót, a balanszt és a hangmódot a HEOS streamelő lejátszókon az AVR Maestro Hang lapján. Csak akkor jelenik meg, ha a lejátszó válaszol." />
+<meta property="og:url" content="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mély, magas és balansz HEOS hangszórókhoz - AVR Maestro" />
+<meta name="twitter:description" content="Állítsa be a mély és magas hangot, a mélysugárzót, a balanszt és a hangmódot a HEOS streamelő lejátszókon az AVR Maestro Hang lapján. Csak akkor jelenik meg, ha a lejátszó válaszol." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "Az AVR Maestro egy független alkalmazás Denon és Marantz AV-erősítők vezérlésére a helyi hálózaton keresztül.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "hu"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#article",
+      "headline": "Mély, magas, mélysugárzó és balansz HEOS streamelő lejátszókon",
+      "description": "Állítsa be a mély és magas hangot, a mélysugárzót, a balanszt és a hangmódot a HEOS streamelő lejátszókon az AVR Maestro Hang lapján. Csak akkor jelenik meg, ha a lejátszó válaszol.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-screen.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/native-tone/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "hu"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Mely HEOS lejátszókhoz kapok mély és magas szabályzót az AVR Maestro alkalmazásban?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Azokhoz a lejátszókhoz, amelyek válaszolnak a hangszínszabályzóra. Az alkalmazás egyszer megkérdezi a lejátszót, amint a kapcsolat készen áll, és a Hang lapot csak azokhoz mutatja, amelyekre választ kap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miért mutat a lejátszóm mély és magas szabályzót, de balanszot nem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minden csúszka csak akkor jelenik meg, ha a lejátszó jelenti. Az ismeretlen tartományú szabályzó rejtve marad, nem találgat az alkalmazás."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hol állíthatom be a mély és magas hangot magán a vevőkészüléken?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Hang oldalon, a Hangszín alatt. Akkor működnek, ha a Hangszínszabályzó be van kapcsolva, a Dynamic EQ pedig ki."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Megmarad a módosítás?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Az alkalmazás beírja az értéket, majd visszaolvassa. Amit a csúszkán lát, azt jelenti a lejátszó."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#howto",
+  "name": "Hogyan állítsa be a mély és magas hangot egy HEOS streamelő lejátszón az AVR Maestro alkalmazásban",
+  "description": "Nyissa meg a Hang lapot egy hangszínszabályzót támogató HEOS lejátszón, és módosítsa a mély, magas, mélysugárzó vagy balansz értékét.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Válassza ki a lejátszót",
+      "text": "Nyissa meg a lejátszót a Multi-Room képernyőn vagy a most játszott kártyáján."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Nyissa meg a Hang lapot",
+      "text": "Koppintson a hangerősor melletti hangolás gombra."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Mozgassa a csúszkákat",
+      "text": "Húzza a Mély, Magas, Mélysugárzó vagy Balansz csúszkát, vagy válasszon hangmódot. Az alkalmazás visszaolvassa az értéket a megerősítéshez."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kezdőlap",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Felhasználói útmutató",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Mély, magas és balansz",
+      "item": "https://avrmaestro.com/guide/multi-room/native-tone/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ugrás a tartalomhoz</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/hu/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Menü" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Keresés az útmutatóban..." data-i18n-empty="Nincs találat erre:" data-i18n-language="Nyelv">
+      <a href="/hu/">Kezdőlap</a>
+      <a href="/hu/guide/">Felhasználói útmutató</a>
+      <a href="/hu/receivers/">Készülékek</a>
+      <a href="/hu/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/hu/best-denon-marantz-app/">Miért érdemes váltani</a>
+      <a href="/hu/#top" class="cta">Letöltés</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/hu/">Kezdőlap</a> &rsaquo; <a href="/hu/guide/">Felhasználói útmutató</a> &rsaquo; <a href="/hu/guide/multi-room/">Multi-Room</a> &rsaquo; Mély, magas és balansz</div>
+      <div class="eyebrow">Natív hangszín</div>
+      <h1>Natív <span class="g">hangszín</span>-szabályzók HEOS streamelő lejátszókhoz</h1>
+      <p>Azok a HEOS streamelő lejátszók, amelyek válaszolnak a hangszínszabályzóra, Hang lapot kapnak az AVR Maestro alkalmazásban Mély, Magas, Mélysugárzó és Balansz csúszkával, valamint hangmód-választóval. Minden tartomány magától a lejátszótól származik, és a lejátszó által nem kínált szabályzó egyszerűen nem jelenik meg.</p>
+    </div>
+  </div>
+</div>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Megnyitás</div>
+      <h2>Hol található a Hang lap</h2>
+    </div>
+    <ul class="plain">
+      <li>A válaszoló HEOS lejátszón a hangolás gomb a hangerősor mellett található a lejátszássávon és a most játszott kártyán. Koppintson rá a <b>Hang</b> lap megnyitásához.</li>
+      <li>A lap tartalmazhat <b>Mély</b>, <b>Magas</b>, <b>Mélysugárzó</b> és <b>Balansz</b> csúszkát, valamint <b>hangmód</b>-választót. Mindegyik csak akkor jelenik meg, ha a lejátszó jelenti.</li>
+    </ul>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Hogyan marad őszinte</div>
+      <h2>A tartományok és a visszaírás a lejátszótól jön</h2>
+    </div>
+    <ul class="plain">
+      <li>Minden csúszka tartományát a lejátszó saját szolgáltatásleírásából olvassa be az alkalmazás, soha nem írják be kézzel.</li>
+      <li>Minden módosítást az érték visszaolvasása erősít meg. Ha a lejátszó nem tartja meg, az alkalmazás azt mutatja, amit a lejátszó ténylegesen tárol.</li>
+      <li>Az ismeretlen tartományú szabályzó rejtve marad, ahelyett hogy olyan értéket kínálna, amelyet a lejátszó nem érhet el, és a lejátszó által fel nem sorolt hangmódot az alkalmazás soha nem kínálja.</li>
+      <li>Az alkalmazás azt vizsgálja, mire válaszol a lejátszó, miután a kapcsolat készen áll, lejátszónként egy választ tart meg, és csak annak a lejátszónak mutatja, amelyhez tartozik.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Készülékek</div>
+      <h2>Hangszín magán a vevőkészüléken</h2>
+    </div>
+    <ul class="plain">
+      <li>A vevőkészülék saját Mély és Magas beállítása a Hang oldalon található, nem itt. Csak akkor jutnak el a vevőkészülékhez, ha a Hangszínszabályzó be van kapcsolva, a Dynamic EQ pedig átveszi a hangszínszabályzók szerepét. Lásd <a href="/hu/guide/sound/">a Hang útmutatót</a>.</li>
+      <li>A vevőkészülék saját HEOS lejátszója soha nem fogad HEOS hangerő- vagy némításírást. Az okot a <a href="/hu/guide/multi-room/volume/">Hangerő és némítás</a> részben találja.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gyakori kérdések</div>
+      <h2>Hangszín GYIK</h2>
+    </div>
+    <details open><summary>Mely HEOS lejátszókhoz kapok mély és magas szabályzót az AVR Maestro alkalmazásban?</summary><div class="body">Azokhoz a lejátszókhoz, amelyek válaszolnak a hangszínszabályzóra. Az alkalmazás egyszer megkérdezi a lejátszót, amint a kapcsolat készen áll, és a Hang lapot csak azokhoz mutatja, amelyekre választ kap.</div></details>
+    <details><summary>Miért mutat a lejátszóm mély és magas szabályzót, de balanszot nem?</summary><div class="body">Minden csúszka csak akkor jelenik meg, ha a lejátszó jelenti. Az ismeretlen tartományú szabályzó rejtve marad, nem találgat az alkalmazás.</div></details>
+    <details><summary>Hol állíthatom be a mély és magas hangot magán a vevőkészüléken?</summary><div class="body">A Hang oldalon, a Hangszín alatt. Akkor működnek, ha a Hangszínszabályzó be van kapcsolva, a Dynamic EQ pedig ki.</div></details>
+    <details><summary>Megmarad a módosítás?</summary><div class="body">Az alkalmazás beírja az értéket, majd visszaolvassa. Amit a csúszkán lát, azt jelenti a lejátszó.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Olvasson tovább</div>
+      <h2>Kapcsolódó útmutatók</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/hu/guide/multi-room/">Multi-Room</a></h3><p>A Multi-Room képernyő minden része: csoportok, szobák, zene, keresés és a várólista.</p></div>
+      <div class="gcard"><h3><a href="/hu/guide/sound/">Hangzás</a></h3><p>Audyssey, Dirac Live, Dynamic EQ, hangszín és a vevőkészülék minden hangoldala.</p></div>
+      <div class="gcard"><h3><a href="/hu/heos-compatible-denon-marantz-app/">HEOS funkciós vevőkészülékekkel működik</a></h3><p>Mit tesz az AVR Maestro alkalmazás a HEOS funkciós Denon és Marantz vevőkészülékekkel, és mit hagy a HEOS alkalmazásra.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Az útmutató további részei</div>
+      <h2>További AVR Maestro útmutatók</h2>
+    </div>
+    <p class="lead"><a href="/hu/guide/getting-started/">Első lépések</a> &middot; <a href="/hu/guide/receivers/">Készülékek kezelése</a> &middot; <a href="/hu/guide/navigation/">Navigálás az appban</a> &middot; <a href="/hu/guide/search/">Keresés</a> &middot; <a href="/hu/guide/home/">Kezdőképernyő</a> &middot; <a href="/hu/guide/volume/">Hangerő-vezérlők</a> &middot; <a href="/hu/guide/remote/">Távvezérlő</a> &middot; <a href="/hu/guide/multi-zone/">Zónák</a> &middot; <a href="/hu/guide/multi-room/">Multi-Room</a> &middot; <a href="/hu/guide/now-playing/">Most játszott média</a> &middot; <a href="/hu/guide/scenes/">Jelenetek</a> &middot; <a href="/hu/guide/sound/">Hang</a> &middot; <a href="/hu/guide/graphic-eq/">Grafikus EQ</a> &middot; <a href="/hu/guide/speakers/">Hangszórók</a> &middot; <a href="/hu/guide/locked-controls/">Miért zárolt egy vezérlő</a> &middot; <a href="/hu/guide/settings/">Beállítások</a> &middot; <a href="/hu/guide/widgets/">Modulok</a> &middot; <a href="/hu/guide/custom-icons/">Egyéni ikonok</a> &middot; <a href="/hu/guide/on-screen-display/">Képernyőkijelzés (OSD)</a> &middot; <a href="/hu/guide/languages/">Nyelvek</a> &middot; <a href="/hu/guide/assistant/">Az asszisztens</a> &middot; <a href="/hu/guide/home-automation/">Otthon-automatizálás</a> &middot; <a href="/hu/guide/home-assistant-dashboard/">Home Assistant irányítópult</a> &middot; <a href="/hu/guide/backup/">Mentés és visszaállítás</a> &middot; <a href="/hu/guide/glossary/">Szójegyzék</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Hangolja be minden hangszóróját a telefonjáról</h2>
+    <p class="lead" style="margin:0 auto 24px">Egyszeri vásárlás, hirdetések és előfizetés nélkül. Csatlakozás egy percen belül.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone"><img alt="Töltse le a Google Playről" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Letöltés az App Store-ból" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Letöltés a Mac App Store-ból" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Töltse le a Microsoft Store-ból" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/hu/guide/">Vissza a teljes Felhasználói útmutatóhoz &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/hu/">Kezdőlap</a>
+      <a href="/hu/guide/">Felhasználói útmutató</a>
+      <a href="/hu/guide/getting-started/">Első lépések</a>
+      <a href="/hu/receivers/">Készülékek</a>
+      <a href="/hu/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/hu/audyssey-vs-dirac/">Audyssey és Dirac</a>
+      <a href="/hu/best-denon-marantz-app/">Miért érdemes váltani</a>
+      <a href="/hu/help/">Súgó</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Adatvédelmi irányelvek</a>
+      <a href="https://www.miyarahub.com/terms.html">Felhasználási feltételek</a>
+    </div>
+    <p class="legal">Az AVR Maestro a MiyaraHub Technologies LLC független alkalmazása, amely nem áll kapcsolatban a Denon, Marantz, HEOS, Sound United, Masimo Corporation vagy az ezen az oldalon említett más vállalatokkal, és azok nem támogatják. A HEOS tulajdonosának védjegye. A Denon, Marantz, HEOS, Audyssey és Dirac Live a megfelelő tulajdonosaik védjegyei, itt kizárólag annak jelölésére használjuk őket, hogy az AVR Maestro mely termékekkel működik.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

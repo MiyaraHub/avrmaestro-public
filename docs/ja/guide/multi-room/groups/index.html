@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOSスピーカーのグループ化と解除 - AVR Maestro</title>
+<meta name="description" content="HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化: 2台以上を選び、リーダーを決め、名前を変更し、グループを解除したりスピーカー1台を外したりまで、すべてAVR Maestroアプリで行えます。" />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/ja/guide/multi-room/groups/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/groups/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/groups/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOSスピーカーのグループ化と解除 - AVR Maestro" />
+<meta property="og:description" content="HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化: 2台以上を選び、リーダーを決め、名前を変更し、グループを解除したりスピーカー1台を外したりまで、すべてAVR Maestroアプリで行えます。" />
+<meta property="og:url" content="https://avrmaestro.com/ja/guide/multi-room/groups/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOSスピーカーのグループ化と解除 - AVR Maestro" />
+<meta name="twitter:description" content="HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化: 2台以上を選び、リーダーを決め、名前を変更し、グループを解除したりスピーカー1台を外したりまで、すべてAVR Maestroアプリで行えます。" />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestroは、ローカルネットワーク経由でDenonとMarantzのAVレシーバーを操作する独立系アプリです。",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/groups/#article",
+      "headline": "HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化・解除する方法",
+      "description": "HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化: 2台以上を選び、リーダーを決め、名前を変更し、グループを解除したりスピーカー1台を外したりまで、すべてAVR Maestroアプリで行えます。",
+      "image": "https://avrmaestro.com/screenshots/multi-room-create-group.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/groups/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "ja"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/groups/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化するには?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マルチルームを開き、「グループを作成」をタップして2台以上のスピーカーにチェックを入れ、リーダーにしたいスピーカーの「リーダー」チップをタップして、「保存」をタップします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スピーカーのグループを解除するには？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マルチルームを開き、グループカードで「グループ解除」をタップします。すべてのメンバーが「グループ未所属」に戻ります。スピーカーを1台だけ外すには、そのスピーカーを長押しして「ここにドロップしてグループから削除」にドロップします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "グループのリーダーは何をしますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "リーダーは、グループの再生元となるスピーカーです。ほかのメンバーはリーダーに追従し、リーダーのキューと再生中の内容がグループのものになります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zone 2やZone 3をグループに加えることはできますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。ゾーンはレシーバーが持つ1つのスピーカーを別の見方で表したものなので、単独でグループ化、キュー登録、参照を行うことはできません。グループに参加できるのはレシーバー全体です。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/groups/#howto",
+  "name": "AVR MaestroアプリでHEOS対応レシーバーのスピーカーをグループ化する方法",
+  "description": "マルチルーム画面でマルチルームグループを作成し、リーダーを選びます。",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "マルチルームを開く",
+      "text": "ホームのカードまたはナビゲーションからマルチルームを開き、「グループを作成」をタップします。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "スピーカーにチェックを入れる",
+      "text": "2台以上のスピーカーにチェックを入れます。チェックするまでは、シートに「2台以上のスピーカーを選んでください」と表示されます。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "リーダーを選ぶ",
+      "text": "グループの再生元にしたいスピーカーの「リーダー」チップをタップします。選ばない場合は、最初にチェックしたスピーカーがリーダーになります。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "保存",
+      "text": "「保存」をタップします。グループが最上部に表示され、グループ全体用の音量スライダーが1本付きます。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ユーザーガイド",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "マルチルーム",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "グループ",
+      "item": "https://avrmaestro.com/guide/multi-room/groups/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/ja/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="メニュー" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="ガイドを検索..." data-i18n-empty="一致する結果がありません:" data-i18n-language="言語">
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/guide/">ユーザーガイド</a>
+      <a href="/ja/receivers/">対応レシーバー</a>
+      <a href="/ja/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ja/best-denon-marantz-app/">乗り換える理由</a>
+      <a href="/ja/#top" class="cta">ダウンロード</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; <a href="/ja/guide/multi-room/">マルチルーム</a> &rsaquo; グループ</div>
+      <div class="eyebrow">グループ</div>
+      <h1>HEOS対応レシーバーの<span class="g">スピーカー</span>をグループ化・解除する</h1>
+      <p>グループは、1台のリーダーを元に、複数の部屋で同じ音楽を再生します。AVR Maestroアプリでは、マルチルーム画面で2台以上のスピーカーにチェックを入れ、リーダーを選び、「保存」をタップして作成します。このガイドでは、各手順に加え、グループの解除と、変更に失敗したときの対処を説明します。</p>
+    </div>
+    <div class="hero-shot"><img alt="スピーカー2台にチェックが入り、保存ボタンがある「グループを作成」シート" srcset="/screenshots/multi-room-create-group-662.webp 662w, /screenshots/multi-room-create-group.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-create-group.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="start">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">始める前に</div>
+      <h2>グループとは、そして必要なもの</h2>
+    </div>
+    <ul class="plain">
+      <li><b>グループ</b>とは、同じ音声を一緒に再生する2台以上のスピーカーのことです。<b>リーダー</b>はグループの再生元となるスピーカーで、ほかのスピーカーはそれに追従します。</li>
+      <li>HEOS対応のマルチルームに対応し、<a href="/ja/guide/multi-room/">マルチルーム</a>画面に表示されるレシーバーまたはスピーカーが必要です。表示されない製品は、理由とともに<b>グループ化できません</b>の下に一覧表示されます。</li>
+      <li>レシーバーのすべてのゾーンは、そのレシーバーの1つのスピーカーを共有しているため、グループに参加できるのはレシーバー全体です。Zone 2とZone 3を単独でグループ化することはできません。</li>
+    </ul>
+  </div>
+</section>
+<section id="create">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">作成</div>
+      <h2>4回のタップでグループを作成</h2>
+    </div>
+    <ul class="plain">
+      <li>ホームのカードまたはナビゲーションから<b>マルチルーム</b>を開き、<b>グループを作成</b>をタップします。</li>
+      <li>2台以上のスピーカーにチェックを入れます。チェックするまでは、シートに<i>2台以上のスピーカーを選んでください</i>と表示されます。</li>
+      <li>リーダーにしたいスピーカーの<b>リーダー</b>チップをタップします。選ばない場合は、最初にチェックしたスピーカーがリーダーになります。</li>
+      <li><b>保存</b>をタップします。新しいグループが最上部に表示され、専用の音量スライダーと再生中カードが付きます。</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="スピーカー2台にチェックが入り、保存ボタンがある「グループを作成」シート" srcset="/screenshots/multi-room-create-group-662.webp 662w, /screenshots/multi-room-create-group.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-create-group.webp" width="1324" height="2644" loading="lazy" /></div>
+<div class="hero-shot" style="margin-top:20px"><img alt="リーダーチップがついた、新しい2台構成のグループが最上部に表示されています" srcset="/screenshots/multi-room-new-group-662.webp 662w, /screenshots/multi-room-new-group.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-new-group.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="edit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">編集</div>
+      <h2>メンバー、リーダー、名前の変更</h2>
+    </div>
+    <ul class="plain">
+      <li>グループの<b>グループを編集</b>シートを開くと、メンバーの追加や削除、リーダーの変更ができます。すでに別のグループに入っているスピーカーには<b>別のグループに所属</b>と表示されます。</li>
+      <li>グループカードの鉛筆アイコンをタップすると<b>名前を変更</b>できます。名前が変わるのはこのアプリ内だけで、スピーカー本体は変わりません。</li>
+      <li>再生中のスピーカーは、グループの変更中に停止することがあります。その前にシートで警告が表示されます。</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="既存のグループの「グループを編集」シート" srcset="/screenshots/multi-room-edit-group-662.webp 662w, /screenshots/multi-room-edit-group.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-edit-group.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="ungroup">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">グループ解除</div>
+      <h2>グループを解除する、またはスピーカー1台を外す</h2>
+    </div>
+    <ul class="plain">
+      <li><b>グループ解除</b>を選ぶと、グループがすぐに削除されます。すべてのメンバーが<b>グループに未所属</b>に戻り、アプリに<i>グループを削除しました</i>と表示されます。</li>
+      <li>スピーカー1台だけを外すには、そのチップを長押しして<b>ここにドロップしてグループから削除</b>へドラッグします。</li>
+      <li>スピーカーを長押ししてほかのグループにドロップすると参加でき、ルームにドロップすると移動できます。再生中の場合は、グループが再生している内容に切り替える前にアプリが確認します。<b>このまま参加</b></li>
+    </ul>
+  </div>
+</section>
+<section id="trouble">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">トラブルシューティング</div>
+      <h2>グループの変更に失敗したとき</h2>
+    </div>
+    <ul class="plain">
+      <li>アプリが理由を表示します。その間にグループ一覧が変わった、スピーカーが時間内に応答しなかった、別の変更がまだ実行中、スピーカーが使用中、変更が確認できなかった、のいずれかです。</li>
+      <li>画面でグループを確認し、もう一度お試しください。アプリはグループを読み戻すので、表示されている内容がスピーカーに設定されている内容です。</li>
+      <li>スピーカーがまったく表示されませんか? マルチルーム画面の<b>IPアドレスで接続</b>を使い、ルーターで確認したスピーカーのIPv4アドレスを入力してください。</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">よくある質問</div>
+      <h2>グループ化のFAQ</h2>
+    </div>
+    <details open><summary>HEOS対応のDenon・Marantzレシーバーでスピーカーをグループ化するには?</summary><div class="body">マルチルームを開き、「グループを作成」をタップして2台以上のスピーカーにチェックを入れ、リーダーにしたいスピーカーの「リーダー」チップをタップして、「保存」をタップします。</div></details>
+    <details><summary>スピーカーのグループを解除するには？</summary><div class="body">マルチルームを開き、グループカードで「グループ解除」をタップします。すべてのメンバーが「グループ未所属」に戻ります。スピーカーを1台だけ外すには、そのスピーカーを長押しして「ここにドロップしてグループから削除」にドロップします。</div></details>
+    <details><summary>グループのリーダーは何をしますか？</summary><div class="body">リーダーは、グループの再生元となるスピーカーです。ほかのメンバーはリーダーに追従し、リーダーのキューと再生中の内容がグループのものになります。</div></details>
+    <details><summary>Zone 2やZone 3をグループに加えることはできますか?</summary><div class="body">いいえ。ゾーンはレシーバーが持つ1つのスピーカーを別の見方で表したものなので、単独でグループ化、キュー登録、参照を行うことはできません。グループに参加できるのはレシーバー全体です。</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">続けて読む</div>
+      <h2>関連ガイド</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/ja/guide/multi-room/">マルチルーム</a></h3><p>マルチルーム画面のすべて: グループ、ルーム、音楽、検索、キュー。</p></div>
+      <div class="gcard"><h3><a href="/ja/guide/multi-room/volume/">音量とミュート</a></h3><p>グループ音量、スピーカーごとの音量、そしてレシーバー自身のプレーヤーに関する音量のルール。</p></div>
+      <div class="gcard"><h3><a href="/ja/heos-compatible-denon-marantz-app/">HEOS対応レシーバーで利用可能</a></h3><p>HEOS対応のDenon・MarantzレシーバーでAVR Maestroアプリができること、およびHEOSアプリに任せていること。</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">ガイドをもっと見る</div>
+      <h2>AVR Maestroのその他のガイド</h2>
+    </div>
+    <p class="lead"><a href="/ja/guide/getting-started/">はじめに</a> &middot; <a href="/ja/guide/receivers/">レシーバーを管理</a> &middot; <a href="/ja/guide/navigation/">アプリの操作</a> &middot; <a href="/ja/guide/search/">検索</a> &middot; <a href="/ja/guide/home/">ホーム画面</a> &middot; <a href="/ja/guide/volume/">音量コントロール</a> &middot; <a href="/ja/guide/remote/">リモコン</a> &middot; <a href="/ja/guide/multi-zone/">ゾーン</a> &middot; <a href="/ja/guide/multi-room/">Multi-Room</a> &middot; <a href="/ja/guide/now-playing/">再生中</a> &middot; <a href="/ja/guide/scenes/">シーン</a> &middot; <a href="/ja/guide/sound/">サウンド</a> &middot; <a href="/ja/guide/graphic-eq/">グラフィックEQ</a> &middot; <a href="/ja/guide/speakers/">スピーカー</a> &middot; <a href="/ja/guide/locked-controls/">コントロールがロックされる理由</a> &middot; <a href="/ja/guide/settings/">設定</a> &middot; <a href="/ja/guide/widgets/">ウィジェット</a> &middot; <a href="/ja/guide/custom-icons/">カスタムアイコン</a> &middot; <a href="/ja/guide/on-screen-display/">オンスクリーンディスプレイ</a> &middot; <a href="/ja/guide/languages/">言語</a> &middot; <a href="/ja/guide/assistant/">アシスタント</a> &middot; <a href="/ja/guide/home-automation/">ホームオートメーション</a> &middot; <a href="/ja/guide/home-assistant-dashboard/">Home Assistantダッシュボード</a> &middot; <a href="/ja/guide/backup/">バックアップと復元</a> &middot; <a href="/ja/guide/glossary/">用語集</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>スマートフォンから部屋をグループ化</h2>
+    <p class="lead" style="margin:0 auto 24px">買い切り、広告なし、サブスクリプションなし。1分足らずで接続できます。</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-groups"><img alt="Google Playで手に入れよう" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="App Storeからダウンロード" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Mac App Storeからダウンロード" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Microsoft Storeで入手" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/ja/guide/">ユーザーガイド全体に戻る &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/guide/">ユーザーガイド</a>
+      <a href="/ja/guide/getting-started/">はじめに</a>
+      <a href="/ja/receivers/">対応レシーバー</a>
+      <a href="/ja/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ja/audyssey-vs-dirac/">AudysseyとDirac</a>
+      <a href="/ja/best-denon-marantz-app/">乗り換える理由</a>
+      <a href="/ja/help/">ヘルプ</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-groups">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">プライバシーポリシー</a>
+      <a href="https://www.miyarahub.com/terms.html">利用規約</a>
+    </div>
+    <p class="legal">AVR Maestroアプリは、MiyaraHub Technologies LLCが提供する独立したアプリであり、Denon、Marantz、HEOS、Sound United、Masimo Corporation、およびこのページに記載されているその他の企業とは提携しておらず、これらの企業による承認も受けていません。HEOSはその所有者の商標です。Denon、Marantz、HEOS、AudysseyおよびDirac Liveは、それぞれの所有者の商標であり、ここではAVR Maestroアプリがどの製品に対応しているかを示すためにのみ使用しています。</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

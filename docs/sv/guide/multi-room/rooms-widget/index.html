@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="sv" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Multi-Room-rum och hemwidget - AVR Maestro</title>
+<meta name="description" content="Organisera HEOS-högtalare i rum, gruppera ett helt rum på en gång och fäst en högtalare eller grupp på Multi-Room-widgeten på hemskärmen med volym och ljud av." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/sv/guide/multi-room/rooms-widget/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Multi-Room-rum och hemwidget - AVR Maestro" />
+<meta property="og:description" content="Organisera HEOS-högtalare i rum, gruppera ett helt rum på en gång och fäst en högtalare eller grupp på Multi-Room-widgeten på hemskärmen med volym och ljud av." />
+<meta property="og:url" content="https://avrmaestro.com/sv/guide/multi-room/rooms-widget/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Multi-Room-rum och hemwidget - AVR Maestro" />
+<meta name="twitter:description" content="Organisera HEOS-högtalare i rum, gruppera ett helt rum på en gång och fäst en högtalare eller grupp på Multi-Room-widgeten på hemskärmen med volym och ljud av." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro är en oberoende app för att styra AV-mottagare från Denon och Marantz över ditt lokala nätverk.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "sv"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#article",
+      "headline": "Rum och Multi-Room-widgeten på hemskärmen för HEOS-aktiverade mottagare",
+      "description": "Organisera HEOS-högtalare i rum, gruppera ett helt rum på en gång och fäst en högtalare eller grupp på Multi-Room-widgeten på hemskärmen med volym och ljud av.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-organize.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/rooms-widget/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "sv"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Vad är ett rum i AVR Maestro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ett rum är ett namn du ger en uppsättning högtalare och som sparas i appen. Flytta en högtalare till ett rum från Enhetsalternativ och tryck sedan på Gruppera det här rummet för att gruppera alla på en gång."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ändras namnet på själva högtalaren när jag byter namn på den?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Byt namn på enhet ändrar bara namnet i AVR Maestro, och Använd originalnamn sätter tillbaka högtalarens eget namn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Varför finns det ingen knapp för ljud av på min Multi-Room-widget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Knappen för ljud av visas bara när appen har bekräftat att spelaren svarar på ljud av. En spelare som inte bekräftar det får en widget utan den."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Vad styr Multi-Room-widgeten i ett grupperat rum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Volym och ljud av gäller hela gruppen, inte en enskild högtalare."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#howto",
+  "name": "Så fäster du en HEOS-högtalare eller grupp på Multi-Room-widgeten",
+  "description": "Fäst en högtalare eller grupp så att dess uppspelning och volym finns på hemskärmen.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Öppna Multi-Room",
+      "text": "Öppna skärmen Multi-Room från Hem eller Navigering."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Välj Fäst på startskärmswidgeten",
+      "text": "Öppna högtalarens eller gruppens alternativ och välj Fäst på startskärmswidgeten."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Lägg till widgeten",
+      "text": "Lägg till Multi-Room-widgeten på hemskärmen om du inte redan har gjort det. Den visar den fästa högtalaren eller gruppen."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hem",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Användarguide",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Rum och widget",
+      "item": "https://avrmaestro.com/guide/multi-room/rooms-widget/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/sv/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Meny" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Sök i guiden..." data-i18n-empty="Inga träffar för" data-i18n-language="Språk">
+      <a href="/sv/">Hem</a>
+      <a href="/sv/guide/">Användarguide</a>
+      <a href="/sv/receivers/">Mottagare</a>
+      <a href="/sv/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/sv/best-denon-marantz-app/">Därför byter man</a>
+      <a href="/sv/#top" class="cta">Ladda ner</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; <a href="/sv/guide/multi-room/">Multi-Room</a> &rsaquo; Rum och widget</div>
+      <div class="eyebrow">Rum och widget</div>
+      <h1><span class="g">Rum</span> och Multi-Room-widgeten på hemskärmen</h1>
+      <p>Rum är dina egna namn för var högtalarna står, sparade i AVR Maestro. Lägg högtalare i rum, gruppera ett rum med ett tryck och fäst sedan en högtalare eller grupp på Multi-Room-widgeten för uppspelning, volym och ljud av från hemskärmen.</p>
+    </div>
+    <div class="hero-shot"><img alt="Bladet Organisera med rum och enhetsalternativ" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Rum</div>
+      <h2>Skapa rum och flytta högtalare till dem</h2>
+    </div>
+    <ul class="plain">
+      <li>Tryck på <b>Organisera</b> på skärmen Multi-Room. <b>Lägg till rum</b> skapar ett rum.</li>
+      <li>Flytta en högtalare med <b>Enhetsalternativ &rarr; Flytta till rum</b>, eller håll ned dess chip och släpp det på ett rum.</li>
+      <li>När högtalarna finns i rum grupperar <b>Gruppera det här rummet</b> alla på en gång.</li>
+      <li><b>Byt namn på enhet</b> ändrar en högtalares namn bara i den här appen. <b>Använd originalnamn</b> sätter tillbaka det.</li>
+      <li>En mottagare med flera zoner kan placera Zon 2 eller Zon 3 i ett rum bredvid dina högtalare. I ett rum har en zon ett eget volymreglage som bara ändrar den zonen.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Bladet Organisera med rum och enhetsalternativ" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="card">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Hemkort</div>
+      <h2>Kortet Multi-Room på Hem</h2>
+    </div>
+    <ul class="plain">
+      <li>Kortet listar högtalare och grupper som chip, med en knapp <b>Hantera</b> som öppnar hela skärmen Multi-Room.</li>
+      <li>Lägg till eller ordna om kortet som vilken annan Hem-widget som helst. Se <a href="/sv/guide/home/">guiden Hemskärmen</a>.</li>
+    </ul>
+  </div>
+</section>
+<section id="widget">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Widget</div>
+      <h2>Fäst en högtalare eller grupp på widgeten på hemskärmen</h2>
+    </div>
+    <ul class="plain">
+      <li>Välj <b>Fäst på startskärmswidgeten</b> på en högtalare eller grupp. Appen bekräftar med <i>&lt;name&gt; finns på Multi-Room-widgeten</i>.</li>
+      <li>Widgeten visar vad den fästa högtalaren eller gruppen spelar, med kontroller för uppspelning och volym. En knapp för <b>ljud av</b> visas bara när appen har bekräftat att spelarens ljud av fungerar.</li>
+      <li>I ett grupperat rum gäller volym och ljud av gruppen, inte en enskild högtalare.</li>
+      <li>När du byter aktiv mottagare glömmer widgeten sina HEOS-knappar för volym och ljud av, så att en inaktuell knapp aldrig skickar ett HEOS-kommando till en mottagare utan HEOS.</li>
+      <li>Widgetinstallation, storlekar och färger för alla plattformar finns i <a href="/sv/guide/widgets/">guiden Widgetar</a>.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vanliga frågor</div>
+      <h2>Vanliga frågor om rum och widget</h2>
+    </div>
+    <details open><summary>Vad är ett rum i AVR Maestro?</summary><div class="body">Ett rum är ett namn du ger en uppsättning högtalare och som sparas i appen. Flytta en högtalare till ett rum från Enhetsalternativ och tryck sedan på Gruppera det här rummet för att gruppera alla på en gång.</div></details>
+    <details><summary>Ändras namnet på själva högtalaren när jag byter namn på den?</summary><div class="body">Nej. Byt namn på enhet ändrar bara namnet i AVR Maestro, och Använd originalnamn sätter tillbaka högtalarens eget namn.</div></details>
+    <details><summary>Varför finns det ingen knapp för ljud av på min Multi-Room-widget?</summary><div class="body">Knappen för ljud av visas bara när appen har bekräftat att spelaren svarar på ljud av. En spelare som inte bekräftar det får en widget utan den.</div></details>
+    <details><summary>Vad styr Multi-Room-widgeten i ett grupperat rum?</summary><div class="body">Volym och ljud av gäller hela gruppen, inte en enskild högtalare.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Fortsätt läsa</div>
+      <h2>Relaterade guider</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/sv/guide/multi-room/">Multi-Room</a></h3><p>Alla delar av skärmen Multi-Room: grupper, rum, musik, sökning och kön.</p></div>
+      <div class="gcard"><h3><a href="/sv/guide/widgets/">Widgetar</a></h3><p>Alla widgetar på hemskärmen, med storlekar, färger och uppdatering.</p></div>
+      <div class="gcard"><h3><a href="/sv/heos-compatible-denon-marantz-app/">Fungerar med HEOS-aktiverade mottagare</a></h3><p>Vad AVR Maestro gör med HEOS-aktiverade Denon- och Marantz-mottagare, och vad som överlåts åt HEOS-appen.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mer av guiden</div>
+      <h2>Andra guider för AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/sv/guide/getting-started/">Kom igång</a> &middot; <a href="/sv/guide/receivers/">Hantera mottagare</a> &middot; <a href="/sv/guide/navigation/">Navigera i appen</a> &middot; <a href="/sv/guide/search/">Sök</a> &middot; <a href="/sv/guide/home/">Hemskärm</a> &middot; <a href="/sv/guide/volume/">Volymkontroller</a> &middot; <a href="/sv/guide/remote/">Fjärrkontroll</a> &middot; <a href="/sv/guide/multi-zone/">Zoner</a> &middot; <a href="/sv/guide/multi-room/">Multiroom</a> &middot; <a href="/sv/guide/now-playing/">Spelas nu</a> &middot; <a href="/sv/guide/scenes/">Scener</a> &middot; <a href="/sv/guide/sound/">Ljud</a> &middot; <a href="/sv/guide/graphic-eq/">Grafisk EQ</a> &middot; <a href="/sv/guide/speakers/">Högtalare</a> &middot; <a href="/sv/guide/locked-controls/">Varför ett reglage är låst</a> &middot; <a href="/sv/guide/settings/">Inställningar</a> &middot; <a href="/sv/guide/widgets/">Widgetar</a> &middot; <a href="/sv/guide/custom-icons/">Anpassade ikoner</a> &middot; <a href="/sv/guide/on-screen-display/">Skärmvisning</a> &middot; <a href="/sv/guide/languages/">Språk</a> &middot; <a href="/sv/guide/assistant/">Assistenten</a> &middot; <a href="/sv/guide/home-automation/">Hemautomation</a> &middot; <a href="/sv/guide/home-assistant-dashboard/">Home Assistant-instrumentpanel</a> &middot; <a href="/sv/guide/backup/">Säkerhetskopiering och återställning</a> &middot; <a href="/sv/guide/glossary/">Ordlista</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Lägg dina rum på hemskärmen</h2>
+    <p class="lead" style="margin:0 auto 24px">Engångsköp, inga annonser, inga prenumerationer. Anslut på under en minut.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget"><img alt="Hämta på Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Ladda ner från App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Ladda ner från Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Hämta från Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/sv/guide/">Tillbaka till hela användarguiden &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/sv/">Hem</a>
+      <a href="/sv/guide/">Användarguide</a>
+      <a href="/sv/guide/getting-started/">Kom igång</a>
+      <a href="/sv/receivers/">Mottagare</a>
+      <a href="/sv/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/sv/audyssey-vs-dirac/">Audyssey mot Dirac</a>
+      <a href="/sv/best-denon-marantz-app/">Därför byter man</a>
+      <a href="/sv/help/">Hjälp</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Integritetspolicy</a>
+      <a href="https://www.miyarahub.com/terms.html">Användarvillkor</a>
+    </div>
+    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och är inte knuten till eller godkänd av Denon, Marantz, HEOS, Sound United, Masimo Corporation eller något annat företag som nämns på den här sidan. HEOS är ett varumärke som tillhör sin ägare. Denon, Marantz, HEOS, Audyssey och Dirac Live är varumärken som tillhör sina respektive ägare och används här bara för att ange vilka produkter AVR Maestro fungerar med.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

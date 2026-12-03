@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS 볼륨과 음소거: 그룹, 스피커, 리시버 - AVR Maestro</title>
+<meta name="description" content="그룹 볼륨, 스피커별 슬라이더 하나, 그리고 HEOS 지원 리시버 자체의 플레이어는 HEOS 볼륨 쓰기를 받지 않지만 독립형 플레이어는 볼륨과 음소거를 유지하는 이유." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOS 볼륨과 음소거: 그룹, 스피커, 리시버 - AVR Maestro" />
+<meta property="og:description" content="그룹 볼륨, 스피커별 슬라이더 하나, 그리고 HEOS 지원 리시버 자체의 플레이어는 HEOS 볼륨 쓰기를 받지 않지만 독립형 플레이어는 볼륨과 음소거를 유지하는 이유." />
+<meta property="og:url" content="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS 볼륨과 음소거: 그룹, 스피커, 리시버 - AVR Maestro" />
+<meta name="twitter:description" content="그룹 볼륨, 스피커별 슬라이더 하나, 그리고 HEOS 지원 리시버 자체의 플레이어는 HEOS 볼륨 쓰기를 받지 않지만 독립형 플레이어는 볼륨과 음소거를 유지하는 이유." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro는 로컬 네트워크를 통해 Denon 및 Marantz AV 리시버를 제어하는 독립 앱입니다.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "ko"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOS 볼륨과 음소거: 그룹, 스피커, 리시버",
+      "description": "그룹 볼륨, 스피커별 슬라이더 하나, 그리고 HEOS 지원 리시버 자체의 플레이어는 HEOS 볼륨 쓰기를 받지 않지만 독립형 플레이어는 볼륨과 음소거를 유지하는 이유.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "ko"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "내 리시버 자체 플레이어에 HEOS 볼륨 슬라이더가 없는 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "멀티 존 리시버에서 자체 플레이어의 HEOS 볼륨은 가장 큰 존의 값을 보고하며, 쓰기를 하면 모든 존이 함께 바뀝니다. AVR Maestro 앱은 대신 리시버 자체의 볼륨을 사용하므로 한 존이 다른 존을 움직이는 일이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "독립형 HEOS 스피커는 볼륨과 음소거를 유지하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "예, 플레이어가 응답하는 경우에 그렇습니다. 재생 바, 재생 중 카드에 표시되며, 음소거는 멀티룸 위젯에도 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "그룹 안의 두 룸의 균형은 어떻게 맞추나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "그룹 카드에서 스피커 음량을 누르고 각 구성원의 슬라이더를 움직이세요. 큰 슬라이더는 모두를 함께 움직입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "존 슬라이더가 메인 존을 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 룸 안에서 존에는 그 존만 바꾸는 자체 볼륨 슬라이더가 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "사용 설명서",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "멀티룸",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "볼륨과 음소거",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/ko/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="메뉴" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="가이드 검색..." data-i18n-empty="검색 결과 없음:" data-i18n-language="언어">
+      <a href="/ko/">홈</a>
+      <a href="/ko/guide/">사용 설명서</a>
+      <a href="/ko/receivers/">리시버</a>
+      <a href="/ko/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ko/best-denon-marantz-app/">갈아타는 이유</a>
+      <a href="/ko/#top" class="cta">다운로드</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/ko/">홈</a> &rsaquo; <a href="/ko/guide/">사용자 가이드</a> &rsaquo; <a href="/ko/guide/multi-room/">멀티룸</a> &rsaquo; 볼륨과 음소거</div>
+      <div class="eyebrow">볼륨과 음소거</div>
+      <h1>그룹별 HEOS <span class="g">볼륨</span>과 음소거</h1>
+      <p>그룹에는 볼륨 슬라이더가 하나 있고 각 스피커에도 자체 슬라이더가 있습니다. 독립형 HEOS 플레이어는 볼륨과 음소거를 유지합니다. HEOS 지원 리시버 자체의 플레이어는 멀티 존 리시버에서 모든 존을 움직이게 되므로 HEOS 볼륨 쓰기를 받지 않습니다.</p>
+    </div>
+    <div class="hero-shot"><img alt="구성원마다 슬라이더와 음소거 버튼이 하나씩 펼쳐진 스피커 볼륨" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">그룹</div>
+      <h2>그룹 볼륨 하나, 스피커별 슬라이더 하나</h2>
+    </div>
+    <ul class="plain">
+      <li>그룹 카드의 큰 슬라이더가 <b>그룹 볼륨</b>입니다. 움직이면 모든 구성원이 함께 움직입니다.</li>
+      <li><b>스피커 음량</b>을 누르면 구성원마다 자체 음소거가 있는 슬라이더가 하나씩 나타납니다. 조용한 룸과 시끄러운 룸의 균형을 맞출 때 사용하세요.</li>
+      <li>음소거된 스피커에는 <b>음소거 해제</b>가 표시되며 0%로 읽힙니다.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="구성원마다 슬라이더와 음소거 버튼이 하나씩 펼쳐진 스피커 볼륨" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">독립형 플레이어</div>
+      <h2>HEOS 스트리밍 플레이어의 볼륨과 음소거</h2>
+    </div>
+    <ul class="plain">
+      <li>독립형 HEOS 플레이어는 플레이어가 응답하는 경우 재생 바와 재생 중 카드에 볼륨과 음소거를, 멀티룸 위젯에 음소거를 표시합니다.</li>
+      <li>제어가 표시되는지는 플레이어에 대해 실행한 프로브로 결정됩니다. 응답하면 표시, 거부하면 숨김, 읽지 못하면 알 수 없음으로 남습니다.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">리시버</div>
+      <h2>리시버 자체 플레이어가 HEOS 볼륨을 받지 않는 이유</h2>
+    </div>
+    <ul class="plain">
+      <li>Marantz Cinema 30에서 측정한 결과, 리시버 자체 플레이어의 HEOS 볼륨은 가장 큰 존의 값을 보고하며, HEOS 볼륨 쓰기는 메인 존, 존 2, 존 3을 같은 단계만큼 함께 움직입니다.</li>
+      <li>그래서 AVR Maestro 앱은 리시버 자체 플레이어에 대한 HEOS 볼륨과 음소거를 숨기고 거부합니다. 볼륨은 <a href="/ko/guide/volume/">볼륨 제어</a> 페이지처럼 리시버 자체를 통해 조절되며, 존 슬라이더는 그 존만 바꿉니다.</li>
+      <li>독립형 플레이어는 영향을 받지 않으며 톤 시트도 그대로 남습니다. <a href="/ko/guide/multi-room/native-tone/">톤 제어</a>를 참조하세요.</li>
+      <li>알려진 한계가 하나 있습니다. 리시버가 스스로 나열한 주소와 다른 IP 주소로 연결된 경우 리시버 자체 플레이어로 인식되지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">자주 묻는 질문</div>
+      <h2>볼륨 자주 묻는 질문</h2>
+    </div>
+    <details open><summary>내 리시버 자체 플레이어에 HEOS 볼륨 슬라이더가 없는 이유는 무엇인가요?</summary><div class="body">멀티 존 리시버에서 자체 플레이어의 HEOS 볼륨은 가장 큰 존의 값을 보고하며, 쓰기를 하면 모든 존이 함께 바뀝니다. AVR Maestro 앱은 대신 리시버 자체의 볼륨을 사용하므로 한 존이 다른 존을 움직이는 일이 없습니다.</div></details>
+    <details><summary>독립형 HEOS 스피커는 볼륨과 음소거를 유지하나요?</summary><div class="body">예, 플레이어가 응답하는 경우에 그렇습니다. 재생 바, 재생 중 카드에 표시되며, 음소거는 멀티룸 위젯에도 표시됩니다.</div></details>
+    <details><summary>그룹 안의 두 룸의 균형은 어떻게 맞추나요?</summary><div class="body">그룹 카드에서 스피커 음량을 누르고 각 구성원의 슬라이더를 움직이세요. 큰 슬라이더는 모두를 함께 움직입니다.</div></details>
+    <details><summary>존 슬라이더가 메인 존을 바꾸나요?</summary><div class="body">아니요. 룸 안에서 존에는 그 존만 바꾸는 자체 볼륨 슬라이더가 있습니다.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">계속 읽기</div>
+      <h2>관련 가이드</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/ko/guide/multi-room/">멀티룸</a></h3><p>멀티룸 화면의 모든 부분: 그룹, 룸, 음악, 검색, 대기열.</p></div>
+      <div class="gcard"><h3><a href="/ko/guide/volume/">볼륨 컨트롤</a></h3><p>리시버 볼륨, 음소거, 제한, 레벨 표시.</p></div>
+      <div class="gcard"><h3><a href="/ko/heos-compatible-denon-marantz-app/">HEOS 지원 리시버와 함께 사용</a></h3><p>AVR Maestro 앱이 HEOS 지원 Denon 및 Marantz 리시버에서 하는 일과 HEOS 앱에 맡기는 일.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">가이드 더 보기</div>
+      <h2>다른 AVR Maestro 가이드</h2>
+    </div>
+    <p class="lead"><a href="/ko/guide/getting-started/">시작하기</a> &middot; <a href="/ko/guide/receivers/">리시버 관리</a> &middot; <a href="/ko/guide/navigation/">앱 탐색</a> &middot; <a href="/ko/guide/search/">검색</a> &middot; <a href="/ko/guide/home/">홈 화면</a> &middot; <a href="/ko/guide/volume/">볼륨 제어</a> &middot; <a href="/ko/guide/remote/">리모컨</a> &middot; <a href="/ko/guide/multi-zone/">존</a> &middot; <a href="/ko/guide/multi-room/">Multi-Room</a> &middot; <a href="/ko/guide/now-playing/">재생 중</a> &middot; <a href="/ko/guide/scenes/">장면</a> &middot; <a href="/ko/guide/sound/">사운드</a> &middot; <a href="/ko/guide/graphic-eq/">그래픽 EQ</a> &middot; <a href="/ko/guide/speakers/">스피커</a> &middot; <a href="/ko/guide/locked-controls/">컨트롤이 잠기는 이유</a> &middot; <a href="/ko/guide/settings/">설정</a> &middot; <a href="/ko/guide/widgets/">위젯</a> &middot; <a href="/ko/guide/custom-icons/">사용자 지정 아이콘</a> &middot; <a href="/ko/guide/on-screen-display/">온스크린 디스플레이</a> &middot; <a href="/ko/guide/languages/">언어</a> &middot; <a href="/ko/guide/assistant/">어시스턴트</a> &middot; <a href="/ko/guide/home-automation/">홈 오토메이션</a> &middot; <a href="/ko/guide/home-assistant-dashboard/">Home Assistant 대시보드</a> &middot; <a href="/ko/guide/backup/">백업 및 복원</a> &middot; <a href="/ko/guide/glossary/">용어집</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>휴대폰으로 모든 룸의 균형을 맞추세요</h2>
+    <p class="lead" style="margin:0 auto 24px">한 번 구매로 끝, 광고 없음, 구독 없음. 1분 안에 연결할 수 있습니다.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Google Play에서 다운로드" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="App Store에서 다운로드" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Mac App Store에서 다운로드" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Microsoft Store에서 다운로드" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/ko/guide/">전체 사용자 가이드로 돌아가기 &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/ko/">홈</a>
+      <a href="/ko/guide/">사용 설명서</a>
+      <a href="/ko/guide/getting-started/">시작하기</a>
+      <a href="/ko/receivers/">리시버</a>
+      <a href="/ko/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ko/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/ko/best-denon-marantz-app/">갈아타는 이유</a>
+      <a href="/ko/help/">도움말</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">개인정보 처리방침</a>
+      <a href="https://www.miyarahub.com/terms.html">이용 약관</a>
+    </div>
+    <p class="legal">AVR Maestro 앱은 MiyaraHub Technologies LLC의 독립 앱이며 Denon, Marantz, HEOS, Sound United, Masimo Corporation 또는 이 페이지에 언급된 다른 어떤 회사와도 제휴 관계가 없고 그들의 승인을 받지 않았습니다. HEOS는 해당 소유자의 상표입니다. Denon, Marantz, HEOS, Audyssey, Dirac Live는 각 소유자의 상표이며, 여기서는 AVR Maestro 앱이 어떤 제품과 함께 작동하는지 설명하기 위해서만 사용되었습니다.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

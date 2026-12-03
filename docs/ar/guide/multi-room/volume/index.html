@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>مستوى صوت HEOS وكتمه: المجموعة ومكبر الصوت والمستقبل - AVR Maestro</title>
+<meta name="description" content="مستوى صوت المجموعة، ومنزلق لكل مكبر صوت، وسبب عدم قبول مشغّل المستقبل المزوّد بـ HEOS كتابة مستوى صوت من HEOS بينما تحتفظ المشغّلات المستقلة بمستوى الصوت والكتم." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="ar_AR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="مستوى صوت HEOS وكتمه: المجموعة ومكبر الصوت والمستقبل - AVR Maestro" />
+<meta property="og:description" content="مستوى صوت المجموعة، ومنزلق لكل مكبر صوت، وسبب عدم قبول مشغّل المستقبل المزوّد بـ HEOS كتابة مستوى صوت من HEOS بينما تحتفظ المشغّلات المستقلة بمستوى الصوت والكتم." />
+<meta property="og:url" content="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="مستوى صوت HEOS وكتمه: المجموعة ومكبر الصوت والمستقبل - AVR Maestro" />
+<meta name="twitter:description" content="مستوى صوت المجموعة، ومنزلق لكل مكبر صوت، وسبب عدم قبول مشغّل المستقبل المزوّد بـ HEOS كتابة مستوى صوت من HEOS بينما تحتفظ المشغّلات المستقلة بمستوى الصوت والكتم." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro تطبيق مستقل للتحكم في مستقبلات الصوت والفيديو من Denon وMarantz عبر شبكتك المحلية.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "ar"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "مستوى صوت HEOS وكتمه: المجموعة ومكبر الصوت والمستقبل",
+      "description": "مستوى صوت المجموعة، ومنزلق لكل مكبر صوت، وسبب عدم قبول مشغّل المستقبل المزوّد بـ HEOS كتابة مستوى صوت من HEOS بينما تحتفظ المشغّلات المستقلة بمستوى الصوت والكتم.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "ar"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "لماذا لا يوجد منزلق مستوى صوت HEOS لمشغّل المستقبل الخاص بي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "على المستقبل متعدد المناطق، يبلغ مستوى صوت HEOS للمشغّل الخاص به عن أعلى منطقة صوتًا، وتنقل الكتابة كل المناطق. يستخدم AVR Maestro مستوى صوت المستقبل نفسه بدلًا من ذلك، فلا تحرّك منطقة واحدة غيرها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تحتفظ مكبرات صوت HEOS المستقلة بمستوى الصوت والكتم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، حيث يجيب المشغّل عنهما. وتظهر في شريط التشغيل وبطاقة ما يُشغَّل الآن، وفي أداة تعدد الغرف بالنسبة إلى الكتم."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف أوازن بين غرفتين في مجموعة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اضغط على مستوى صوت مكبرات الصوت في بطاقة المجموعة وحرّك منزلق كل عضو. أما المنزلق الكبير فيحرّكها كلها معًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يغيّر منزلق المنطقة المنطقة الرئيسية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. في الغرفة، تملك المنطقة منزلق صوت خاصًا بها يغيّر تلك المنطقة فقط."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "الرئيسية",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "دليل المستخدم",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "البث المتعدد الغرف",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "مستوى الصوت والكتم",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/ar/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="القائمة" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="ابحث في الدليل..." data-i18n-empty="لا توجد نتائج لـ" data-i18n-language="اللغة">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/guide/">دليل المستخدم</a>
+      <a href="/ar/receivers/">المستقبلات</a>
+      <a href="/ar/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ar/best-denon-marantz-app/">لماذا تنتقل إليه</a>
+      <a href="/ar/#top" class="cta">تنزيل</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/ar/">الرئيسية</a> &rsaquo; <a href="/ar/guide/">دليل المستخدم</a> &rsaquo; <a href="/ar/guide/multi-room/">تعدد الغرف</a> &rsaquo; مستوى الصوت والكتم</div>
+      <div class="eyebrow">مستوى الصوت والكتم</div>
+      <h1><span class="g">مستوى صوت</span> HEOS وكتمه، مجموعةً بعد مجموعة</h1>
+      <p>للمجموعة منزلق صوت واحد، ولكل مكبر صوت منزلقه الخاص. يحتفظ مشغّل HEOS المستقل بمستوى الصوت والكتم. أما مشغّل المستقبل المزوّد بـ HEOS فلا يقبل كتابة مستوى صوت من HEOS، لأنها على المستقبل متعدد المناطق ستحرّك كل المناطق.</p>
+    </div>
+    <div class="hero-shot"><img alt="مستوى صوت مكبرات الصوت موسّعًا، مع شريط تمرير وزر كتم لكل عضو" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">المجموعة</div>
+      <h2>مستوى صوت واحد للمجموعة، ومنزلق لكل مكبر صوت</h2>
+    </div>
+    <ul class="plain">
+      <li>المنزلق الكبير في بطاقة المجموعة هو <b>مستوى صوت المجموعة</b>. حرّكه فيتحرك كل الأعضاء معًا.</li>
+      <li>اضغط على <b>مستوى صوت مكبرات الصوت</b> لعرض منزلق لكل عضو، مع كتم خاص به. استخدمه لموازنة غرفة هادئة مع غرفة عالية الصوت.</li>
+      <li>يعرض مكبر الصوت المكتوم <b>إلغاء الكتم</b> ويقرأ 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="مستوى صوت مكبرات الصوت موسّعًا، مع شريط تمرير وزر كتم لكل عضو" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">المشغّلات المستقلة</div>
+      <h2>مستوى الصوت والكتم على مشغّل بث HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>يعرض مشغّل HEOS المستقل مستوى الصوت والكتم في شريط التشغيل وبطاقة ما يُشغَّل الآن، والكتم في أداة تعدد الغرف، عندما يجيب المشغّل عنها.</li>
+      <li>يأتي ظهور عنصر التحكم من فحص يُجرى على المشغّل: الإجابة تعني العرض، والرفض يعني الإخفاء، وما لم يُقرأ يبقى غير معروف.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">المستقبلات</div>
+      <h2>لماذا لا يقبل مشغّل المستقبل مستوى صوت من HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>تم قياسه على Marantz Cinema 30: يبلغ مستوى صوت HEOS لمشغّل المستقبل عن أعلى منطقة صوتًا، وتنقل كتابة مستوى صوت HEOS المنطقة الرئيسية والمنطقة 2 والمنطقة 3 بالخطوة نفسها.</li>
+      <li>لذلك يخفي AVR Maestro مستوى صوت HEOS وكتمه لمشغّل المستقبل ويرفضهما. يمر مستوى الصوت عبر المستقبل نفسه، كما في صفحة <a href="/ar/guide/volume/">عناصر التحكم في مستوى الصوت</a>، ويغيّر منزلق المنطقة تلك المنطقة فقط.</li>
+      <li>المشغّلات المستقلة لا تتأثر، وتبقى ورقة جرس الصوت. راجع <a href="/ar/guide/multi-room/native-tone/">عناصر التحكم في جرس الصوت</a>.</li>
+      <li>ثغرة معروفة واحدة: المستقبل المتصل بعنوان IP يختلف عن العنوان الذي يُدرج به نفسه لا يُعرف على أنه مشغّل المستقبل نفسه.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">أسئلة شائعة</div>
+      <h2>أسئلة شائعة عن مستوى الصوت</h2>
+    </div>
+    <details open><summary>لماذا لا يوجد منزلق مستوى صوت HEOS لمشغّل المستقبل الخاص بي؟</summary><div class="body">على المستقبل متعدد المناطق، يبلغ مستوى صوت HEOS للمشغّل الخاص به عن أعلى منطقة صوتًا، وتنقل الكتابة كل المناطق. يستخدم AVR Maestro مستوى صوت المستقبل نفسه بدلًا من ذلك، فلا تحرّك منطقة واحدة غيرها.</div></details>
+    <details><summary>هل تحتفظ مكبرات صوت HEOS المستقلة بمستوى الصوت والكتم؟</summary><div class="body">نعم، حيث يجيب المشغّل عنهما. وتظهر في شريط التشغيل وبطاقة ما يُشغَّل الآن، وفي أداة تعدد الغرف بالنسبة إلى الكتم.</div></details>
+    <details><summary>كيف أوازن بين غرفتين في مجموعة؟</summary><div class="body">اضغط على مستوى صوت مكبرات الصوت في بطاقة المجموعة وحرّك منزلق كل عضو. أما المنزلق الكبير فيحرّكها كلها معًا.</div></details>
+    <details><summary>هل يغيّر منزلق المنطقة المنطقة الرئيسية؟</summary><div class="body">لا. في الغرفة، تملك المنطقة منزلق صوت خاصًا بها يغيّر تلك المنطقة فقط.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">تابع القراءة</div>
+      <h2>أدلة ذات صلة</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/ar/guide/multi-room/">البث المتعدد الغرف</a></h3><p>كل جزء من شاشة تعدد الغرف: المجموعات والغرف والموسيقى والبحث وقائمة الانتظار.</p></div>
+      <div class="gcard"><h3><a href="/ar/guide/volume/">عناصر التحكم في مستوى الصوت</a></h3><p>مستوى صوت المستقبل وكتمه وحدوده وعرض المستوى.</p></div>
+      <div class="gcard"><h3><a href="/ar/heos-compatible-denon-marantz-app/">يعمل مع المستقبلات المزوّدة بـ HEOS</a></h3><p>ما الذي يفعله AVR Maestro مع مستقبلات Denon وMarantz المزوّدة بـ HEOS، وما الذي يتركه لتطبيق HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">المزيد من الدليل</div>
+      <h2>أدلة AVR Maestro الأخرى</h2>
+    </div>
+    <p class="lead"><a href="/ar/guide/getting-started/">البدء</a> &middot; <a href="/ar/guide/receivers/">إدارة المستقبلات</a> &middot; <a href="/ar/guide/navigation/">التنقل في التطبيق</a> &middot; <a href="/ar/guide/search/">البحث</a> &middot; <a href="/ar/guide/home/">الشاشة الرئيسية</a> &middot; <a href="/ar/guide/volume/">عناصر التحكم في مستوى الصوت</a> &middot; <a href="/ar/guide/remote/">جهاز التحكم عن بُعد</a> &middot; <a href="/ar/guide/multi-zone/">المناطق</a> &middot; <a href="/ar/guide/multi-room/">تعدد الغرف</a> &middot; <a href="/ar/guide/now-playing/">التشغيل الحالي</a> &middot; <a href="/ar/guide/scenes/">المشاهد</a> &middot; <a href="/ar/guide/sound/">الصوت</a> &middot; <a href="/ar/guide/graphic-eq/">المعادِل الرسومي</a> &middot; <a href="/ar/guide/speakers/">مكبرات الصوت</a> &middot; <a href="/ar/guide/locked-controls/">لماذا يكون عنصر التحكم مقفلًا</a> &middot; <a href="/ar/guide/settings/">الإعدادات</a> &middot; <a href="/ar/guide/widgets/">الأدوات</a> &middot; <a href="/ar/guide/custom-icons/">الأيقونات المخصصة</a> &middot; <a href="/ar/guide/on-screen-display/">العرض على الشاشة</a> &middot; <a href="/ar/guide/languages/">اللغات</a> &middot; <a href="/ar/guide/assistant/">المساعد</a> &middot; <a href="/ar/guide/home-automation/">أتمتة المنزل</a> &middot; <a href="/ar/guide/home-assistant-dashboard/">لوحة Home Assistant</a> &middot; <a href="/ar/guide/backup/">النسخ الاحتياطي والاستعادة</a> &middot; <a href="/ar/guide/glossary/">المسرد</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>وازن بين كل الغرف من هاتفك</h2>
+    <p class="lead" style="margin:0 auto 24px">شراء لمرة واحدة، بلا إعلانات ولا اشتراكات. اتصل في أقل من دقيقة.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="احصل عليه من Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="نزّله من App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="نزّله من Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="احصل عليه من Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/ar/guide/">العودة إلى دليل المستخدم الكامل &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/guide/">دليل المستخدم</a>
+      <a href="/ar/guide/getting-started/">البدء</a>
+      <a href="/ar/receivers/">المستقبلات</a>
+      <a href="/ar/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ar/audyssey-vs-dirac/">Audyssey مقابل Dirac</a>
+      <a href="/ar/best-denon-marantz-app/">لماذا تنتقل إليه</a>
+      <a href="/ar/help/">المساعدة</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">سياسة الخصوصية</a>
+      <a href="https://www.miyarahub.com/terms.html">شروط الاستخدام</a>
+    </div>
+    <p class="legal">AVR Maestro تطبيق مستقل من MiyaraHub Technologies LLC وليس تابعًا لـ Denon أو Marantz أو HEOS أو Sound United أو Masimo Corporation أو أي شركة أخرى مذكورة في هذه الصفحة، ولا تؤيده. HEOS علامة تجارية لمالكها. Denon وMarantz وHEOS وAudyssey وDirac Live علامات تجارية لأصحابها، وتُستخدم هنا فقط لبيان المنتجات التي يعمل معها AVR Maestro.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

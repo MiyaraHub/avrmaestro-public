@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="cs" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Hlasitost a ztlumení HEOS: skupina, reproduktor, přijímač - AVR Maestro</title>
+<meta name="description" content="Hlasitost skupiny, jeden posuvník na reproduktor a proč vlastní přehrávač přijímače s podporou HEOS nepřijímá zápis hlasitosti HEOS, zatímco samostatné přehrávače si hlasitost a ztlumení ponechávají." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Hlasitost a ztlumení HEOS: skupina, reproduktor, přijímač - AVR Maestro" />
+<meta property="og:description" content="Hlasitost skupiny, jeden posuvník na reproduktor a proč vlastní přehrávač přijímače s podporou HEOS nepřijímá zápis hlasitosti HEOS, zatímco samostatné přehrávače si hlasitost a ztlumení ponechávají." />
+<meta property="og:url" content="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hlasitost a ztlumení HEOS: skupina, reproduktor, přijímač - AVR Maestro" />
+<meta name="twitter:description" content="Hlasitost skupiny, jeden posuvník na reproduktor a proč vlastní přehrávač přijímače s podporou HEOS nepřijímá zápis hlasitosti HEOS, zatímco samostatné přehrávače si hlasitost a ztlumení ponechávají." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro je nezávislá aplikace pro ovládání AV přijímačů Denon a Marantz přes vaši místní síť.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "Hlasitost a ztlumení HEOS: skupina, reproduktor a přijímač",
+      "description": "Hlasitost skupiny, jeden posuvník na reproduktor a proč vlastní přehrávač přijímače s podporou HEOS nepřijímá zápis hlasitosti HEOS, zatímco samostatné přehrávače si hlasitost a ztlumení ponechávají.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "cs"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Proč u vlastního přehrávače mého přijímače není posuvník hlasitosti HEOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "U víczónového přijímače hlásí hlasitost HEOS jeho vlastního přehrávače nejhlasitější zónu a zápis posune každou zónu. Aplikace AVR Maestro proto používá vlastní hlasitost přijímače, takže jedna zóna nikdy neovlivní ostatní."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Zachovávají samostatné reproduktory HEOS hlasitost a ztlumení?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ano, tam, kde na ně přehrávač odpovídá. Zobrazují se na liště přehrávání, na kartě právě přehrávaného a u ztlumení také na widgetu Multi-Room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak vyvážím dvě místnosti ve skupině?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Klepněte na Hlasitost reproduktorů na kartě skupiny a posuňte posuvník každého člena. Velký posuvník pohybuje všemi společně."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mění posuvník zóny hlavní zónu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ne. V místnosti má zóna vlastní posuvník hlasitosti, který mění jen tuto zónu."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Domů",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Uživatelská příručka",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Hlasitost a ztlumení",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Přejít na obsah</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/cs/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Nabídka" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Hledat v příručce..." data-i18n-empty="Žádné výsledky pro" data-i18n-language="Jazyk">
+      <a href="/cs/">Domů</a>
+      <a href="/cs/guide/">Uživatelská příručka</a>
+      <a href="/cs/receivers/">Přijímače</a>
+      <a href="/cs/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/cs/best-denon-marantz-app/">Proč přejít</a>
+      <a href="/cs/#top" class="cta">Stáhnout</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/cs/">Domů</a> &rsaquo; <a href="/cs/guide/">Uživatelská příručka</a> &rsaquo; <a href="/cs/guide/multi-room/">Multi-Room</a> &rsaquo; Hlasitost a ztlumení</div>
+      <div class="eyebrow">Hlasitost a ztlumení</div>
+      <h1><span class="g">Hlasitost</span> a ztlumení HEOS, skupinu po skupině</h1>
+      <p>Skupina má jeden posuvník hlasitosti a každý reproduktor má vlastní. Samostatný přehrávač HEOS si hlasitost a ztlumení ponechává. Vlastní přehrávač přijímače s podporou HEOS zápis hlasitosti HEOS nepřijímá, protože by u víczónového přijímače posunul každou zónu.</p>
+    </div>
+    <div class="hero-shot"><img alt="Rozbalené hlasitosti reproduktorů, jeden posuvník a tlačítko ztlumení pro každého člena" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skupina</div>
+      <h2>Jedna hlasitost skupiny, jeden posuvník na reproduktor</h2>
+    </div>
+    <ul class="plain">
+      <li>Velký posuvník na kartě skupiny je <b>hlasitost skupiny</b>. Posunete-li ho, pohnou se všichni členové společně.</li>
+      <li>Klepnutím na <b>Hlasitost reproduktorů</b> získáte jeden posuvník na člena, každý s vlastním ztlumením. Použijte ho k vyvážení tiché místnosti proti hlasité.</li>
+      <li>Ztlumený reproduktor zobrazuje <b>Zrušit ztlumení</b> a ukazuje 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Rozbalené hlasitosti reproduktorů, jeden posuvník a tlačítko ztlumení pro každého člena" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Samostatné přehrávače</div>
+      <h2>Hlasitost a ztlumení na streamovacím přehrávači HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Samostatný přehrávač HEOS zobrazuje hlasitost a ztlumení na liště přehrávání a na kartě právě přehrávaného a ztlumení na widgetu Multi-Room, když na ně přehrávač odpovídá.</li>
+      <li>Zda se ovládací prvek zobrazí, vychází z testu provedeného na přehrávači: odpověď znamená zobrazit, zamítnutí znamená skrýt, nepřečtené zůstává neznámé.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Přijímače</div>
+      <h2>Proč vlastní přehrávač přijímače nepřijímá hlasitost HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Změřeno na přijímači Marantz Cinema 30: hlasitost HEOS vlastního přehrávače přijímače hlásí nejhlasitější zónu a zápis hlasitosti HEOS posune hlavní zónu, Zónu 2 a Zónu 3 o stejný krok.</li>
+      <li>Aplikace AVR Maestro proto u vlastního přehrávače přijímače hlasitost a ztlumení HEOS skrývá a odmítá. Hlasitost jde přes samotný přijímač, jako na stránce <a href="/cs/guide/volume/">Ovládání hlasitosti</a>, a posuvník zóny mění jen tuto zónu.</li>
+      <li>Samostatných přehrávačů se to netýká a list tónu zůstává. Viz <a href="/cs/guide/multi-room/native-tone/">ovládání tónů</a>.</li>
+      <li>Jedna známá mezera: přijímač připojený přes IP adresu, která se liší od té, pod kterou se sám uvádí, není rozpoznán jako vlastní přehrávač přijímače.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Časté dotazy</div>
+      <h2>Časté dotazy k hlasitosti</h2>
+    </div>
+    <details open><summary>Proč u vlastního přehrávače mého přijímače není posuvník hlasitosti HEOS?</summary><div class="body">U víczónového přijímače hlásí hlasitost HEOS jeho vlastního přehrávače nejhlasitější zónu a zápis posune každou zónu. Aplikace AVR Maestro proto používá vlastní hlasitost přijímače, takže jedna zóna nikdy neovlivní ostatní.</div></details>
+    <details><summary>Zachovávají samostatné reproduktory HEOS hlasitost a ztlumení?</summary><div class="body">Ano, tam, kde na ně přehrávač odpovídá. Zobrazují se na liště přehrávání, na kartě právě přehrávaného a u ztlumení také na widgetu Multi-Room.</div></details>
+    <details><summary>Jak vyvážím dvě místnosti ve skupině?</summary><div class="body">Klepněte na Hlasitost reproduktorů na kartě skupiny a posuňte posuvník každého člena. Velký posuvník pohybuje všemi společně.</div></details>
+    <details><summary>Mění posuvník zóny hlavní zónu?</summary><div class="body">Ne. V místnosti má zóna vlastní posuvník hlasitosti, který mění jen tuto zónu.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Čtěte dál</div>
+      <h2>Související příručky</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/cs/guide/multi-room/">Multi-Room</a></h3><p>Každá část obrazovky Multi-Room: skupiny, místnosti, hudba, vyhledávání a fronta.</p></div>
+      <div class="gcard"><h3><a href="/cs/guide/volume/">Ovládání hlasitosti</a></h3><p>Hlasitost přijímače, ztlumení, limity a zobrazení úrovně.</p></div>
+      <div class="gcard"><h3><a href="/cs/heos-compatible-denon-marantz-app/">Funguje s přijímači s podporou HEOS</a></h3><p>Co aplikace AVR Maestro dělá s přijímači Denon a Marantz s podporou HEOS a co ponechává aplikaci HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Další z průvodce</div>
+      <h2>Další průvodce aplikací AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/cs/guide/getting-started/">Začínáme</a> &middot; <a href="/cs/guide/receivers/">Správa přijímačů</a> &middot; <a href="/cs/guide/navigation/">Navigace v aplikaci</a> &middot; <a href="/cs/guide/search/">Hledání</a> &middot; <a href="/cs/guide/home/">Domovská obrazovka</a> &middot; <a href="/cs/guide/volume/">Ovládání hlasitosti</a> &middot; <a href="/cs/guide/remote/">Dálkový ovladač</a> &middot; <a href="/cs/guide/multi-zone/">Zóny</a> &middot; <a href="/cs/guide/multi-room/">Více místností</a> &middot; <a href="/cs/guide/now-playing/">Právě hraje</a> &middot; <a href="/cs/guide/scenes/">Scény</a> &middot; <a href="/cs/guide/sound/">Zvuk</a> &middot; <a href="/cs/guide/graphic-eq/">Grafický ekvalizér</a> &middot; <a href="/cs/guide/speakers/">Reproduktory</a> &middot; <a href="/cs/guide/locked-controls/">Proč je ovládací prvek uzamčen</a> &middot; <a href="/cs/guide/settings/">Nastavení</a> &middot; <a href="/cs/guide/widgets/">Widgety</a> &middot; <a href="/cs/guide/custom-icons/">Vlastní ikony</a> &middot; <a href="/cs/guide/on-screen-display/">Zobrazení na obrazovce</a> &middot; <a href="/cs/guide/languages/">Jazyky</a> &middot; <a href="/cs/guide/assistant/">Asistent</a> &middot; <a href="/cs/guide/home-automation/">Domácí automatizace</a> &middot; <a href="/cs/guide/home-assistant-dashboard/">Dashboard Home Assistant</a> &middot; <a href="/cs/guide/backup/">Záloha a obnova</a> &middot; <a href="/cs/guide/glossary/">Slovníček</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Vyvažte každou místnost z telefonu</h2>
+    <p class="lead" style="margin:0 auto 24px">Jednorázový nákup, žádné reklamy, žádná předplatná. Připojení za méně než minutu.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Stáhnout z Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Stáhnout z App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Stáhnout z Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Stáhnout z Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/cs/guide/">Zpět na celého Uživatelského průvodce &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/cs/">Domů</a>
+      <a href="/cs/guide/">Uživatelská příručka</a>
+      <a href="/cs/guide/getting-started/">Začínáme</a>
+      <a href="/cs/receivers/">Přijímače</a>
+      <a href="/cs/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/cs/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/cs/best-denon-marantz-app/">Proč přejít</a>
+      <a href="/cs/help/">Nápověda</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Zásady ochrany osobních údajů</a>
+      <a href="https://www.miyarahub.com/terms.html">Podmínky použití</a>
+    </div>
+    <p class="legal">Aplikace AVR Maestro je nezávislá aplikace společnosti MiyaraHub Technologies LLC a není nijak spojena se společnostmi Denon, Marantz, HEOS, Sound United, Masimo Corporation ani žádnou jinou společností uvedenou na této stránce, ani jimi není podporována. HEOS je ochranná známka svého vlastníka. Denon, Marantz, HEOS, Audyssey a Dirac Live jsou ochranné známky svých příslušných vlastníků a jsou zde použity pouze k uvedení, se kterými produkty aplikace AVR Maestro funguje.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

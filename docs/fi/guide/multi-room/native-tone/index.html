@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fi" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Basso, diskantti ja balanssi HEOS-kaiuttimille - AVR Maestro</title>
+<meta name="description" content="Säädä bassoa, diskanttia, subwooferia, balanssia ja äänitilaa HEOS-suoratoistosoittimilla AVR Maestron Ääni-arkilta. Näkyy vain, kun soitin vastaa." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="fi_FI" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Basso, diskantti ja balanssi HEOS-kaiuttimille - AVR Maestro" />
+<meta property="og:description" content="Säädä bassoa, diskanttia, subwooferia, balanssia ja äänitilaa HEOS-suoratoistosoittimilla AVR Maestron Ääni-arkilta. Näkyy vain, kun soitin vastaa." />
+<meta property="og:url" content="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Basso, diskantti ja balanssi HEOS-kaiuttimille - AVR Maestro" />
+<meta name="twitter:description" content="Säädä bassoa, diskanttia, subwooferia, balanssia ja äänitilaa HEOS-suoratoistosoittimilla AVR Maestron Ääni-arkilta. Näkyy vain, kun soitin vastaa." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro on itsenäinen sovellus Denon- ja Marantz-AV-vastaanottimien ohjaamiseen paikallisverkossa.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "fi"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#article",
+      "headline": "Basso, diskantti, subwoofer ja balanssi HEOS-suoratoistosoittimilla",
+      "description": "Säädä bassoa, diskanttia, subwooferia, balanssia ja äänitilaa HEOS-suoratoistosoittimilla AVR Maestron Ääni-arkilta. Näkyy vain, kun soitin vastaa.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-screen.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/native-tone/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "fi"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Millä HEOS-soittimilla on basso- ja diskanttisäätimet AVR Maestro -sovelluksessa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Soittimilla, jotka vastaavat äänensävysäätimiin. Sovellus kysyy soittimelta kerran, kun yhteys on valmis, ja näyttää Ääni-arkin vain sen mukaan, mihin soitin vastaa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miksi soittimessani näkyy Basso ja Diskantti mutta ei Balanssia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jokainen liukusäädin näkyy vain, kun soitin ilmoittaa sen. Säädin, jonka alue on tuntematon, piilotetaan arvaamisen sijaan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Mistä asetan basson ja diskantin itse vastaanottimessa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ääni-sivulta, kohdasta Äänensävy. Ne toimivat, kun Äänensävyn säätö on päällä ja Dynamic EQ pois päältä."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pysyykö muutos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sovellus kirjoittaa arvon ja lukee sen sitten takaisin. Liukusäätimessä näkemäsi on se, mitä soitin ilmoittaa."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#howto",
+  "name": "Basson ja diskantin säätäminen HEOS-suoratoistosoittimella AVR Maestro -sovelluksessa",
+  "description": "Avaa Ääni-arkki HEOS-soittimella, joka tukee äänensävysäätimiä, ja muuta bassoa, diskanttia, subwooferia tai balanssia.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Valitse soitin",
+      "text": "Avaa soitin Multi-Room-näytöltä tai sen Nyt soi -kortista."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Avaa Ääni-arkki",
+      "text": "Napauta säätöpainiketta äänenvoimakkuusrivin vieressä."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Siirrä liukusäätimiä",
+      "text": "Vedä Basso, Diskantti, Subwoofer tai Balanssi tai valitse äänitila. Sovellus lukee arvon takaisin vahvistaakseen sen."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Etusivu",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Käyttöopas",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Monihuone",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Basso, diskantti ja balanssi",
+      "item": "https://avrmaestro.com/guide/multi-room/native-tone/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Siirry sisältöön</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/fi/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Valikko" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Hae oppaasta..." data-i18n-empty="Ei osumia haulle" data-i18n-language="Kieli">
+      <a href="/fi/">Etusivu</a>
+      <a href="/fi/guide/">Käyttöopas</a>
+      <a href="/fi/receivers/">Vastaanottimet</a>
+      <a href="/fi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/fi/best-denon-marantz-app/">Miksi vaihtaa</a>
+      <a href="/fi/#top" class="cta">Lataa</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/fi/">Koti</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; <a href="/fi/guide/multi-room/">Multi-Room</a> &rsaquo; Basso, diskantti ja balanssi</div>
+      <div class="eyebrow">Natiivi äänensävy</div>
+      <h1>Natiivit <span class="g">äänensävy</span>säätimet HEOS-suoratoistosoittimille</h1>
+      <p>HEOS-suoratoistosoittimet, jotka vastaavat äänensävysäätimiin, saavat AVR Maestro -sovelluksessa Ääni-arkin, jossa on Basso, Diskantti, Subwoofer, Balanssi ja äänitilan valitsin. Jokainen alue tulee soittimelta itseltään, ja säädin, jota soitin ei tarjoa, yksinkertaisesti jätetään näyttämättä.</p>
+    </div>
+  </div>
+</div>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Avaa se</div>
+      <h2>Missä Ääni-arkki on</h2>
+    </div>
+    <ul class="plain">
+      <li>HEOS-soittimella, joka vastaa, säätöpainike on äänenvoimakkuusrivin vieressä toistopalkissa ja Nyt soi -kortissa. Napauta sitä avataksesi <b>Ääni</b>-arkin.</li>
+      <li>Arkissa voi olla <b>Basso</b>-, <b>Diskantti</b>-, <b>Subwoofer</b>- ja <b>Balanssi</b>-liukusäätimet sekä <b>äänitilan</b> valitsin. Kukin näkyy vain, jos soitin ilmoittaa sen.</li>
+    </ul>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Miten rehellisyys säilyy</div>
+      <h2>Alueet ja takaisinluku tulevat soittimelta</h2>
+    </div>
+    <ul class="plain">
+      <li>Jokaisen liukusäätimen alue luetaan soittimen omasta palvelukuvauksesta, eikä sitä koskaan kirjoiteta sovellukseen.</li>
+      <li>Jokainen muutos vahvistetaan lukemalla arvo takaisin. Jos soitin ei säilytä sitä, sovellus näyttää sen, mitä soitin pitää hallussaan.</li>
+      <li>Säädin, jonka alue on tuntematon, piilotetaan sen sijaan, että tarjottaisiin arvoa, jota soitin ei voi saavuttaa, eikä äänitilaa, jota soitin ei listaa, koskaan tarjota.</li>
+      <li>Sovellus tarkistaa, mihin soitin vastaa, kun yhteys on valmis, säilyttää yhden vastauksen soitinta kohden ja näyttää sen vain soittimelle, jolle se kuuluu.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vastaanottimet</div>
+      <h2>Äänensävy vastaanottimessa itsessään</h2>
+    </div>
+    <ul class="plain">
+      <li>Vastaanottimen oma Basso ja Diskantti ovat Ääni-sivulla, eivät täällä. Ne tavoittavat vastaanottimen vain, kun Äänensävyn säätö on päällä, ja Dynamic EQ ottaa äänensävysäätimet haltuunsa. Katso <a href="/fi/guide/sound/">Ääniopas</a>.</li>
+      <li>Vastaanottimen oma HEOS-soitin ei koskaan ota vastaan HEOS-äänenvoimakkuuden tai mykistyksen kirjoitusta. Syy selviää kohdasta <a href="/fi/guide/multi-room/volume/">Äänenvoimakkuus ja mykistys</a>.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Usein kysyttyä</div>
+      <h2>Äänensävyn UKK</h2>
+    </div>
+    <details open><summary>Millä HEOS-soittimilla on basso- ja diskanttisäätimet AVR Maestro -sovelluksessa?</summary><div class="body">Soittimilla, jotka vastaavat äänensävysäätimiin. Sovellus kysyy soittimelta kerran, kun yhteys on valmis, ja näyttää Ääni-arkin vain sen mukaan, mihin soitin vastaa.</div></details>
+    <details><summary>Miksi soittimessani näkyy Basso ja Diskantti mutta ei Balanssia?</summary><div class="body">Jokainen liukusäädin näkyy vain, kun soitin ilmoittaa sen. Säädin, jonka alue on tuntematon, piilotetaan arvaamisen sijaan.</div></details>
+    <details><summary>Mistä asetan basson ja diskantin itse vastaanottimessa?</summary><div class="body">Ääni-sivulta, kohdasta Äänensävy. Ne toimivat, kun Äänensävyn säätö on päällä ja Dynamic EQ pois päältä.</div></details>
+    <details><summary>Pysyykö muutos?</summary><div class="body">Sovellus kirjoittaa arvon ja lukee sen sitten takaisin. Liukusäätimessä näkemäsi on se, mitä soitin ilmoittaa.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lue lisää</div>
+      <h2>Aiheeseen liittyvät oppaat</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/fi/guide/multi-room/">Monihuone</a></h3><p>Multi-Room-näytön jokainen osa: ryhmät, huoneet, musiikki, haku ja jono.</p></div>
+      <div class="gcard"><h3><a href="/fi/guide/sound/">Ääni</a></h3><p>Audyssey, Dirac Live, Dynamic EQ, äänensävy ja jokainen vastaanottimen ääniasetussivu.</p></div>
+      <div class="gcard"><h3><a href="/fi/heos-compatible-denon-marantz-app/">Toimii HEOS-yhteensopivien vastaanottimien kanssa</a></h3><p>Mitä AVR Maestro tekee HEOS-yhteensopivien Denon ja Marantz -vastaanottimien kanssa ja mitä se jättää HEOS-sovelluksen hoidettavaksi.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lisää oppaasta</div>
+      <h2>Muut AVR Maestro -oppaat</h2>
+    </div>
+    <p class="lead"><a href="/fi/guide/getting-started/">Aloittaminen</a> &middot; <a href="/fi/guide/receivers/">Hallitse vastaanottimia</a> &middot; <a href="/fi/guide/navigation/">Sovelluksessa liikkuminen</a> &middot; <a href="/fi/guide/search/">Haku</a> &middot; <a href="/fi/guide/home/">Aloitusnäyttö</a> &middot; <a href="/fi/guide/volume/">Äänenvoimakkuuden hallinta</a> &middot; <a href="/fi/guide/remote/">Kaukosäädin</a> &middot; <a href="/fi/guide/multi-zone/">Vyöhykkeet</a> &middot; <a href="/fi/guide/multi-room/">Monihuone</a> &middot; <a href="/fi/guide/now-playing/">Nyt soi</a> &middot; <a href="/fi/guide/scenes/">Tilanteet</a> &middot; <a href="/fi/guide/sound/">Ääni</a> &middot; <a href="/fi/guide/graphic-eq/">Graafinen taajuuskorjain</a> &middot; <a href="/fi/guide/speakers/">Kaiuttimet</a> &middot; <a href="/fi/guide/locked-controls/">Miksi säätö on lukittu</a> &middot; <a href="/fi/guide/settings/">Asetukset</a> &middot; <a href="/fi/guide/widgets/">Widgetit</a> &middot; <a href="/fi/guide/custom-icons/">Mukautetut kuvakkeet</a> &middot; <a href="/fi/guide/on-screen-display/">Kuvaruutunäyttö</a> &middot; <a href="/fi/guide/languages/">Kielet</a> &middot; <a href="/fi/guide/assistant/">Avustaja</a> &middot; <a href="/fi/guide/home-automation/">Kodin automaatio</a> &middot; <a href="/fi/guide/home-assistant-dashboard/">Home Assistant -kojelauta</a> &middot; <a href="/fi/guide/backup/">Varmuuskopiointi ja palautus</a> &middot; <a href="/fi/guide/glossary/">Sanasto</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Viritä jokainen kaiutin puhelimestasi</h2>
+    <p class="lead" style="margin:0 auto 24px">Kertaostos, ei mainoksia, ei tilauksia. Yhdistä alle minuutissa.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone"><img alt="Lataa Google Playsta" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Lataa App Storesta" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Lataa Mac App Storesta" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Hanki Microsoft Storesta" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/fi/guide/">Takaisin koko käyttöoppaaseen &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/fi/">Etusivu</a>
+      <a href="/fi/guide/">Käyttöopas</a>
+      <a href="/fi/guide/getting-started/">Aloitus</a>
+      <a href="/fi/receivers/">Vastaanottimet</a>
+      <a href="/fi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/fi/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/fi/best-denon-marantz-app/">Miksi vaihtaa</a>
+      <a href="/fi/help/">Ohje</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Tietosuojakäytäntö</a>
+      <a href="https://www.miyarahub.com/terms.html">Käyttöehdot</a>
+    </div>
+    <p class="legal">AVR Maestro on MiyaraHub Technologies LLC:n riippumaton sovellus, eikä se ole yhteydessä Denoniin, Marantziin, HEOSiin, Sound Unitediin, Masimo Corporationiin tai mihinkään muuhun tällä sivulla mainittuun yritykseen eikä niiden hyväksymä. HEOS on omistajansa tavaramerkki. Denon, Marantz, HEOS, Audyssey ja Dirac Live ovat omistajiensa tavaramerkkejä, ja niitä käytetään tässä vain kertomaan, minkä tuotteiden kanssa AVR Maestro toimii.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

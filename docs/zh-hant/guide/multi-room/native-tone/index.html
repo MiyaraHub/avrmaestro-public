@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS 喇叭的低音、高音與平衡 - AVR Maestro</title>
+<meta name="description" content="在 AVR Maestro 中，從 Sound 面板為 HEOS 串流播放器設定低音、高音、重低音、平衡與音效模式。僅在播放器有回應時才會顯示。" />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:title" content="HEOS 喇叭的低音、高音與平衡 - AVR Maestro" />
+<meta property="og:description" content="在 AVR Maestro 中，從 Sound 面板為 HEOS 串流播放器設定低音、高音、重低音、平衡與音效模式。僅在播放器有回應時才會顯示。" />
+<meta property="og:url" content="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS 喇叭的低音、高音與平衡 - AVR Maestro" />
+<meta name="twitter:description" content="在 AVR Maestro 中，從 Sound 面板為 HEOS 串流播放器設定低音、高音、重低音、平衡與音效模式。僅在播放器有回應時才會顯示。" />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro 是一款獨立開發的應用程式，可透過區域網路控制 Denon 與 Marantz AV 接收器。",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#article",
+      "headline": "HEOS 串流播放器的低音、高音、重低音與平衡",
+      "description": "在 AVR Maestro 中，從 Sound 面板為 HEOS 串流播放器設定低音、高音、重低音、平衡與音效模式。僅在播放器有回應時才會顯示。",
+      "image": "https://avrmaestro.com/screenshots/multi-room-screen.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/native-tone/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "zh-Hant"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "哪些 HEOS 播放器在 AVR Maestro 中有低音與高音控制？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "會回應音調控制的播放器。連線就緒後，應用程式會詢問播放器一次，並只顯示播放器有回應的項目的 Sound 面板。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "為什麼我的播放器有低音與高音，卻沒有平衡？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每個滑桿只有在播放器回報時才會出現。範圍未知的控制項會被隱藏，而不是用猜的。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "在接收器本身要在哪裡設定低音與高音？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在 Sound 頁面的音調之下。只有在音調控制開啟且 Dynamic EQ 關閉時才有作用。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "變更會保留嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "應用程式會先寫入數值，再回讀確認。您在滑桿上看到的，就是播放器回報的數值。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#howto",
+  "name": "如何在 AVR Maestro 中調整 HEOS 串流播放器的低音與高音",
+  "description": "在支援音調控制的 HEOS 播放器上開啟 Sound 面板，並調整低音、高音、重低音或平衡。",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "選取播放器",
+      "text": "在 Multi-Room 畫面或其正在播放卡片上開啟該播放器。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "開啟 Sound 面板",
+      "text": "點選音量列旁的調音按鈕。"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "移動滑桿",
+      "text": "拖曳低音、高音、重低音或平衡，或選擇音效模式。應用程式會回讀數值以確認。"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首頁",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "使用指南",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "多房間",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "低音、高音與平衡",
+      "item": "https://avrmaestro.com/guide/multi-room/native-tone/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳至內容</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/zh-hant/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="選單" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="搜尋指南..." data-i18n-empty="找不到符合的結果：" data-i18n-language="語言">
+      <a href="/zh-hant/">首頁</a>
+      <a href="/zh-hant/guide/">使用指南</a>
+      <a href="/zh-hant/receivers/">接收器</a>
+      <a href="/zh-hant/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/zh-hant/best-denon-marantz-app/">為什麼要換</a>
+      <a href="/zh-hant/#top" class="cta">下載</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/zh-hant/">主畫面</a> &rsaquo; <a href="/zh-hant/guide/">使用手冊</a> &rsaquo; <a href="/zh-hant/guide/multi-room/">Multi-Room</a> &rsaquo; 低音、高音與平衡</div>
+      <div class="eyebrow">原生音調</div>
+      <h1>HEOS 串流播放器的原生<span class="g">音調</span>控制</h1>
+      <p>會回應音調控制的 HEOS 串流播放器，在 AVR Maestro 中會有 Sound 面板，內含低音、高音、重低音、平衡與音效模式選擇器。每個範圍都來自播放器本身，播放器未提供的控制項則不會顯示。</p>
+    </div>
+  </div>
+</div>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">開啟</div>
+      <h2>Sound 面板的位置</h2>
+    </div>
+    <ul class="plain">
+      <li>在有回應的 HEOS 播放器上，傳輸列與正在播放卡片的音量列旁會有一個調音按鈕。點選即可開啟 <b>Sound</b> 面板。</li>
+      <li>面板可包含<b>低音</b>、<b>高音</b>、<b>重低音</b>與<b>平衡</b>滑桿，以及<b>音效模式</b>選擇器。每一項只有在播放器回報時才會出現。</li>
+    </ul>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">如何確保資訊可信</div>
+      <h2>範圍與寫入回讀都來自播放器</h2>
+    </div>
+    <ul class="plain">
+      <li>每個滑桿的範圍都是從播放器本身的服務描述讀取，絕不是寫死在應用程式中。</li>
+      <li>每次變更都會透過回讀數值來確認。若播放器沒有保留該數值，應用程式會顯示播放器實際保存的內容。</li>
+      <li>範圍未知的控制項會被隱藏，不會提供播放器無法達到的數值，播放器未列出的音效模式也絕不會提供。</li>
+      <li>應用程式會在連線就緒後檢查播放器的回應，每個播放器只保留一份回應，並且只在它所屬的播放器上顯示。</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">接收器</div>
+      <h2>接收器本身的音調</h2>
+    </div>
+    <ul class="plain">
+      <li>接收器自己的低音與高音位於 Sound 頁面，而不是這裡。只有在音調控制開啟時才會作用於接收器，而 Dynamic EQ 會接管音調控制。請參閱<a href="/zh-hant/guide/sound/">Sound 指南</a>。</li>
+      <li>接收器自己的 HEOS 播放器絕不接受 HEOS 音量或靜音寫入。原因請參閱<a href="/zh-hant/guide/multi-room/volume/">音量與靜音</a>。</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">常見問題</div>
+      <h2>音調常見問題</h2>
+    </div>
+    <details open><summary>哪些 HEOS 播放器在 AVR Maestro 中有低音與高音控制？</summary><div class="body">會回應音調控制的播放器。連線就緒後，應用程式會詢問播放器一次，並只顯示播放器有回應的項目的 Sound 面板。</div></details>
+    <details><summary>為什麼我的播放器有低音與高音，卻沒有平衡？</summary><div class="body">每個滑桿只有在播放器回報時才會出現。範圍未知的控制項會被隱藏，而不是用猜的。</div></details>
+    <details><summary>在接收器本身要在哪裡設定低音與高音？</summary><div class="body">在 Sound 頁面的音調之下。只有在音調控制開啟且 Dynamic EQ 關閉時才有作用。</div></details>
+    <details><summary>變更會保留嗎？</summary><div class="body">應用程式會先寫入數值，再回讀確認。您在滑桿上看到的，就是播放器回報的數值。</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">繼續閱讀</div>
+      <h2>相關指南</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/zh-hant/guide/multi-room/">多房間</a></h3><p>Multi-Room 畫面的每個部分：群組、房間、音樂、搜尋與佇列。</p></div>
+      <div class="gcard"><h3><a href="/zh-hant/guide/sound/">音效</a></h3><p>Audyssey、Dirac Live、Dynamic EQ、音調，以及接收器上的每個音效頁面。</p></div>
+      <div class="gcard"><h3><a href="/zh-hant/heos-compatible-denon-marantz-app/">支援 HEOS 接收器</a></h3><p>AVR Maestro 對支援 HEOS 的 Denon 與 Marantz 接收器能做什麼，以及哪些功能留給 HEOS 應用程式。</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">指南的更多內容</div>
+      <h2>其他 AVR Maestro 指南</h2>
+    </div>
+    <p class="lead"><a href="/zh-hant/guide/getting-started/">入門指南</a> &middot; <a href="/zh-hant/guide/receivers/">管理接收器</a> &middot; <a href="/zh-hant/guide/navigation/">導覽應用程式</a> &middot; <a href="/zh-hant/guide/search/">搜尋</a> &middot; <a href="/zh-hant/guide/home/">主畫面</a> &middot; <a href="/zh-hant/guide/volume/">音量控制項</a> &middot; <a href="/zh-hant/guide/remote/">遙控器</a> &middot; <a href="/zh-hant/guide/multi-zone/">分區</a> &middot; <a href="/zh-hant/guide/multi-room/">多房間</a> &middot; <a href="/zh-hant/guide/now-playing/">正在播放</a> &middot; <a href="/zh-hant/guide/scenes/">場景</a> &middot; <a href="/zh-hant/guide/sound/">音效</a> &middot; <a href="/zh-hant/guide/graphic-eq/">圖形等化器</a> &middot; <a href="/zh-hant/guide/speakers/">喇叭</a> &middot; <a href="/zh-hant/guide/locked-controls/">控制項為何鎖定</a> &middot; <a href="/zh-hant/guide/settings/">設定</a> &middot; <a href="/zh-hant/guide/widgets/">小工具</a> &middot; <a href="/zh-hant/guide/custom-icons/">自訂圖示</a> &middot; <a href="/zh-hant/guide/on-screen-display/">螢幕顯示</a> &middot; <a href="/zh-hant/guide/languages/">語言</a> &middot; <a href="/zh-hant/guide/assistant/">助理</a> &middot; <a href="/zh-hant/guide/home-automation/">居家自動化</a> &middot; <a href="/zh-hant/guide/home-assistant-dashboard/">Home Assistant 儀表板</a> &middot; <a href="/zh-hant/guide/backup/">備份與還原</a> &middot; <a href="/zh-hant/guide/glossary/">詞彙表</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>用手機調校每個喇叭</h2>
+    <p class="lead" style="margin:0 auto 24px">一次買斷，沒有廣告，沒有訂閱。不到一分鐘即可連線。</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone"><img alt="在 Google Play 取得" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="在 App Store 下載" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="在 Mac App Store 下載" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="在 Microsoft Store 取得" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/zh-hant/guide/">返回完整使用者指南 &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/zh-hant/">首頁</a>
+      <a href="/zh-hant/guide/">使用指南</a>
+      <a href="/zh-hant/guide/getting-started/">入門指南</a>
+      <a href="/zh-hant/receivers/">接收器</a>
+      <a href="/zh-hant/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/zh-hant/audyssey-vs-dirac/">Audyssey 與 Dirac 比較</a>
+      <a href="/zh-hant/best-denon-marantz-app/">為什麼要換</a>
+      <a href="/zh-hant/help/">說明</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">隱私權政策</a>
+      <a href="https://www.miyarahub.com/terms.html">使用條款</a>
+    </div>
+    <p class="legal">AVR Maestro 是 MiyaraHub Technologies LLC 開發的獨立應用程式，與 Denon、Marantz、HEOS、Sound United、Masimo Corporation 或本頁提及的任何其他公司皆無關聯，亦未獲其認可。HEOS 是其所有者的商標。Denon、Marantz、HEOS、Audyssey 與 Dirac Live 是其各自所有者的商標，在此僅用於說明 AVR Maestro 支援哪些產品。</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

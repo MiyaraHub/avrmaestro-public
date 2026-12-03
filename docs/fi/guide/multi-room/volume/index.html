@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fi" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS-äänenvoimakkuus ja mykistys: ryhmä, kaiutin, vastaanotin - AVR Maestro</title>
+<meta name="description" content="Ryhmän äänenvoimakkuus, yksi liukusäädin kaiutinta kohden ja miksi HEOS-yhteensopivan vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuuden kirjoitusta vastaan, vaikka erilliset soittimet säilyttävät äänenvoimakkuuden ja mykistyksen." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="fi_FI" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOS-äänenvoimakkuus ja mykistys: ryhmä, kaiutin, vastaanotin - AVR Maestro" />
+<meta property="og:description" content="Ryhmän äänenvoimakkuus, yksi liukusäädin kaiutinta kohden ja miksi HEOS-yhteensopivan vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuuden kirjoitusta vastaan, vaikka erilliset soittimet säilyttävät äänenvoimakkuuden ja mykistyksen." />
+<meta property="og:url" content="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS-äänenvoimakkuus ja mykistys: ryhmä, kaiutin, vastaanotin - AVR Maestro" />
+<meta name="twitter:description" content="Ryhmän äänenvoimakkuus, yksi liukusäädin kaiutinta kohden ja miksi HEOS-yhteensopivan vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuuden kirjoitusta vastaan, vaikka erilliset soittimet säilyttävät äänenvoimakkuuden ja mykistyksen." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro on itsenäinen sovellus Denon- ja Marantz-AV-vastaanottimien ohjaamiseen paikallisverkossa.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "fi"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOS-äänenvoimakkuus ja mykistys: ryhmä, kaiutin ja vastaanotin",
+      "description": "Ryhmän äänenvoimakkuus, yksi liukusäädin kaiutinta kohden ja miksi HEOS-yhteensopivan vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuuden kirjoitusta vastaan, vaikka erilliset soittimet säilyttävät äänenvoimakkuuden ja mykistyksen.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "fi"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Miksi vastaanottimeni omalla soittimella ei ole HEOS-äänenvoimakkuuden liukusäädintä?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monivyöhykevastaanottimessa sen oman soittimen HEOS-äänenvoimakkuus ilmoittaa äänekkäimmän vyöhykkeen ja kirjoitus siirtää jokaista vyöhykettä. AVR Maestro käyttää sen sijaan vastaanottimen omaa äänenvoimakkuutta, joten yksi vyöhyke ei koskaan siirrä muita."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Säilyttävätkö erilliset HEOS-kaiuttimet äänenvoimakkuuden ja mykistyksen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kyllä, kun soitin vastaa niihin. Ne näkyvät toistopalkissa, Nyt soi -kortissa ja mykistys Multi-Room-widgetissä."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Miten tasapainotan kaksi huonetta ryhmässä?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Napauta ryhmäkortin kohtaa Kaiuttimien äänenvoimakkuudet ja siirrä kunkin jäsenen liukusäädintä. Iso liukusäädin siirtää kaikkia yhdessä."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muuttaako vyöhykkeen liukusäädin päävyöhykettä?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ei. Huoneessa vyöhykkeellä on oma äänenvoimakkuuden liukusäädin, joka muuttaa vain sitä vyöhykettä."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Etusivu",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Käyttöopas",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Monihuone",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Äänenvoimakkuus ja mykistys",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Siirry sisältöön</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/fi/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Valikko" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Hae oppaasta..." data-i18n-empty="Ei osumia haulle" data-i18n-language="Kieli">
+      <a href="/fi/">Etusivu</a>
+      <a href="/fi/guide/">Käyttöopas</a>
+      <a href="/fi/receivers/">Vastaanottimet</a>
+      <a href="/fi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/fi/best-denon-marantz-app/">Miksi vaihtaa</a>
+      <a href="/fi/#top" class="cta">Lataa</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/fi/">Koti</a> &rsaquo; <a href="/fi/guide/">Käyttöopas</a> &rsaquo; <a href="/fi/guide/multi-room/">Multi-Room</a> &rsaquo; Äänenvoimakkuus ja mykistys</div>
+      <div class="eyebrow">Äänenvoimakkuus ja mykistys</div>
+      <h1>HEOS-<span class="g">äänenvoimakkuus</span> ja mykistys ryhmä kerrallaan</h1>
+      <p>Ryhmällä on yksi äänenvoimakkuuden liukusäädin ja jokaisella kaiuttimella oma. Erillinen HEOS-soitin säilyttää äänenvoimakkuuden ja mykistyksen. HEOS-yhteensopivan vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuuden kirjoitusta vastaan, koska monivyöhykevastaanottimessa se siirtäisi jokaista vyöhykettä.</p>
+    </div>
+    <div class="hero-shot"><img alt="Kaiuttimien äänenvoimakkuudet laajennettuna, jokaiselle jäsenelle liukusäädin ja mykistyspainike" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ryhmä</div>
+      <h2>Yksi ryhmän äänenvoimakkuus, yksi liukusäädin kaiutinta kohden</h2>
+    </div>
+    <ul class="plain">
+      <li>Ryhmäkortin iso liukusäädin on <b>ryhmän äänenvoimakkuus</b>. Siirrä sitä, niin kaikki jäsenet siirtyvät yhdessä.</li>
+      <li>Napauta <b>Kaiuttimien äänenvoimakkuudet</b> saadaksesi liukusäätimen jokaiselle jäsenelle, kullakin oma mykistys. Käytä sitä tasapainottamaan hiljainen huone äänekkään rinnalla.</li>
+      <li>Mykistetyn kaiuttimen kohdalla lukee <b>Poista mykistys</b> ja arvo on 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Kaiuttimien äänenvoimakkuudet laajennettuna, jokaiselle jäsenelle liukusäädin ja mykistyspainike" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Erilliset soittimet</div>
+      <h2>Äänenvoimakkuus ja mykistys HEOS-suoratoistosoittimella</h2>
+    </div>
+    <ul class="plain">
+      <li>Erillinen HEOS-soitin näyttää äänenvoimakkuuden ja mykistyksen toistopalkissa ja Nyt soi -kortissa sekä mykistyksen Multi-Room-widgetissä, kun soitin vastaa niihin.</li>
+      <li>Se, näkyykö säädin, tulee soittimelle ajetusta kyselystä: vastattu tarkoittaa näytetty, hylätty tarkoittaa piilotettu, lukematon pysyy tuntemattomana.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vastaanottimet</div>
+      <h2>Miksi vastaanottimen oma soitin ei ota HEOS-äänenvoimakkuutta</h2>
+    </div>
+    <ul class="plain">
+      <li>Mitattu Marantz Cinema 30 -vastaanottimella: vastaanottimen oman soittimen HEOS-äänenvoimakkuus ilmoittaa äänekkäimmän vyöhykkeen, ja HEOS-äänenvoimakkuuden kirjoitus siirtää päävyöhykettä, Vyöhykettä 2 ja Vyöhykettä 3 samalla askeleella.</li>
+      <li>Siksi AVR Maestro piilottaa ja hylkää HEOS-äänenvoimakkuuden ja mykistyksen vastaanottimen omalta soittimelta. Äänenvoimakkuus kulkee vastaanottimen itsensä kautta, kuten <a href="/fi/guide/volume/">Äänenvoimakkuuden säätimet</a> -sivulla, ja vyöhykkeen liukusäädin muuttaa vain sitä vyöhykettä.</li>
+      <li>Erilliset soittimet eivät muutu, ja äänensävyarkki säilyy. Katso <a href="/fi/guide/multi-room/native-tone/">äänensävysäätimet</a>.</li>
+      <li>Yksi tunnettu aukko: vastaanotinta, joka on yhdistetty IP-osoitteella, joka poikkeaa osoitteesta, jolla se listaa itsensä, ei tunnisteta vastaanottimen omaksi soittimeksi.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Usein kysyttyä</div>
+      <h2>Äänenvoimakkuuden UKK</h2>
+    </div>
+    <details open><summary>Miksi vastaanottimeni omalla soittimella ei ole HEOS-äänenvoimakkuuden liukusäädintä?</summary><div class="body">Monivyöhykevastaanottimessa sen oman soittimen HEOS-äänenvoimakkuus ilmoittaa äänekkäimmän vyöhykkeen ja kirjoitus siirtää jokaista vyöhykettä. AVR Maestro käyttää sen sijaan vastaanottimen omaa äänenvoimakkuutta, joten yksi vyöhyke ei koskaan siirrä muita.</div></details>
+    <details><summary>Säilyttävätkö erilliset HEOS-kaiuttimet äänenvoimakkuuden ja mykistyksen?</summary><div class="body">Kyllä, kun soitin vastaa niihin. Ne näkyvät toistopalkissa, Nyt soi -kortissa ja mykistys Multi-Room-widgetissä.</div></details>
+    <details><summary>Miten tasapainotan kaksi huonetta ryhmässä?</summary><div class="body">Napauta ryhmäkortin kohtaa Kaiuttimien äänenvoimakkuudet ja siirrä kunkin jäsenen liukusäädintä. Iso liukusäädin siirtää kaikkia yhdessä.</div></details>
+    <details><summary>Muuttaako vyöhykkeen liukusäädin päävyöhykettä?</summary><div class="body">Ei. Huoneessa vyöhykkeellä on oma äänenvoimakkuuden liukusäädin, joka muuttaa vain sitä vyöhykettä.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lue lisää</div>
+      <h2>Aiheeseen liittyvät oppaat</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/fi/guide/multi-room/">Monihuone</a></h3><p>Multi-Room-näytön jokainen osa: ryhmät, huoneet, musiikki, haku ja jono.</p></div>
+      <div class="gcard"><h3><a href="/fi/guide/volume/">Äänenvoimakkuuden säätimet</a></h3><p>Vastaanottimen äänenvoimakkuus, mykistys, rajat ja tasonäyttö.</p></div>
+      <div class="gcard"><h3><a href="/fi/heos-compatible-denon-marantz-app/">Toimii HEOS-yhteensopivien vastaanottimien kanssa</a></h3><p>Mitä AVR Maestro tekee HEOS-yhteensopivien Denon ja Marantz -vastaanottimien kanssa ja mitä se jättää HEOS-sovelluksen hoidettavaksi.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lisää oppaasta</div>
+      <h2>Muut AVR Maestro -oppaat</h2>
+    </div>
+    <p class="lead"><a href="/fi/guide/getting-started/">Aloittaminen</a> &middot; <a href="/fi/guide/receivers/">Hallitse vastaanottimia</a> &middot; <a href="/fi/guide/navigation/">Sovelluksessa liikkuminen</a> &middot; <a href="/fi/guide/search/">Haku</a> &middot; <a href="/fi/guide/home/">Aloitusnäyttö</a> &middot; <a href="/fi/guide/volume/">Äänenvoimakkuuden hallinta</a> &middot; <a href="/fi/guide/remote/">Kaukosäädin</a> &middot; <a href="/fi/guide/multi-zone/">Vyöhykkeet</a> &middot; <a href="/fi/guide/multi-room/">Monihuone</a> &middot; <a href="/fi/guide/now-playing/">Nyt soi</a> &middot; <a href="/fi/guide/scenes/">Tilanteet</a> &middot; <a href="/fi/guide/sound/">Ääni</a> &middot; <a href="/fi/guide/graphic-eq/">Graafinen taajuuskorjain</a> &middot; <a href="/fi/guide/speakers/">Kaiuttimet</a> &middot; <a href="/fi/guide/locked-controls/">Miksi säätö on lukittu</a> &middot; <a href="/fi/guide/settings/">Asetukset</a> &middot; <a href="/fi/guide/widgets/">Widgetit</a> &middot; <a href="/fi/guide/custom-icons/">Mukautetut kuvakkeet</a> &middot; <a href="/fi/guide/on-screen-display/">Kuvaruutunäyttö</a> &middot; <a href="/fi/guide/languages/">Kielet</a> &middot; <a href="/fi/guide/assistant/">Avustaja</a> &middot; <a href="/fi/guide/home-automation/">Kodin automaatio</a> &middot; <a href="/fi/guide/home-assistant-dashboard/">Home Assistant -kojelauta</a> &middot; <a href="/fi/guide/backup/">Varmuuskopiointi ja palautus</a> &middot; <a href="/fi/guide/glossary/">Sanasto</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Tasapainota jokainen huone puhelimestasi</h2>
+    <p class="lead" style="margin:0 auto 24px">Kertaostos, ei mainoksia, ei tilauksia. Yhdistä alle minuutissa.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Lataa Google Playsta" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Lataa App Storesta" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Lataa Mac App Storesta" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Hanki Microsoft Storesta" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/fi/guide/">Takaisin koko käyttöoppaaseen &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/fi/">Etusivu</a>
+      <a href="/fi/guide/">Käyttöopas</a>
+      <a href="/fi/guide/getting-started/">Aloitus</a>
+      <a href="/fi/receivers/">Vastaanottimet</a>
+      <a href="/fi/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/fi/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/fi/best-denon-marantz-app/">Miksi vaihtaa</a>
+      <a href="/fi/help/">Ohje</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Tietosuojakäytäntö</a>
+      <a href="https://www.miyarahub.com/terms.html">Käyttöehdot</a>
+    </div>
+    <p class="legal">AVR Maestro on MiyaraHub Technologies LLC:n riippumaton sovellus, eikä se ole yhteydessä Denoniin, Marantziin, HEOSiin, Sound Unitediin, Masimo Corporationiin tai mihinkään muuhun tällä sivulla mainittuun yritykseen eikä niiden hyväksymä. HEOS on omistajansa tavaramerkki. Denon, Marantz, HEOS, Audyssey ja Dirac Live ovat omistajiensa tavaramerkkejä, ja niitä käytetään tässä vain kertomaan, minkä tuotteiden kanssa AVR Maestro toimii.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

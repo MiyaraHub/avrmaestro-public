@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="el" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Ένταση και σίγαση HEOS: ομάδα, ηχείο, δέκτης - AVR Maestro</title>
+<meta name="description" content="Ένταση ομάδας, ένα ρυθμιστικό ανά ηχείο και γιατί το δικό του player ενός δέκτη με HEOS δεν δέχεται εγγραφή έντασης HEOS ενώ τα ανεξάρτητα players κρατούν ένταση και σίγαση." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="el_GR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Ένταση και σίγαση HEOS: ομάδα, ηχείο, δέκτης - AVR Maestro" />
+<meta property="og:description" content="Ένταση ομάδας, ένα ρυθμιστικό ανά ηχείο και γιατί το δικό του player ενός δέκτη με HEOS δεν δέχεται εγγραφή έντασης HEOS ενώ τα ανεξάρτητα players κρατούν ένταση και σίγαση." />
+<meta property="og:url" content="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ένταση και σίγαση HEOS: ομάδα, ηχείο, δέκτης - AVR Maestro" />
+<meta name="twitter:description" content="Ένταση ομάδας, ένα ρυθμιστικό ανά ηχείο και γιατί το δικό του player ενός δέκτη με HEOS δεν δέχεται εγγραφή έντασης HEOS ενώ τα ανεξάρτητα players κρατούν ένταση και σίγαση." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "Το AVR Maestro είναι μια ανεξάρτητη εφαρμογή για τον έλεγχο δεκτών AV Denon και Marantz μέσω του τοπικού σας δικτύου.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "el"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "Ένταση και σίγαση HEOS: ομάδα, ηχείο και δέκτης",
+      "description": "Ένταση ομάδας, ένα ρυθμιστικό ανά ηχείο και γιατί το δικό του player ενός δέκτη με HEOS δεν δέχεται εγγραφή έντασης HEOS ενώ τα ανεξάρτητα players κρατούν ένταση και σίγαση.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "el"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Γιατί δεν υπάρχει ρυθμιστικό έντασης HEOS για το δικό του player του δέκτη μου;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Σε δέκτη πολλαπλών ζωνών η ένταση HEOS του δικού του player αναφέρει την πιο δυνατή ζώνη και μια εγγραφή μετακινεί κάθε ζώνη. Το AVR Maestro χρησιμοποιεί αντί γι' αυτό την ένταση του ίδιου του δέκτη, ώστε μια ζώνη να μην μετακινεί ποτέ τις άλλες."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Κρατούν τα ανεξάρτητα ηχεία HEOS ένταση και σίγαση;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ναι, όπου το player τις απαντά. Εμφανίζονται στη γραμμή αναπαραγωγής, στην κάρτα τρέχουσας αναπαραγωγής και, για τη σίγαση, στο γραφικό στοιχείο Multi-Room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Πώς εξισορροπώ δύο χώρους σε μια ομάδα;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Πατήστε Ένταση ήχου ηχείων στην κάρτα της ομάδας και μετακινήστε το ρυθμιστικό κάθε μέλους. Το μεγάλο ρυθμιστικό τα μετακινεί όλα μαζί."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Αλλάζει το ρυθμιστικό ζώνης την κύρια ζώνη;",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Όχι. Σε έναν χώρο, μια ζώνη έχει δικό της ρυθμιστικό έντασης που αλλάζει μόνο αυτή τη ζώνη."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Αρχική",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Οδηγός Χρήσης",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Ένταση και σίγαση",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/el/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Μενού" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Αναζήτηση στον οδηγό..." data-i18n-empty="Δεν βρέθηκαν αποτελέσματα για" data-i18n-language="Γλώσσα">
+      <a href="/el/">Αρχική</a>
+      <a href="/el/guide/">Οδηγός Χρήσης</a>
+      <a href="/el/receivers/">Δέκτες</a>
+      <a href="/el/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/el/best-denon-marantz-app/">Γιατί να αλλάξετε</a>
+      <a href="/el/#top" class="cta">Λήψη</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/el/">Αρχική</a> &rsaquo; <a href="/el/guide/">Οδηγός χρήστη</a> &rsaquo; <a href="/el/guide/multi-room/">Multi-Room</a> &rsaquo; Ένταση και σίγαση</div>
+      <div class="eyebrow">Ένταση και σίγαση</div>
+      <h1><span class="g">Ένταση</span> και σίγαση HEOS, ομάδα προς ομάδα</h1>
+      <p>Μια ομάδα έχει ένα ρυθμιστικό έντασης και κάθε ηχείο έχει το δικό του. Ένα ανεξάρτητο player HEOS κρατά ένταση και σίγαση. Το δικό του player ενός δέκτη με HEOS δεν δέχεται εγγραφή έντασης HEOS, γιατί σε δέκτη πολλαπλών ζωνών θα μετακινούσε κάθε ζώνη.</p>
+    </div>
+    <div class="hero-shot"><img alt="Η ένταση ηχείων ανοιχτή, με ένα ρυθμιστικό και ένα κουμπί σίγασης ανά μέλος" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ομάδα</div>
+      <h2>Μία ένταση ομάδας, ένα ρυθμιστικό ανά ηχείο</h2>
+    </div>
+    <ul class="plain">
+      <li>Το μεγάλο ρυθμιστικό στην κάρτα μιας ομάδας είναι η <b>ένταση ομάδας</b>. Μετακινήστε το και κάθε μέλος μετακινείται μαζί.</li>
+      <li>Πατήστε <b>Ένταση ήχου ηχείων</b> για ένα ρυθμιστικό ανά μέλος, καθένα με τη δική του σίγαση. Χρησιμοποιήστε το για να εξισορροπήσετε έναν ήσυχο χώρο με έναν δυνατό.</li>
+      <li>Ένα ηχείο σε σίγαση εμφανίζει <b>Κατάργηση σίγασης</b> και δείχνει 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Η ένταση ηχείων ανοιχτή, με ένα ρυθμιστικό και ένα κουμπί σίγασης ανά μέλος" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ανεξάρτητα players</div>
+      <h2>Ένταση και σίγαση σε streaming player HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Ένα ανεξάρτητο player HEOS εμφανίζει ένταση και σίγαση στη γραμμή αναπαραγωγής και στην κάρτα τρέχουσας αναπαραγωγής, και σίγαση στο γραφικό στοιχείο Multi-Room, όταν το player τις απαντά.</li>
+      <li>Το αν εμφανίζεται ένα χειριστήριο προκύπτει από έναν έλεγχο στο player: απαντήθηκε σημαίνει εμφανίζεται, απορρίφθηκε σημαίνει κρύβεται, δεν διαβάστηκε παραμένει άγνωστο.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Δέκτες</div>
+      <h2>Γιατί το δικό του player ενός δέκτη δεν δέχεται ένταση HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Μετρήθηκε στο Marantz Cinema 30: η ένταση HEOS του δικού του player του δέκτη αναφέρει την πιο δυνατή ζώνη και μια εγγραφή έντασης HEOS μετακινεί την κύρια ζώνη, τη Ζώνη 2 και τη Ζώνη 3 κατά το ίδιο βήμα.</li>
+      <li>Έτσι το AVR Maestro κρύβει και αρνείται την ένταση και τη σίγαση HEOS για το δικό του player του δέκτη. Η ένταση περνά από τον ίδιο τον δέκτη, όπως στη σελίδα <a href="/el/guide/volume/">Χειριστήρια Έντασης</a>, και ένα ρυθμιστικό ζώνης αλλάζει μόνο αυτή τη ζώνη.</li>
+      <li>Τα ανεξάρτητα players δεν επηρεάζονται και το φύλλο τόνου παραμένει. Δείτε τα <a href="/el/guide/multi-room/native-tone/">χειριστήρια τόνου</a>.</li>
+      <li>Ένα γνωστό κενό: ένας δέκτης που συνδέεται με διεύθυνση IP διαφορετική από αυτήν με την οποία δηλώνει ο ίδιος δεν αναγνωρίζεται ως το δικό του player του δέκτη.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Συχνές ερωτήσεις</div>
+      <h2>Συχνές ερωτήσεις για την ένταση</h2>
+    </div>
+    <details open><summary>Γιατί δεν υπάρχει ρυθμιστικό έντασης HEOS για το δικό του player του δέκτη μου;</summary><div class="body">Σε δέκτη πολλαπλών ζωνών η ένταση HEOS του δικού του player αναφέρει την πιο δυνατή ζώνη και μια εγγραφή μετακινεί κάθε ζώνη. Το AVR Maestro χρησιμοποιεί αντί γι' αυτό την ένταση του ίδιου του δέκτη, ώστε μια ζώνη να μην μετακινεί ποτέ τις άλλες.</div></details>
+    <details><summary>Κρατούν τα ανεξάρτητα ηχεία HEOS ένταση και σίγαση;</summary><div class="body">Ναι, όπου το player τις απαντά. Εμφανίζονται στη γραμμή αναπαραγωγής, στην κάρτα τρέχουσας αναπαραγωγής και, για τη σίγαση, στο γραφικό στοιχείο Multi-Room.</div></details>
+    <details><summary>Πώς εξισορροπώ δύο χώρους σε μια ομάδα;</summary><div class="body">Πατήστε Ένταση ήχου ηχείων στην κάρτα της ομάδας και μετακινήστε το ρυθμιστικό κάθε μέλους. Το μεγάλο ρυθμιστικό τα μετακινεί όλα μαζί.</div></details>
+    <details><summary>Αλλάζει το ρυθμιστικό ζώνης την κύρια ζώνη;</summary><div class="body">Όχι. Σε έναν χώρο, μια ζώνη έχει δικό της ρυθμιστικό έντασης που αλλάζει μόνο αυτή τη ζώνη.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Συνεχίστε την ανάγνωση</div>
+      <h2>Σχετικοί οδηγοί</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/el/guide/multi-room/">Multi-Room</a></h3><p>Κάθε μέρος της οθόνης Multi-Room: ομάδες, χώροι, μουσική, αναζήτηση και η ουρά.</p></div>
+      <div class="gcard"><h3><a href="/el/guide/volume/">Χειριστήρια Έντασης</a></h3><p>Ένταση δέκτη, σίγαση, όρια και ένδειξη στάθμης.</p></div>
+      <div class="gcard"><h3><a href="/el/heos-compatible-denon-marantz-app/">Λειτουργεί με δέκτες HEOS</a></h3><p>Τι κάνει το AVR Maestro με δέκτες Denon και Marantz με HEOS και τι αφήνει στην εφαρμογή HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Περισσότερα από τον οδηγό</div>
+      <h2>Άλλοι οδηγοί του AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/el/guide/getting-started/">Ξεκινώντας</a> &middot; <a href="/el/guide/receivers/">Διαχείριση δεκτών</a> &middot; <a href="/el/guide/navigation/">Πλοήγηση στην εφαρμογή</a> &middot; <a href="/el/guide/search/">Αναζήτηση</a> &middot; <a href="/el/guide/home/">Αρχική οθόνη</a> &middot; <a href="/el/guide/volume/">Χειριστήρια έντασης</a> &middot; <a href="/el/guide/remote/">Τηλεχειριστήριο</a> &middot; <a href="/el/guide/multi-zone/">Ζώνες</a> &middot; <a href="/el/guide/multi-room/">Πολλαπλοί χώροι</a> &middot; <a href="/el/guide/now-playing/">Αναπαράγεται τώρα</a> &middot; <a href="/el/guide/scenes/">Σκηνές</a> &middot; <a href="/el/guide/sound/">Ήχος</a> &middot; <a href="/el/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/el/guide/speakers/">Ηχεία</a> &middot; <a href="/el/guide/locked-controls/">Γιατί ένα χειριστήριο είναι κλειδωμένο</a> &middot; <a href="/el/guide/settings/">Ρυθμίσεις</a> &middot; <a href="/el/guide/widgets/">Γραφικά στοιχεία</a> &middot; <a href="/el/guide/custom-icons/">Προσαρμοσμένα εικονίδια</a> &middot; <a href="/el/guide/on-screen-display/">Ενδείξεις οθόνης</a> &middot; <a href="/el/guide/languages/">Γλώσσες</a> &middot; <a href="/el/guide/assistant/">Ο Βοηθός</a> &middot; <a href="/el/guide/home-automation/">Αυτοματισμός Σπιτιού</a> &middot; <a href="/el/guide/home-assistant-dashboard/">Πίνακας ελέγχου Home Assistant</a> &middot; <a href="/el/guide/backup/">Αντίγραφο ασφαλείας &amp; επαναφορά</a> &middot; <a href="/el/guide/glossary/">Γλωσσάρι</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Εξισορροπήστε κάθε χώρο από το τηλέφωνό σας</h2>
+    <p class="lead" style="margin:0 auto 24px">Εφάπαξ αγορά, χωρίς διαφημίσεις, χωρίς συνδρομές. Συνδεθείτε σε λιγότερο από ένα λεπτό.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Διαθέσιμο στο Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Λήψη από το App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Λήψη από το Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Διαθέσιμο στο Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/el/guide/">Πίσω στον πλήρη Οδηγό Χρήσης &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/el/">Αρχική</a>
+      <a href="/el/guide/">Οδηγός Χρήσης</a>
+      <a href="/el/guide/getting-started/">Πρώτα βήματα</a>
+      <a href="/el/receivers/">Δέκτες</a>
+      <a href="/el/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/el/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/el/best-denon-marantz-app/">Γιατί να αλλάξετε</a>
+      <a href="/el/help/">Βοήθεια</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Πολιτική απορρήτου</a>
+      <a href="https://www.miyarahub.com/terms.html">Όροι χρήσης</a>
+    </div>
+    <p class="legal">Το AVR Maestro είναι μια ανεξάρτητη εφαρμογή της MiyaraHub Technologies LLC και δεν σχετίζεται με ούτε υποστηρίζεται από τις Denon, Marantz, HEOS, Sound United, Masimo Corporation ή οποιαδήποτε άλλη εταιρεία αναφέρεται σε αυτή τη σελίδα. Το HEOS είναι εμπορικό σήμα του κατόχου του. Οι Denon, Marantz, HEOS, Audyssey και Dirac Live είναι εμπορικά σήματα των αντίστοιχων κατόχων τους και χρησιμοποιούνται εδώ μόνο για να δηλώσουν με ποια προϊόντα λειτουργεί το AVR Maestro.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

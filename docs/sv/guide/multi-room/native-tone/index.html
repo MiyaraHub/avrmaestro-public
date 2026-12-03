@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="sv" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Bas, diskant och balans för HEOS-högtalare - AVR Maestro</title>
+<meta name="description" content="Ställ in bas, diskant, subwoofer, balans och ljudläge på HEOS-streamingspelare från bladet Ljud i AVR Maestro. Visas bara när spelaren svarar." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="sv_SE" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Bas, diskant och balans för HEOS-högtalare - AVR Maestro" />
+<meta property="og:description" content="Ställ in bas, diskant, subwoofer, balans och ljudläge på HEOS-streamingspelare från bladet Ljud i AVR Maestro. Visas bara när spelaren svarar." />
+<meta property="og:url" content="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Bas, diskant och balans för HEOS-högtalare - AVR Maestro" />
+<meta name="twitter:description" content="Ställ in bas, diskant, subwoofer, balans och ljudläge på HEOS-streamingspelare från bladet Ljud i AVR Maestro. Visas bara när spelaren svarar." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro är en oberoende app för att styra AV-mottagare från Denon och Marantz över ditt lokala nätverk.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "sv"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#article",
+      "headline": "Bas, diskant, subwoofer och balans på HEOS-streamingspelare",
+      "description": "Ställ in bas, diskant, subwoofer, balans och ljudläge på HEOS-streamingspelare från bladet Ljud i AVR Maestro. Visas bara när spelaren svarar.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-screen.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/native-tone/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "sv"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Vilka HEOS-spelare får bas- och diskantkontroller i AVR Maestro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spelare som svarar på tonkontrollerna. Appen frågar spelaren när anslutningen är klar och visar bladet Ljud bara för det den svarar på."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Varför visar min spelare Bas och Diskant men ingen Balans?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Varje reglage visas bara när spelaren rapporterar det. En kontroll med okänt intervall döljs i stället för att gissas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Var ställer jag in bas och diskant på själva mottagaren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "På sidan Ljud, under Ton. De fungerar när Tonkontroll är på och Dynamic EQ är av."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sitter en ändring kvar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Appen skriver värdet och läser sedan tillbaka det. Det du ser på reglaget är det spelaren rapporterar."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#howto",
+  "name": "Så justerar du bas och diskant på en HEOS-streamingspelare i AVR Maestro",
+  "description": "Öppna bladet Ljud på en HEOS-spelare som stöder tonkontroller och ändra bas, diskant, subwoofer eller balans.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Välj spelaren",
+      "text": "Öppna spelaren på skärmen Multi-Room eller på dess kort för aktuell uppspelning."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Öppna bladet Ljud",
+      "text": "Tryck på justeringsknappen bredvid volymraden."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Flytta reglagen",
+      "text": "Dra Bas, Diskant, Subwoofer eller Balans, eller välj ett ljudläge. Appen läser tillbaka värdet för att bekräfta det."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hem",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Användarguide",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Bas, diskant och balans",
+      "item": "https://avrmaestro.com/guide/multi-room/native-tone/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/sv/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Meny" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Sök i guiden..." data-i18n-empty="Inga träffar för" data-i18n-language="Språk">
+      <a href="/sv/">Hem</a>
+      <a href="/sv/guide/">Användarguide</a>
+      <a href="/sv/receivers/">Mottagare</a>
+      <a href="/sv/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/sv/best-denon-marantz-app/">Därför byter man</a>
+      <a href="/sv/#top" class="cta">Ladda ner</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/sv/">Hem</a> &rsaquo; <a href="/sv/guide/">Användarguide</a> &rsaquo; <a href="/sv/guide/multi-room/">Multi-Room</a> &rsaquo; Bas, diskant och balans</div>
+      <div class="eyebrow">Inbyggd ton</div>
+      <h1>Inbyggda <span class="g">tonkontroller</span> för HEOS-streamingspelare</h1>
+      <p>HEOS-streamingspelare som svarar på tonkontrollerna får ett blad Ljud i AVR Maestro, med Bas, Diskant, Subwoofer, Balans och en ljudlägesväljare. Varje intervall kommer från själva spelaren, och en kontroll som spelaren inte erbjuder visas helt enkelt inte.</p>
+    </div>
+  </div>
+</div>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Öppna den</div>
+      <h2>Var bladet Ljud finns</h2>
+    </div>
+    <ul class="plain">
+      <li>På en HEOS-spelare som svarar finns en justeringsknapp bredvid volymraden i uppspelningsfältet och på kortet för aktuell uppspelning. Tryck på den för att öppna bladet <b>Ljud</b>.</li>
+      <li>Bladet kan innehålla reglagen <b>Bas</b>, <b>Diskant</b>, <b>Subwoofer</b> och <b>Balans</b> samt en <b>ljudlägesväljare</b>. Var och en visas bara om spelaren rapporterar den.</li>
+    </ul>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Så förblir det ärligt</div>
+      <h2>Intervall och återläsning kommer från spelaren</h2>
+    </div>
+    <ul class="plain">
+      <li>Intervallet för varje reglage läses från spelarens egen tjänstebeskrivning och skrivs aldrig in i appen.</li>
+      <li>Varje ändring bekräftas genom att värdet läses tillbaka. Om spelaren inte behåller det visar appen det som spelaren har.</li>
+      <li>En kontroll med okänt intervall döljs i stället för att erbjuda ett värde som spelaren inte kan nå, och ett ljudläge som spelaren inte listar erbjuds aldrig.</li>
+      <li>Appen kontrollerar vad en spelare svarar på när anslutningen är klar, sparar ett svar per spelare och visar det bara för den spelare det tillhör.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mottagare</div>
+      <h2>Ton på själva mottagaren</h2>
+    </div>
+    <ul class="plain">
+      <li>En mottagares egna Bas och Diskant finns på sidan Ljud, inte här. De når bara mottagaren när Tonkontroll är på, och Dynamic EQ tar över tonkontrollerna. Se <a href="/sv/guide/sound/">guiden Ljud</a>.</li>
+      <li>En mottagares egen HEOS-spelare tar aldrig emot en HEOS-skrivning av volym eller ljud av. Se <a href="/sv/guide/multi-room/volume/">Volym och ljud av</a> för varför.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Vanliga frågor</div>
+      <h2>Vanliga frågor om ton</h2>
+    </div>
+    <details open><summary>Vilka HEOS-spelare får bas- och diskantkontroller i AVR Maestro?</summary><div class="body">Spelare som svarar på tonkontrollerna. Appen frågar spelaren när anslutningen är klar och visar bladet Ljud bara för det den svarar på.</div></details>
+    <details><summary>Varför visar min spelare Bas och Diskant men ingen Balans?</summary><div class="body">Varje reglage visas bara när spelaren rapporterar det. En kontroll med okänt intervall döljs i stället för att gissas.</div></details>
+    <details><summary>Var ställer jag in bas och diskant på själva mottagaren?</summary><div class="body">På sidan Ljud, under Ton. De fungerar när Tonkontroll är på och Dynamic EQ är av.</div></details>
+    <details><summary>Sitter en ändring kvar?</summary><div class="body">Appen skriver värdet och läser sedan tillbaka det. Det du ser på reglaget är det spelaren rapporterar.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Fortsätt läsa</div>
+      <h2>Relaterade guider</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/sv/guide/multi-room/">Multi-Room</a></h3><p>Alla delar av skärmen Multi-Room: grupper, rum, musik, sökning och kön.</p></div>
+      <div class="gcard"><h3><a href="/sv/guide/sound/">Ljud</a></h3><p>Audyssey, Dirac Live, Dynamic EQ, ton och alla ljudsidor på mottagaren.</p></div>
+      <div class="gcard"><h3><a href="/sv/heos-compatible-denon-marantz-app/">Fungerar med HEOS-aktiverade mottagare</a></h3><p>Vad AVR Maestro gör med HEOS-aktiverade Denon- och Marantz-mottagare, och vad som överlåts åt HEOS-appen.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mer av guiden</div>
+      <h2>Andra guider för AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/sv/guide/getting-started/">Kom igång</a> &middot; <a href="/sv/guide/receivers/">Hantera mottagare</a> &middot; <a href="/sv/guide/navigation/">Navigera i appen</a> &middot; <a href="/sv/guide/search/">Sök</a> &middot; <a href="/sv/guide/home/">Hemskärm</a> &middot; <a href="/sv/guide/volume/">Volymkontroller</a> &middot; <a href="/sv/guide/remote/">Fjärrkontroll</a> &middot; <a href="/sv/guide/multi-zone/">Zoner</a> &middot; <a href="/sv/guide/multi-room/">Multiroom</a> &middot; <a href="/sv/guide/now-playing/">Spelas nu</a> &middot; <a href="/sv/guide/scenes/">Scener</a> &middot; <a href="/sv/guide/sound/">Ljud</a> &middot; <a href="/sv/guide/graphic-eq/">Grafisk EQ</a> &middot; <a href="/sv/guide/speakers/">Högtalare</a> &middot; <a href="/sv/guide/locked-controls/">Varför ett reglage är låst</a> &middot; <a href="/sv/guide/settings/">Inställningar</a> &middot; <a href="/sv/guide/widgets/">Widgetar</a> &middot; <a href="/sv/guide/custom-icons/">Anpassade ikoner</a> &middot; <a href="/sv/guide/on-screen-display/">Skärmvisning</a> &middot; <a href="/sv/guide/languages/">Språk</a> &middot; <a href="/sv/guide/assistant/">Assistenten</a> &middot; <a href="/sv/guide/home-automation/">Hemautomation</a> &middot; <a href="/sv/guide/home-assistant-dashboard/">Home Assistant-instrumentpanel</a> &middot; <a href="/sv/guide/backup/">Säkerhetskopiering och återställning</a> &middot; <a href="/sv/guide/glossary/">Ordlista</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Trimma in varje högtalare från telefonen</h2>
+    <p class="lead" style="margin:0 auto 24px">Engångsköp, inga annonser, inga prenumerationer. Anslut på under en minut.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone"><img alt="Hämta på Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Ladda ner från App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Ladda ner från Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Hämta från Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/sv/guide/">Tillbaka till hela användarguiden &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/sv/">Hem</a>
+      <a href="/sv/guide/">Användarguide</a>
+      <a href="/sv/guide/getting-started/">Kom igång</a>
+      <a href="/sv/receivers/">Mottagare</a>
+      <a href="/sv/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/sv/audyssey-vs-dirac/">Audyssey mot Dirac</a>
+      <a href="/sv/best-denon-marantz-app/">Därför byter man</a>
+      <a href="/sv/help/">Hjälp</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Integritetspolicy</a>
+      <a href="https://www.miyarahub.com/terms.html">Användarvillkor</a>
+    </div>
+    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och är inte knuten till eller godkänd av Denon, Marantz, HEOS, Sound United, Masimo Corporation eller något annat företag som nämns på den här sidan. HEOS är ett varumärke som tillhör sin ägare. Denon, Marantz, HEOS, Audyssey och Dirac Live är varumärken som tillhör sina respektive ägare och används här bara för att ange vilka produkter AVR Maestro fungerar med.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

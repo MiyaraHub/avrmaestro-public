@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Гучність і вимкнення звуку HEOS: група, колонка, ресивер - AVR Maestro</title>
+<meta name="description" content="Гучність групи, повзунок для кожної колонки та чому власний плеєр ресивера з підтримкою HEOS не приймає запису гучності HEOS, тоді як окремі плеєри зберігають гучність і вимкнення звуку." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="uk_UA" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Гучність і вимкнення звуку HEOS: група, колонка, ресивер - AVR Maestro" />
+<meta property="og:description" content="Гучність групи, повзунок для кожної колонки та чому власний плеєр ресивера з підтримкою HEOS не приймає запису гучності HEOS, тоді як окремі плеєри зберігають гучність і вимкнення звуку." />
+<meta property="og:url" content="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Гучність і вимкнення звуку HEOS: група, колонка, ресивер - AVR Maestro" />
+<meta name="twitter:description" content="Гучність групи, повзунок для кожної колонки та чому власний плеєр ресивера з підтримкою HEOS не приймає запису гучності HEOS, тоді як окремі плеєри зберігають гучність і вимкнення звуку." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro - це незалежний застосунок для керування AV-ресиверами Denon і Marantz через вашу локальну мережу.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "uk"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "Гучність і вимкнення звуку HEOS: група, колонка та ресивер",
+      "description": "Гучність групи, повзунок для кожної колонки та чому власний плеєр ресивера з підтримкою HEOS не приймає запису гучності HEOS, тоді як окремі плеєри зберігають гучність і вимкнення звуку.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "uk"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Чому для власного плеєра мого ресивера немає повзунка гучності HEOS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На багатозонному ресивері гучність HEOS його власного плеєра повідомляє про найгучнішу зону, а запис зсуває кожну зону. Натомість AVR Maestro використовує власну гучність ресивера, тож одна зона ніколи не рухає інших."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи зберігають окремі колонки HEOS гучність і вимкнення звуку?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Так, там, де плеєр на них відповідає. Вони показуються на панелі керування відтворенням, на картці поточного відтворення та, для вимкнення звуку, у віджеті Multi-Room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Як збалансувати дві кімнати в групі?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Натисніть «Гучність колонок» на картці групи й пересуньте повзунок кожного учасника. Великий повзунок рухає їх усіх разом."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи змінює повзунок зони головну зону?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ні. У кімнаті зона має власний повзунок гучності, який змінює лише цю зону."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Головна",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Посібник користувача",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Мультирум",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Гучність і вимкнення звуку",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/uk/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Меню" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Пошук у посібнику..." data-i18n-empty="Немає збігів для" data-i18n-language="Мова">
+      <a href="/uk/">Головна</a>
+      <a href="/uk/guide/">Посібник користувача</a>
+      <a href="/uk/receivers/">Ресивери</a>
+      <a href="/uk/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/uk/best-denon-marantz-app/">Чому варто перейти</a>
+      <a href="/uk/#top" class="cta">Завантажити</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/uk/">Головна</a> &rsaquo; <a href="/uk/guide/">Посібник користувача</a> &rsaquo; <a href="/uk/guide/multi-room/">Multi-Room</a> &rsaquo; Гучність і вимкнення звуку</div>
+      <div class="eyebrow">Гучність і вимкнення звуку</div>
+      <h1><span class="g">Гучність</span> і вимкнення звуку HEOS по групах</h1>
+      <p>Група має один повзунок гучності, а кожна колонка має свій. Окремий плеєр HEOS зберігає гучність і вимкнення звуку. Власний плеєр ресивера з підтримкою HEOS не приймає запису гучності HEOS, бо на багатозонному ресивері це зрушило б кожну зону.</p>
+    </div>
+    <div class="hero-shot"><img alt="Розгорнута гучність колонок: один повзунок і кнопка вимкнення звуку на кожного учасника" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Група</div>
+      <h2>Одна гучність групи, один повзунок на колонку</h2>
+    </div>
+    <ul class="plain">
+      <li>Великий повзунок на картці групи - це <b>гучність групи</b>. Пересуньте його, і всі учасники рухаються разом.</li>
+      <li>Натисніть <b>Гучність колонок</b>, щоб отримати повзунок для кожного учасника, кожен зі своїм вимкненням звуку. Використовуйте його, щоб збалансувати тиху кімнату з гучною.</li>
+      <li>Колонка зі вимкненим звуком показує <b>Увімкнути звук</b> і значення 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Розгорнута гучність колонок: один повзунок і кнопка вимкнення звуку на кожного учасника" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Окремі плеєри</div>
+      <h2>Гучність і вимкнення звуку на потоковому плеєрі HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Окремий плеєр HEOS показує гучність і вимкнення звуку на панелі керування відтворенням і на картці поточного відтворення, а вимкнення звуку - у віджеті Multi-Room, коли плеєр на них відповідає.</li>
+      <li>Чи показується елемент керування, визначає перевірка, виконана на плеєрі: відповів - показується, відхилив - приховується, не зчитано - залишається невідомим.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ресивери</div>
+      <h2>Чому власний плеєр ресивера не приймає гучності HEOS</h2>
+    </div>
+    <ul class="plain">
+      <li>Виміряно на Marantz Cinema 30: гучність HEOS власного плеєра ресивера повідомляє про найгучнішу зону, а запис гучності HEOS зсуває головну зону, Zone 2 і Zone 3 на той самий крок.</li>
+      <li>Тому AVR Maestro приховує й відхиляє гучність і вимкнення звуку HEOS для власного плеєра ресивера. Гучність іде через сам ресивер, як на сторінці <a href="/uk/guide/volume/">Керування гучністю</a>, а повзунок зони змінює лише цю зону.</li>
+      <li>Окремих плеєрів це не стосується, а панель тембру залишається. Див. <a href="/uk/guide/multi-room/native-tone/">тональні регулятори</a>.</li>
+      <li>Одна відома прогалина: ресивер, підключений за IP-адресою, що відрізняється від тієї, під якою він сам себе вказує, не розпізнається як власний плеєр ресивера.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Поширені запитання</div>
+      <h2>Поширені запитання про гучність</h2>
+    </div>
+    <details open><summary>Чому для власного плеєра мого ресивера немає повзунка гучності HEOS?</summary><div class="body">На багатозонному ресивері гучність HEOS його власного плеєра повідомляє про найгучнішу зону, а запис зсуває кожну зону. Натомість AVR Maestro використовує власну гучність ресивера, тож одна зона ніколи не рухає інших.</div></details>
+    <details><summary>Чи зберігають окремі колонки HEOS гучність і вимкнення звуку?</summary><div class="body">Так, там, де плеєр на них відповідає. Вони показуються на панелі керування відтворенням, на картці поточного відтворення та, для вимкнення звуку, у віджеті Multi-Room.</div></details>
+    <details><summary>Як збалансувати дві кімнати в групі?</summary><div class="body">Натисніть «Гучність колонок» на картці групи й пересуньте повзунок кожного учасника. Великий повзунок рухає їх усіх разом.</div></details>
+    <details><summary>Чи змінює повзунок зони головну зону?</summary><div class="body">Ні. У кімнаті зона має власний повзунок гучності, який змінює лише цю зону.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Читайте далі</div>
+      <h2>Пов'язані посібники</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/uk/guide/multi-room/">Мультирум</a></h3><p>Кожна частина екрана Multi-Room: групи, кімнати, музика, пошук і черга.</p></div>
+      <div class="gcard"><h3><a href="/uk/guide/volume/">Керування гучністю</a></h3><p>Гучність ресивера, вимкнення звуку, обмеження та відображення рівня.</p></div>
+      <div class="gcard"><h3><a href="/uk/heos-compatible-denon-marantz-app/">Працює з ресиверами з підтримкою HEOS</a></h3><p>Що AVR Maestro робить з ресиверами Denon і Marantz з підтримкою HEOS і що залишає застосунку HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Більше з посібника</div>
+      <h2>Інші посібники AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/uk/guide/getting-started/">Початок роботи</a> &middot; <a href="/uk/guide/receivers/">Керування ресиверами</a> &middot; <a href="/uk/guide/navigation/">Навігація застосунком</a> &middot; <a href="/uk/guide/search/">Пошук</a> &middot; <a href="/uk/guide/home/">Головний екран</a> &middot; <a href="/uk/guide/volume/">Керування гучністю</a> &middot; <a href="/uk/guide/remote/">Пульт</a> &middot; <a href="/uk/guide/multi-zone/">Зони</a> &middot; <a href="/uk/guide/multi-room/">Мультирум</a> &middot; <a href="/uk/guide/now-playing/">Поточне відтворення</a> &middot; <a href="/uk/guide/scenes/">Сцени</a> &middot; <a href="/uk/guide/sound/">Звук</a> &middot; <a href="/uk/guide/graphic-eq/">Графічний еквалайзер</a> &middot; <a href="/uk/guide/speakers/">Акустика</a> &middot; <a href="/uk/guide/locked-controls/">Чому елемент керування заблоковано</a> &middot; <a href="/uk/guide/settings/">Налаштування</a> &middot; <a href="/uk/guide/widgets/">Віджети</a> &middot; <a href="/uk/guide/custom-icons/">Власні піктограми</a> &middot; <a href="/uk/guide/on-screen-display/">Екранне меню</a> &middot; <a href="/uk/guide/languages/">Мови</a> &middot; <a href="/uk/guide/assistant/">Асистент</a> &middot; <a href="/uk/guide/home-automation/">Розумний дім</a> &middot; <a href="/uk/guide/home-assistant-dashboard/">Панель Home Assistant</a> &middot; <a href="/uk/guide/backup/">Резервне копіювання &amp; відновлення</a> &middot; <a href="/uk/guide/glossary/">Глосарій</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Збалансуйте кожну кімнату зі смартфона</h2>
+    <p class="lead" style="margin:0 auto 24px">Разова покупка, без реклами, без підписок. Підключення менш ніж за хвилину.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Доступно в Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Завантажити в App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Завантажити в Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Доступно в Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/uk/guide/">Назад до повного посібника користувача &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/uk/">Головна</a>
+      <a href="/uk/guide/">Посібник користувача</a>
+      <a href="/uk/guide/getting-started/">Початок роботи</a>
+      <a href="/uk/receivers/">Ресивери</a>
+      <a href="/uk/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/uk/audyssey-vs-dirac/">Audyssey і Dirac</a>
+      <a href="/uk/best-denon-marantz-app/">Чому варто перейти</a>
+      <a href="/uk/help/">Допомога</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Політика конфіденційності</a>
+      <a href="https://www.miyarahub.com/terms.html">Умови використання</a>
+    </div>
+    <p class="legal">AVR Maestro - незалежний застосунок від MiyaraHub Technologies LLC, не пов'язаний із Denon, Marantz, HEOS, Sound United, Masimo Corporation чи будь-якою іншою компанією, названою на цій сторінці, і не схвалений ними. HEOS є товарним знаком його власника. Denon, Marantz, HEOS, Audyssey і Dirac Live є товарними знаками відповідних власників і використовуються тут лише для того, щоб указати, з якими пристроями працює AVR Maestro.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="cs" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Místnosti Multi-Room a widget na ploše - AVR Maestro</title>
+<meta name="description" content="Uspořádejte reproduktory HEOS do místností, seskupte celou místnost najednou a připněte reproduktor nebo skupinu na widget Multi-Room na ploše s hlasitostí a ztlumením." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/cs/guide/multi-room/rooms-widget/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="cs_CZ" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Místnosti Multi-Room a widget na ploše - AVR Maestro" />
+<meta property="og:description" content="Uspořádejte reproduktory HEOS do místností, seskupte celou místnost najednou a připněte reproduktor nebo skupinu na widget Multi-Room na ploše s hlasitostí a ztlumením." />
+<meta property="og:url" content="https://avrmaestro.com/cs/guide/multi-room/rooms-widget/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Místnosti Multi-Room a widget na ploše - AVR Maestro" />
+<meta name="twitter:description" content="Uspořádejte reproduktory HEOS do místností, seskupte celou místnost najednou a připněte reproduktor nebo skupinu na widget Multi-Room na ploše s hlasitostí a ztlumením." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro je nezávislá aplikace pro ovládání AV přijímačů Denon a Marantz přes vaši místní síť.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#article",
+      "headline": "Místnosti a widget Multi-Room na ploše pro přijímače s podporou HEOS",
+      "description": "Uspořádejte reproduktory HEOS do místností, seskupte celou místnost najednou a připněte reproduktor nebo skupinu na widget Multi-Room na ploše s hlasitostí a ztlumením.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-organize.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/rooms-widget/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "cs"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Co je místnost v aplikaci AVR Maestro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Místnost je název, který dáte sadě reproduktorů a který se uchovává v aplikaci. Přesuňte reproduktor do místnosti v Možnostech zařízení a pak klepnutím na Seskupit tuto místnost seskupte všechny najednou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Změní přejmenování reproduktoru jeho název i na samotném reproduktoru?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ne. Přejmenovat zařízení změní název jen v aplikaci AVR Maestro a Použít původní název vrátí vlastní název reproduktoru."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Proč na mém widgetu Multi-Room není tlačítko ztlumení?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tlačítko ztlumení se zobrazí, jen když aplikace potvrdila, že přehrávač na ztlumení odpovídá. Přehrávač, který to nepotvrdí, má widget bez něj."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Co widget Multi-Room ovládá u seskupené místnosti?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hlasitost a ztlumení působí na celou skupinu, ne na jeden reproduktor."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#howto",
+  "name": "Jak připnout reproduktor nebo skupinu HEOS na widget Multi-Room",
+  "description": "Připněte reproduktor nebo skupinu, aby jeho přehrávání a hlasitost byly na vaší ploše.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Otevřete Multi-Room",
+      "text": "Otevřete obrazovku Multi-Room z Domů nebo z Navigace."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Zvolte Připnout na widget na domovské obrazovce",
+      "text": "Otevřete možnosti reproduktoru nebo skupiny a zvolte Připnout na widget na domovské obrazovce."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Přidejte widget",
+      "text": "Pokud jste to ještě neudělali, přidejte widget Multi-Room na plochu. Zobrazuje připnutý reproduktor nebo skupinu."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Domů",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Uživatelská příručka",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Místnosti a widget",
+      "item": "https://avrmaestro.com/guide/multi-room/rooms-widget/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Přejít na obsah</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/cs/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Nabídka" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Hledat v příručce..." data-i18n-empty="Žádné výsledky pro" data-i18n-language="Jazyk">
+      <a href="/cs/">Domů</a>
+      <a href="/cs/guide/">Uživatelská příručka</a>
+      <a href="/cs/receivers/">Přijímače</a>
+      <a href="/cs/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/cs/best-denon-marantz-app/">Proč přejít</a>
+      <a href="/cs/#top" class="cta">Stáhnout</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/cs/">Domů</a> &rsaquo; <a href="/cs/guide/">Uživatelská příručka</a> &rsaquo; <a href="/cs/guide/multi-room/">Multi-Room</a> &rsaquo; Místnosti a widget</div>
+      <div class="eyebrow">Místnosti a widget</div>
+      <h1><span class="g">Místnosti</span> a widget Multi-Room na ploše</h1>
+      <p>Místnosti jsou vaše vlastní názvy míst, kde reproduktory stojí, a uchovávají se v aplikaci AVR Maestro. Rozdělte reproduktory do místností, seskupte místnost jedním klepnutím a pak připněte reproduktor nebo skupinu na widget Multi-Room, abyste mohli přehrávání, hlasitost a ztlumení ovládat z plochy.</p>
+    </div>
+    <div class="hero-shot"><img alt="List Uspořádat s místnostmi a možnostmi zařízení" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Místnosti</div>
+      <h2>Vytvořte místnosti a přesuňte do nich reproduktory</h2>
+    </div>
+    <ul class="plain">
+      <li>Klepněte na <b>Uspořádat</b> na obrazovce Multi-Room. <b>Přidat místnost</b> vytvoří místnost.</li>
+      <li>Reproduktor přesunete pomocí <b>Možnosti zařízení &rarr; Přesunout do místnosti</b>, nebo stisknutím, podržením a přetažením jeho štítku na místnost.</li>
+      <li>Jakmile jsou reproduktory v místnostech, <b>Seskupit tuto místnost</b> seskupí všechny najednou.</li>
+      <li><b>Přejmenovat zařízení</b> změní název reproduktoru jen v této aplikaci. <b>Použít původní název</b> ho vrátí zpět.</li>
+      <li>Víczónový přijímač může dát Zónu 2 nebo Zónu 3 do místnosti vedle vašich reproduktorů. V místnosti má zóna vlastní posuvník hlasitosti, který mění jen tuto zónu.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="List Uspořádat s místnostmi a možnostmi zařízení" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="card">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Karta na Domů</div>
+      <h2>Karta Multi-Room na Domů</h2>
+    </div>
+    <ul class="plain">
+      <li>Karta uvádí reproduktory a skupiny jako štítky s tlačítkem <b>Spravovat</b>, které otevře celou obrazovku Multi-Room.</li>
+      <li>Kartu přidejte nebo uspořádejte jako kterýkoli jiný widget na Domů. Viz <a href="/cs/guide/home/">příručka k obrazovce Domů</a>.</li>
+    </ul>
+  </div>
+</section>
+<section id="widget">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Widget</div>
+      <h2>Připnutí reproduktoru nebo skupiny na widget na ploše</h2>
+    </div>
+    <ul class="plain">
+      <li>Zvolte <b>Připnout na widget na domovské obrazovce</b> u reproduktoru nebo skupiny. Aplikace potvrdí zprávou <i>&lt;name&gt; je na widgetu Multi-Room</i>.</li>
+      <li>Widget zobrazuje, co připnutý reproduktor nebo skupina přehrává, s ovládáním přehrávání a hlasitosti. Tlačítko <b>ztlumení</b> se zobrazí, jen když aplikace potvrdila, že ztlumení přehrávače funguje.</li>
+      <li>U seskupené místnosti hlasitost a ztlumení působí na skupinu, ne na jeden reproduktor.</li>
+      <li>Když přepnete aktivní přijímač, widget zapomene svá tlačítka hlasitosti a ztlumení HEOS, takže zastaralé tlačítko nikdy neodešle příkaz HEOS přijímači bez HEOS.</li>
+      <li>Nastavení widgetů, velikosti a barvy pro všechny platformy najdete v <a href="/cs/guide/widgets/">příručce k Widgetům</a>.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Časté dotazy</div>
+      <h2>Časté dotazy k místnostem a widgetu</h2>
+    </div>
+    <details open><summary>Co je místnost v aplikaci AVR Maestro?</summary><div class="body">Místnost je název, který dáte sadě reproduktorů a který se uchovává v aplikaci. Přesuňte reproduktor do místnosti v Možnostech zařízení a pak klepnutím na Seskupit tuto místnost seskupte všechny najednou.</div></details>
+    <details><summary>Změní přejmenování reproduktoru jeho název i na samotném reproduktoru?</summary><div class="body">Ne. Přejmenovat zařízení změní název jen v aplikaci AVR Maestro a Použít původní název vrátí vlastní název reproduktoru.</div></details>
+    <details><summary>Proč na mém widgetu Multi-Room není tlačítko ztlumení?</summary><div class="body">Tlačítko ztlumení se zobrazí, jen když aplikace potvrdila, že přehrávač na ztlumení odpovídá. Přehrávač, který to nepotvrdí, má widget bez něj.</div></details>
+    <details><summary>Co widget Multi-Room ovládá u seskupené místnosti?</summary><div class="body">Hlasitost a ztlumení působí na celou skupinu, ne na jeden reproduktor.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Čtěte dál</div>
+      <h2>Související příručky</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/cs/guide/multi-room/">Multi-Room</a></h3><p>Každá část obrazovky Multi-Room: skupiny, místnosti, hudba, vyhledávání a fronta.</p></div>
+      <div class="gcard"><h3><a href="/cs/guide/widgets/">Widgety</a></h3><p>Každý widget na ploše s velikostmi, barvami a obnovováním.</p></div>
+      <div class="gcard"><h3><a href="/cs/heos-compatible-denon-marantz-app/">Funguje s přijímači s podporou HEOS</a></h3><p>Co aplikace AVR Maestro dělá s přijímači Denon a Marantz s podporou HEOS a co ponechává aplikaci HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Další z průvodce</div>
+      <h2>Další průvodce aplikací AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/cs/guide/getting-started/">Začínáme</a> &middot; <a href="/cs/guide/receivers/">Správa přijímačů</a> &middot; <a href="/cs/guide/navigation/">Navigace v aplikaci</a> &middot; <a href="/cs/guide/search/">Hledání</a> &middot; <a href="/cs/guide/home/">Domovská obrazovka</a> &middot; <a href="/cs/guide/volume/">Ovládání hlasitosti</a> &middot; <a href="/cs/guide/remote/">Dálkový ovladač</a> &middot; <a href="/cs/guide/multi-zone/">Zóny</a> &middot; <a href="/cs/guide/multi-room/">Více místností</a> &middot; <a href="/cs/guide/now-playing/">Právě hraje</a> &middot; <a href="/cs/guide/scenes/">Scény</a> &middot; <a href="/cs/guide/sound/">Zvuk</a> &middot; <a href="/cs/guide/graphic-eq/">Grafický ekvalizér</a> &middot; <a href="/cs/guide/speakers/">Reproduktory</a> &middot; <a href="/cs/guide/locked-controls/">Proč je ovládací prvek uzamčen</a> &middot; <a href="/cs/guide/settings/">Nastavení</a> &middot; <a href="/cs/guide/widgets/">Widgety</a> &middot; <a href="/cs/guide/custom-icons/">Vlastní ikony</a> &middot; <a href="/cs/guide/on-screen-display/">Zobrazení na obrazovce</a> &middot; <a href="/cs/guide/languages/">Jazyky</a> &middot; <a href="/cs/guide/assistant/">Asistent</a> &middot; <a href="/cs/guide/home-automation/">Domácí automatizace</a> &middot; <a href="/cs/guide/home-assistant-dashboard/">Dashboard Home Assistant</a> &middot; <a href="/cs/guide/backup/">Záloha a obnova</a> &middot; <a href="/cs/guide/glossary/">Slovníček</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Mějte své místnosti na ploše</h2>
+    <p class="lead" style="margin:0 auto 24px">Jednorázový nákup, žádné reklamy, žádná předplatná. Připojení za méně než minutu.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget"><img alt="Stáhnout z Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Stáhnout z App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Stáhnout z Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Stáhnout z Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/cs/guide/">Zpět na celého Uživatelského průvodce &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/cs/">Domů</a>
+      <a href="/cs/guide/">Uživatelská příručka</a>
+      <a href="/cs/guide/getting-started/">Začínáme</a>
+      <a href="/cs/receivers/">Přijímače</a>
+      <a href="/cs/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/cs/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/cs/best-denon-marantz-app/">Proč přejít</a>
+      <a href="/cs/help/">Nápověda</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Zásady ochrany osobních údajů</a>
+      <a href="https://www.miyarahub.com/terms.html">Podmínky použití</a>
+    </div>
+    <p class="legal">Aplikace AVR Maestro je nezávislá aplikace společnosti MiyaraHub Technologies LLC a není nijak spojena se společnostmi Denon, Marantz, HEOS, Sound United, Masimo Corporation ani žádnou jinou společností uvedenou na této stránce, ani jimi není podporována. HEOS je ochranná známka svého vlastníka. Denon, Marantz, HEOS, Audyssey a Dirac Live jsou ochranné známky svých příslušných vlastníků a jsou zde použity pouze k uvedení, se kterými produkty aplikace AVR Maestro funguje.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

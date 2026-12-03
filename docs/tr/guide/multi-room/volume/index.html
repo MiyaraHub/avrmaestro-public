@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS Ses ve Sessize Alma: Grup, Hoparlör, Alıcı - AVR Maestro</title>
+<meta name="description" content="Grup sesi, hoparlör başına bir kaydırıcı ve HEOS özellikli bir alıcının kendi oynatıcısının neden HEOS ses yazımı kabul etmediği; bağımsız oynatıcılar ise ses ve sessize almayı korur." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="tr_TR" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOS Ses ve Sessize Alma: Grup, Hoparlör, Alıcı - AVR Maestro" />
+<meta property="og:description" content="Grup sesi, hoparlör başına bir kaydırıcı ve HEOS özellikli bir alıcının kendi oynatıcısının neden HEOS ses yazımı kabul etmediği; bağımsız oynatıcılar ise ses ve sessize almayı korur." />
+<meta property="og:url" content="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS Ses ve Sessize Alma: Grup, Hoparlör, Alıcı - AVR Maestro" />
+<meta name="twitter:description" content="Grup sesi, hoparlör başına bir kaydırıcı ve HEOS özellikli bir alıcının kendi oynatıcısının neden HEOS ses yazımı kabul etmediği; bağımsız oynatıcılar ise ses ve sessize almayı korur." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro, Denon ve Marantz AV alıcılarını yerel ağınız üzerinden kontrol etmeniz için geliştirilmiş bağımsız bir uygulamadır.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "tr"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOS ses ve sessize alma: grup, hoparlör ve alıcı",
+      "description": "Grup sesi, hoparlör başına bir kaydırıcı ve HEOS özellikli bir alıcının kendi oynatıcısının neden HEOS ses yazımı kabul etmediği; bağımsız oynatıcılar ise ses ve sessize almayı korur.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "tr"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Alıcımın kendi oynatıcısında neden HEOS ses kaydırıcısı yok?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Çok bölgeli bir alıcıda, kendi oynatıcısının HEOS sesi en yüksek bölgeyi bildirir ve bir yazım tüm bölgeleri kaydırır. AVR Maestro bunun yerine alıcının kendi sesini kullanır; böylece bir bölge diğerlerini asla oynatmaz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bağımsız HEOS hoparlörleri ses ve sessize almayı korur mu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet, oynatıcı yanıt verdiği yerde. Oynatma çubuğunda, şu anda çalan kartında ve sessize alma için Çoklu Oda widget'ında görünürler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bir gruptaki iki odayı nasıl dengelerim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Grup kartında Hoparlör ses seviyeleri'ne dokunun ve her üyenin kaydırıcısını hareket ettirin. Büyük kaydırıcı hepsini birlikte hareket ettirir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bölge kaydırıcısı ana bölgeyi değiştirir mi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. Bir odada bölgenin kendi ses kaydırıcısı vardır ve yalnızca o bölgeyi değiştirir."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Ana Sayfa",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Kullanım Kılavuzu",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Çoklu Oda",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Ses ve sessize alma",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/tr/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Menü" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Kılavuzda ara..." data-i18n-empty="Eşleşme bulunamadı:" data-i18n-language="Dil">
+      <a href="/tr/">Ana Sayfa</a>
+      <a href="/tr/guide/">Kullanım Kılavuzu</a>
+      <a href="/tr/receivers/">Alıcılar</a>
+      <a href="/tr/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/tr/best-denon-marantz-app/">Neden geçmelisiniz</a>
+      <a href="/tr/#top" class="cta">İndir</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/tr/">Ana Sayfa</a> &rsaquo; <a href="/tr/guide/">Kullanım Kılavuzu</a> &rsaquo; <a href="/tr/guide/multi-room/">Çoklu Oda</a> &rsaquo; Ses ve sessize alma</div>
+      <div class="eyebrow">Ses ve sessize alma</div>
+      <h1>HEOS <span class="g">ses</span> ve sessize alma, grup grup</h1>
+      <p>Bir grubun tek ses kaydırıcısı vardır ve her hoparlörün kendi kaydırıcısı vardır. Bağımsız bir HEOS oynatıcısı ses ve sessize almayı korur. HEOS özellikli bir alıcının kendi oynatıcısı HEOS ses yazımı kabul etmez, çünkü çok bölgeli bir alıcıda bu her bölgeyi oynatırdı.</p>
+    </div>
+    <div class="hero-shot"><img alt="Genişletilmiş hoparlör ses seviyeleri, her üye için bir kaydırıcı ve sessiz düğmesi" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Grup</div>
+      <h2>Tek grup sesi, hoparlör başına bir kaydırıcı</h2>
+    </div>
+    <ul class="plain">
+      <li>Grup kartındaki büyük kaydırıcı <b>grup sesidir</b>. Onu hareket ettirin; her üye birlikte hareket eder.</li>
+      <li>Üye başına bir kaydırıcı ve her birinin kendi sessize alması için <b>Hoparlör ses seviyeleri</b>'ne dokunun. Sessiz bir odayı gürültülü bir odayla dengelemek için kullanın.</li>
+      <li>Sessize alınan bir hoparlörde <b>Sesi aç</b> yazar ve %0 gösterir.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Genişletilmiş hoparlör ses seviyeleri, her üye için bir kaydırıcı ve sessiz düğmesi" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Bağımsız oynatıcılar</div>
+      <h2>Bir HEOS akış oynatıcısında ses ve sessize alma</h2>
+    </div>
+    <ul class="plain">
+      <li>Bağımsız bir HEOS oynatıcısı, yanıt verdiğinde ses ve sessize almayı oynatma çubuğunda ve şu anda çalan kartında, sessize almayı ise Çoklu Oda widget'ında gösterir.</li>
+      <li>Bir kontrolün gösterilip gösterilmeyeceği oynatıcıya karşı çalıştırılan bir sorgudan gelir: yanıtlandıysa gösterilir, reddedildiyse gizlenir, okunmadıysa bilinmeyen kalır.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Alıcılar</div>
+      <h2>Alıcının kendi oynatıcısı neden HEOS sesi kabul etmez</h2>
+    </div>
+    <ul class="plain">
+      <li>Marantz Cinema 30 üzerinde ölçüldü: alıcının kendi oynatıcısının HEOS sesi en yüksek bölgeyi bildirir ve bir HEOS ses yazımı ana bölgeyi, Bölge 2'yi ve Bölge 3'ü aynı adımla kaydırır.</li>
+      <li>Bu yüzden AVR Maestro, alıcının kendi oynatıcısı için HEOS ses ve sessize almayı gizler ve reddeder. Ses, <a href="/tr/guide/volume/">Ses Kontrolleri</a> sayfasındaki gibi alıcının kendisi üzerinden gider ve bir bölge kaydırıcısı yalnızca o bölgeyi değiştirir.</li>
+      <li>Bağımsız oynatıcılar etkilenmez ve ton sayfası kalır. Bkz. <a href="/tr/guide/multi-room/native-tone/">ton kontrolleri</a>.</li>
+      <li>Bilinen bir eksik: kendini listelediği adresten farklı bir IP adresiyle bağlanan alıcı, alıcının kendi oynatıcısı olarak tanınmaz.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Sık sorulan sorular</div>
+      <h2>Ses SSS</h2>
+    </div>
+    <details open><summary>Alıcımın kendi oynatıcısında neden HEOS ses kaydırıcısı yok?</summary><div class="body">Çok bölgeli bir alıcıda, kendi oynatıcısının HEOS sesi en yüksek bölgeyi bildirir ve bir yazım tüm bölgeleri kaydırır. AVR Maestro bunun yerine alıcının kendi sesini kullanır; böylece bir bölge diğerlerini asla oynatmaz.</div></details>
+    <details><summary>Bağımsız HEOS hoparlörleri ses ve sessize almayı korur mu?</summary><div class="body">Evet, oynatıcı yanıt verdiği yerde. Oynatma çubuğunda, şu anda çalan kartında ve sessize alma için Çoklu Oda widget'ında görünürler.</div></details>
+    <details><summary>Bir gruptaki iki odayı nasıl dengelerim?</summary><div class="body">Grup kartında Hoparlör ses seviyeleri'ne dokunun ve her üyenin kaydırıcısını hareket ettirin. Büyük kaydırıcı hepsini birlikte hareket ettirir.</div></details>
+    <details><summary>Bölge kaydırıcısı ana bölgeyi değiştirir mi?</summary><div class="body">Hayır. Bir odada bölgenin kendi ses kaydırıcısı vardır ve yalnızca o bölgeyi değiştirir.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Okumaya devam edin</div>
+      <h2>İlgili kılavuzlar</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/tr/guide/multi-room/">Çoklu Oda</a></h3><p>Çoklu Oda ekranının her bölümü: gruplar, odalar, müzik, arama ve sıra.</p></div>
+      <div class="gcard"><h3><a href="/tr/guide/volume/">Ses Kontrolleri</a></h3><p>Alıcı sesi, sessize alma, sınırlar ve seviye göstergesi.</p></div>
+      <div class="gcard"><h3><a href="/tr/heos-compatible-denon-marantz-app/">HEOS özellikli alıcılarla çalışır</a></h3><p>AVR Maestro'nun HEOS özellikli Denon ve Marantz alıcılarla neler yaptığı ve nelerin HEOS uygulamasına bırakıldığı.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Rehberin devamı</div>
+      <h2>Diğer AVR Maestro rehberleri</h2>
+    </div>
+    <p class="lead"><a href="/tr/guide/getting-started/">Başlarken</a> &middot; <a href="/tr/guide/receivers/">Alıcıları yönet</a> &middot; <a href="/tr/guide/navigation/">Uygulamada gezinme</a> &middot; <a href="/tr/guide/search/">Arama</a> &middot; <a href="/tr/guide/home/">Ana Ekran</a> &middot; <a href="/tr/guide/volume/">Ses Kontrolleri</a> &middot; <a href="/tr/guide/remote/">Uzaktan Kumanda</a> &middot; <a href="/tr/guide/multi-zone/">Bölgeler</a> &middot; <a href="/tr/guide/multi-room/">Çoklu Oda</a> &middot; <a href="/tr/guide/now-playing/">Şu An Çalıyor</a> &middot; <a href="/tr/guide/scenes/">Sahneler</a> &middot; <a href="/tr/guide/sound/">Ses</a> &middot; <a href="/tr/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/tr/guide/speakers/">Hoparlörler</a> &middot; <a href="/tr/guide/locked-controls/">Bir kontrol neden kilitli</a> &middot; <a href="/tr/guide/settings/">Ayarlar</a> &middot; <a href="/tr/guide/widgets/">Widget'lar</a> &middot; <a href="/tr/guide/custom-icons/">Özel Simgeler</a> &middot; <a href="/tr/guide/on-screen-display/">Ekran Menüsü</a> &middot; <a href="/tr/guide/languages/">Diller</a> &middot; <a href="/tr/guide/assistant/">Asistan</a> &middot; <a href="/tr/guide/home-automation/">Ev Otomasyonu</a> &middot; <a href="/tr/guide/home-assistant-dashboard/">Home Assistant panosu</a> &middot; <a href="/tr/guide/backup/">Yedekleme ve Geri Yükleme</a> &middot; <a href="/tr/guide/glossary/">Sözlük</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Her odayı telefonunuzdan dengeleyin</h2>
+    <p class="lead" style="margin:0 auto 24px">Tek seferlik satın alma, reklamsız, abonelik yok. Bir dakikadan kısa sürede bağlanın.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Google Play üzerinden edinin" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="App Store üzerinden indirin" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Mac App Store üzerinden indirin" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Microsoft Store üzerinden edinin" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/tr/guide/">Tam Kullanım Kılavuzuna dön &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/tr/">Ana Sayfa</a>
+      <a href="/tr/guide/">Kullanım Kılavuzu</a>
+      <a href="/tr/guide/getting-started/">Başlarken</a>
+      <a href="/tr/receivers/">Alıcılar</a>
+      <a href="/tr/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/tr/audyssey-vs-dirac/">Audyssey ve Dirac</a>
+      <a href="/tr/best-denon-marantz-app/">Neden geçmelisiniz</a>
+      <a href="/tr/help/">Yardım</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Gizlilik politikası</a>
+      <a href="https://www.miyarahub.com/terms.html">Kullanım koşulları</a>
+    </div>
+    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC tarafından geliştirilen bağımsız bir uygulamadır; Denon, Marantz, HEOS, Sound United, Masimo Corporation veya bu sayfada adı geçen başka hiçbir şirketle bağlantılı değildir ve onlar tarafından onaylanmamıştır. HEOS, sahibinin ticari markasıdır. Denon, Marantz, HEOS, Audyssey ve Dirac Live, ilgili sahiplerinin ticari markalarıdır ve burada yalnızca AVR Maestro'nun hangi ürünlerle çalıştığını belirtmek için kullanılmıştır.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

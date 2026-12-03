@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOSの音量とミュート: グループ、スピーカー、レシーバー - AVR Maestro</title>
+<meta name="description" content="グループ音量、スピーカーごとの1本のスライダー、そしてHEOS対応レシーバー自身のプレーヤーがHEOSの音量書き込みを受け付けず、単体プレーヤーでは音量とミュートが使える理由。" />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOSの音量とミュート: グループ、スピーカー、レシーバー - AVR Maestro" />
+<meta property="og:description" content="グループ音量、スピーカーごとの1本のスライダー、そしてHEOS対応レシーバー自身のプレーヤーがHEOSの音量書き込みを受け付けず、単体プレーヤーでは音量とミュートが使える理由。" />
+<meta property="og:url" content="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOSの音量とミュート: グループ、スピーカー、レシーバー - AVR Maestro" />
+<meta name="twitter:description" content="グループ音量、スピーカーごとの1本のスライダー、そしてHEOS対応レシーバー自身のプレーヤーがHEOSの音量書き込みを受け付けず、単体プレーヤーでは音量とミュートが使える理由。" />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestroは、ローカルネットワーク経由でDenonとMarantzのAVレシーバーを操作する独立系アプリです。",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "ja"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOSの音量とミュート: グループ、スピーカー、レシーバー",
+      "description": "グループ音量、スピーカーごとの1本のスライダー、そしてHEOS対応レシーバー自身のプレーヤーがHEOSの音量書き込みを受け付けず、単体プレーヤーでは音量とミュートが使える理由。",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "ja"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "レシーバー自身のプレーヤーにHEOSの音量スライダーがないのはなぜですか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "マルチゾーンレシーバーでは、そのプレーヤーのHEOS音量は最も大きいゾーンの値を報告し、書き込むとすべてのゾーンがずれます。そのためAVR Maestroアプリはレシーバー自身の音量を使い、1つのゾーンがほかのゾーンを動かすことがないようにしています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "単体のHEOSスピーカーでも音量とミュートは使えますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、プレーヤーが応答する場合に使えます。トランスポートバー、再生中カード、そしてミュートはマルチルームウィジェットに表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "グループ内の2つの部屋の音量バランスを取るには?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "グループカードで「スピーカーの音量」をタップし、各メンバーのスライダーを動かします。大きなスライダーは全員を一緒に動かします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ゾーンのスライダーでメインゾーンも変わりますか?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。ルーム内では、ゾーンにそのゾーンだけを変更する専用の音量スライダーがあります。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ユーザーガイド",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "マルチルーム",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "音量とミュート",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">コンテンツへスキップ</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/ja/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="メニュー" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="ガイドを検索..." data-i18n-empty="一致する結果がありません:" data-i18n-language="言語">
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/guide/">ユーザーガイド</a>
+      <a href="/ja/receivers/">対応レシーバー</a>
+      <a href="/ja/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ja/best-denon-marantz-app/">乗り換える理由</a>
+      <a href="/ja/#top" class="cta">ダウンロード</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/ja/">ホーム</a> &rsaquo; <a href="/ja/guide/">ユーザーガイド</a> &rsaquo; <a href="/ja/guide/multi-room/">マルチルーム</a> &rsaquo; 音量とミュート</div>
+      <div class="eyebrow">音量とミュート</div>
+      <h1>グループごとのHEOS<span class="g">音量</span>とミュート</h1>
+      <p>グループには音量スライダーが1本あり、各スピーカーにもそれぞれあります。単体のHEOSプレーヤーでは音量とミュートが使えます。HEOS対応レシーバー自身のプレーヤーは、マルチゾーンレシーバーではすべてのゾーンが動いてしまうため、HEOSの音量書き込みを受け付けません。</p>
+    </div>
+    <div class="hero-shot"><img alt="展開したスピーカーの音量。メンバーごとにスライダーとミュートボタンがあります" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">グループ</div>
+      <h2>グループ音量が1つ、スピーカーごとにスライダーが1本</h2>
+    </div>
+    <ul class="plain">
+      <li>グループカードの大きなスライダーが<b>グループ音量</b>です。動かすと、すべてのメンバーが一緒に動きます。</li>
+      <li><b>スピーカーの音量</b>をタップすると、各メンバーにミュート付きのスライダーが1本ずつ表示されます。静かな部屋と大きな音の部屋のバランスを取るのに使えます。</li>
+      <li>ミュート中のスピーカーには<b>ミュート解除</b>と表示され、0%と読み取られます。</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="展開したスピーカーの音量。メンバーごとにスライダーとミュートボタンがあります" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">単体プレーヤー</div>
+      <h2>HEOSストリーミングプレーヤーの音量とミュート</h2>
+    </div>
+    <ul class="plain">
+      <li>単体のHEOSプレーヤーは、応答する場合、トランスポートバーと再生中カードに音量とミュートを、マルチルームウィジェットにミュートを表示します。</li>
+      <li>コントロールを表示するかどうかは、プレーヤーに対して実行するプローブで決まります。応答があれば表示、拒否されれば非表示、読み取れなければ不明のままです。</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">対応レシーバー</div>
+      <h2>レシーバー自身のプレーヤーがHEOSの音量を受け付けない理由</h2>
+    </div>
+    <ul class="plain">
+      <li>Marantz Cinema 30での測定結果: レシーバー自身のプレーヤーのHEOS音量は最も大きいゾーンの値を報告し、HEOSの音量を書き込むと、メインゾーン、Zone 2、Zone 3が同じ幅だけずれます。</li>
+      <li>そのためAVR Maestroアプリは、レシーバー自身のプレーヤーに対するHEOSの音量とミュートを非表示にして受け付けません。音量は、<a href="/ja/guide/volume/">音量コントロール</a>ページと同じくレシーバー自身を通して操作し、ゾーンのスライダーはそのゾーンだけを変更します。</li>
+      <li>単体プレーヤーには影響がなく、トーンシートもそのままです。<a href="/ja/guide/multi-room/native-tone/">トーンコントロール</a>をご覧ください。</li>
+      <li>既知の制限が1つあります。レシーバー自身が登録しているIPアドレスと異なるIPアドレスで接続したレシーバーは、そのレシーバー自身のプレーヤーとして認識されません。</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">よくある質問</div>
+      <h2>音量のよくある質問</h2>
+    </div>
+    <details open><summary>レシーバー自身のプレーヤーにHEOSの音量スライダーがないのはなぜですか?</summary><div class="body">マルチゾーンレシーバーでは、そのプレーヤーのHEOS音量は最も大きいゾーンの値を報告し、書き込むとすべてのゾーンがずれます。そのためAVR Maestroアプリはレシーバー自身の音量を使い、1つのゾーンがほかのゾーンを動かすことがないようにしています。</div></details>
+    <details><summary>単体のHEOSスピーカーでも音量とミュートは使えますか?</summary><div class="body">はい、プレーヤーが応答する場合に使えます。トランスポートバー、再生中カード、そしてミュートはマルチルームウィジェットに表示されます。</div></details>
+    <details><summary>グループ内の2つの部屋の音量バランスを取るには?</summary><div class="body">グループカードで「スピーカーの音量」をタップし、各メンバーのスライダーを動かします。大きなスライダーは全員を一緒に動かします。</div></details>
+    <details><summary>ゾーンのスライダーでメインゾーンも変わりますか?</summary><div class="body">いいえ。ルーム内では、ゾーンにそのゾーンだけを変更する専用の音量スライダーがあります。</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">続けて読む</div>
+      <h2>関連ガイド</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/ja/guide/multi-room/">マルチルーム</a></h3><p>マルチルーム画面のすべて: グループ、ルーム、音楽、検索、キュー。</p></div>
+      <div class="gcard"><h3><a href="/ja/guide/volume/">音量コントロール</a></h3><p>レシーバーの音量、ミュート、制限、レベル表示。</p></div>
+      <div class="gcard"><h3><a href="/ja/heos-compatible-denon-marantz-app/">HEOS対応レシーバーで利用可能</a></h3><p>HEOS対応のDenon・MarantzレシーバーでAVR Maestroアプリができること、およびHEOSアプリに任せていること。</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">ガイドをもっと見る</div>
+      <h2>AVR Maestroのその他のガイド</h2>
+    </div>
+    <p class="lead"><a href="/ja/guide/getting-started/">はじめに</a> &middot; <a href="/ja/guide/receivers/">レシーバーを管理</a> &middot; <a href="/ja/guide/navigation/">アプリの操作</a> &middot; <a href="/ja/guide/search/">検索</a> &middot; <a href="/ja/guide/home/">ホーム画面</a> &middot; <a href="/ja/guide/volume/">音量コントロール</a> &middot; <a href="/ja/guide/remote/">リモコン</a> &middot; <a href="/ja/guide/multi-zone/">ゾーン</a> &middot; <a href="/ja/guide/multi-room/">Multi-Room</a> &middot; <a href="/ja/guide/now-playing/">再生中</a> &middot; <a href="/ja/guide/scenes/">シーン</a> &middot; <a href="/ja/guide/sound/">サウンド</a> &middot; <a href="/ja/guide/graphic-eq/">グラフィックEQ</a> &middot; <a href="/ja/guide/speakers/">スピーカー</a> &middot; <a href="/ja/guide/locked-controls/">コントロールがロックされる理由</a> &middot; <a href="/ja/guide/settings/">設定</a> &middot; <a href="/ja/guide/widgets/">ウィジェット</a> &middot; <a href="/ja/guide/custom-icons/">カスタムアイコン</a> &middot; <a href="/ja/guide/on-screen-display/">オンスクリーンディスプレイ</a> &middot; <a href="/ja/guide/languages/">言語</a> &middot; <a href="/ja/guide/assistant/">アシスタント</a> &middot; <a href="/ja/guide/home-automation/">ホームオートメーション</a> &middot; <a href="/ja/guide/home-assistant-dashboard/">Home Assistantダッシュボード</a> &middot; <a href="/ja/guide/backup/">バックアップと復元</a> &middot; <a href="/ja/guide/glossary/">用語集</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>スマートフォンからすべての部屋の音量を調整</h2>
+    <p class="lead" style="margin:0 auto 24px">買い切り、広告なし、サブスクリプションなし。1分足らずで接続できます。</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Google Playで手に入れよう" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="App Storeからダウンロード" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Mac App Storeからダウンロード" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Microsoft Storeで入手" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/ja/guide/">ユーザーガイド全体に戻る &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/ja/">ホーム</a>
+      <a href="/ja/guide/">ユーザーガイド</a>
+      <a href="/ja/guide/getting-started/">はじめに</a>
+      <a href="/ja/receivers/">対応レシーバー</a>
+      <a href="/ja/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ja/audyssey-vs-dirac/">AudysseyとDirac</a>
+      <a href="/ja/best-denon-marantz-app/">乗り換える理由</a>
+      <a href="/ja/help/">ヘルプ</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">プライバシーポリシー</a>
+      <a href="https://www.miyarahub.com/terms.html">利用規約</a>
+    </div>
+    <p class="legal">AVR Maestroアプリは、MiyaraHub Technologies LLCが提供する独立したアプリであり、Denon、Marantz、HEOS、Sound United、Masimo Corporation、およびこのページに記載されているその他の企業とは提携しておらず、これらの企業による承認も受けていません。HEOSはその所有者の商標です。Denon、Marantz、HEOS、AudysseyおよびDirac Liveは、それぞれの所有者の商標であり、ここではAVR Maestroアプリがどの製品に対応しているかを示すためにのみ使用しています。</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

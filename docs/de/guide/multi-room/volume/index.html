@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>HEOS Lautstärke und Stummschaltung: Gruppe, Lautsprecher, Receiver - AVR Maestro</title>
+<meta name="description" content="Gruppenlautstärke, ein Regler pro Lautsprecher und warum der eigene Player eines Receivers mit HEOS keinen HEOS-Schreibzugriff auf die Lautstärke annimmt, während eigenständige Player Lautstärke und Stummschaltung behalten." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/volume/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/volume/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="HEOS Lautstärke und Stummschaltung: Gruppe, Lautsprecher, Receiver - AVR Maestro" />
+<meta property="og:description" content="Gruppenlautstärke, ein Regler pro Lautsprecher und warum der eigene Player eines Receivers mit HEOS keinen HEOS-Schreibzugriff auf die Lautstärke annimmt, während eigenständige Player Lautstärke und Stummschaltung behalten." />
+<meta property="og:url" content="https://avrmaestro.com/de/guide/multi-room/volume/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEOS Lautstärke und Stummschaltung: Gruppe, Lautsprecher, Receiver - AVR Maestro" />
+<meta name="twitter:description" content="Gruppenlautstärke, ein Regler pro Lautsprecher und warum der eigene Player eines Receivers mit HEOS keinen HEOS-Schreibzugriff auf die Lautstärke annimmt, während eigenständige Player Lautstärke und Stummschaltung behalten." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro ist eine unabhängige App zur Steuerung von Denon- und Marantz-AV-Receivern über Ihr lokales Netzwerk.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "de"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/volume/#article",
+      "headline": "HEOS Lautstärke und Stummschaltung: Gruppe, Lautsprecher und Receiver",
+      "description": "Gruppenlautstärke, ein Regler pro Lautsprecher und warum der eigene Player eines Receivers mit HEOS keinen HEOS-Schreibzugriff auf die Lautstärke annimmt, während eigenständige Player Lautstärke und Stummschaltung behalten.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-speaker-volumes.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/volume/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "de"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/volume/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Warum gibt es keinen HEOS-Lautstärkeregler für den eigenen Player meines Receivers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bei einem Multi-Zone-Receiver meldet die HEOS-Lautstärke seines eigenen Players die lauteste Zone, und ein Schreibzugriff verschiebt jede Zone. AVR Maestro verwendet stattdessen die eigene Lautstärke des Receivers, damit eine Zone nie die anderen verändert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Behalten eigenständige HEOS-Lautsprecher Lautstärke und Stummschaltung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, wo der Player sie beantwortet. Sie erscheinen in der Wiedergabeleiste, auf der Karte für die aktuelle Wiedergabe und, für die Stummschaltung, im Multi-Room-Widget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie gleiche ich zwei Räume in einer Gruppe aneinander an?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tippen Sie auf der Gruppenkarte auf Lautstärke der Lautsprecher und bewegen Sie den Regler jedes Mitglieds. Der große Regler bewegt alle gemeinsam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ändert der Zonenregler die Hauptzone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. In einem Raum hat eine Zone ihren eigenen Lautstärkeregler, der nur diese Zone ändert."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Benutzerhandbuch",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Room",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Lautstärke und Stummschaltung",
+      "item": "https://avrmaestro.com/guide/multi-room/volume/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/de/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Menü" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Handbuch durchsuchen..." data-i18n-empty="Keine Treffer für" data-i18n-language="Sprache">
+      <a href="/de/">Start</a>
+      <a href="/de/guide/">Benutzerhandbuch</a>
+      <a href="/de/receivers/">Receiver</a>
+      <a href="/de/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/de/best-denon-marantz-app/">Warum wechseln</a>
+      <a href="/de/#top" class="cta">Herunterladen</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/de/">Home</a> &rsaquo; <a href="/de/guide/">Benutzerhandbuch</a> &rsaquo; <a href="/de/guide/multi-room/">Multi-Room</a> &rsaquo; Lautstärke und Stummschaltung</div>
+      <div class="eyebrow">Lautstärke und Stummschaltung</div>
+      <h1>HEOS-<span class="g">Lautstärke</span> und Stummschaltung, Gruppe für Gruppe</h1>
+      <p>Eine Gruppe hat einen Lautstärkeregler und jeder Lautsprecher einen eigenen. Ein eigenständiger HEOS-Player behält Lautstärke und Stummschaltung. Der eigene Player eines Receivers mit HEOS nimmt keinen HEOS-Schreibzugriff auf die Lautstärke an, weil er bei einem Multi-Zone-Receiver jede Zone verschieben würde.</p>
+    </div>
+    <div class="hero-shot"><img alt="Aufgeklappte Lautstärke der Lautsprecher, ein Regler und eine Stummschalttaste pro Mitglied" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="group">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gruppe</div>
+      <h2>Eine Gruppenlautstärke, ein Regler pro Lautsprecher</h2>
+    </div>
+    <ul class="plain">
+      <li>Der große Regler auf einer Gruppenkarte ist die <b>Gruppenlautstärke</b>. Bewegen Sie ihn, und jedes Mitglied bewegt sich gemeinsam.</li>
+      <li>Tippen Sie auf <b>Lautstärke der Lautsprecher</b> für einen Regler pro Mitglied, jeder mit eigener Stummschaltung. Nutzen Sie das, um einen leisen Raum gegen einen lauten abzugleichen.</li>
+      <li>Ein stummgeschalteter Lautsprecher zeigt <b>Stummschaltung aufheben</b> und liest 0%.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Aufgeklappte Lautstärke der Lautsprecher, ein Regler und eine Stummschalttaste pro Mitglied" srcset="/screenshots/multi-room-speaker-volumes-662.webp 662w, /screenshots/multi-room-speaker-volumes.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-speaker-volumes.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="player">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Eigenständige Player</div>
+      <h2>Lautstärke und Stummschaltung bei einem HEOS-Streaming-Player</h2>
+    </div>
+    <ul class="plain">
+      <li>Ein eigenständiger HEOS-Player zeigt Lautstärke und Stummschaltung in der Wiedergabeleiste und auf der Karte für die aktuelle Wiedergabe und die Stummschaltung im Multi-Room-Widget, wenn der Player sie beantwortet.</li>
+      <li>Ob ein Bedienelement erscheint, ergibt sich aus einer Abfrage am Player: beantwortet bedeutet angezeigt, abgelehnt bedeutet ausgeblendet, ungelesen bleibt unbekannt.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Receiver</div>
+      <h2>Warum der eigene Player eines Receivers keine HEOS-Lautstärke annimmt</h2>
+    </div>
+    <ul class="plain">
+      <li>Am Marantz Cinema 30 gemessen: Die HEOS-Lautstärke des eigenen Players des Receivers meldet die lauteste Zone, und ein HEOS-Schreibzugriff auf die Lautstärke verschiebt die Hauptzone, Zone 2 und Zone 3 um denselben Schritt.</li>
+      <li>Deshalb blendet AVR Maestro HEOS-Lautstärke und Stummschaltung für den eigenen Player des Receivers aus und verweigert sie. Die Lautstärke läuft über den Receiver selbst, wie auf der Seite <a href="/de/guide/volume/">Lautstärkeregler</a>, und ein Zonenregler ändert nur diese Zone.</li>
+      <li>Eigenständige Player sind nicht betroffen, und das Klangblatt bleibt. Siehe <a href="/de/guide/multi-room/native-tone/">Klangregler</a>.</li>
+      <li>Eine bekannte Lücke: Ein Receiver, der über eine IP-Adresse verbunden ist, die von der abweicht, unter der er sich selbst auflistet, wird nicht als der eigene Player des Receivers erkannt.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Häufige Fragen</div>
+      <h2>FAQ zur Lautstärke</h2>
+    </div>
+    <details open><summary>Warum gibt es keinen HEOS-Lautstärkeregler für den eigenen Player meines Receivers?</summary><div class="body">Bei einem Multi-Zone-Receiver meldet die HEOS-Lautstärke seines eigenen Players die lauteste Zone, und ein Schreibzugriff verschiebt jede Zone. AVR Maestro verwendet stattdessen die eigene Lautstärke des Receivers, damit eine Zone nie die anderen verändert.</div></details>
+    <details><summary>Behalten eigenständige HEOS-Lautsprecher Lautstärke und Stummschaltung?</summary><div class="body">Ja, wo der Player sie beantwortet. Sie erscheinen in der Wiedergabeleiste, auf der Karte für die aktuelle Wiedergabe und, für die Stummschaltung, im Multi-Room-Widget.</div></details>
+    <details><summary>Wie gleiche ich zwei Räume in einer Gruppe aneinander an?</summary><div class="body">Tippen Sie auf der Gruppenkarte auf Lautstärke der Lautsprecher und bewegen Sie den Regler jedes Mitglieds. Der große Regler bewegt alle gemeinsam.</div></details>
+    <details><summary>Ändert der Zonenregler die Hauptzone?</summary><div class="body">Nein. In einem Raum hat eine Zone ihren eigenen Lautstärkeregler, der nur diese Zone ändert.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Weiterlesen</div>
+      <h2>Verwandte Anleitungen</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/de/guide/multi-room/">Multi-Room</a></h3><p>Jeder Teil des Multi-Room-Bildschirms: Gruppen, Räume, Musik, Suche und die Warteschlange.</p></div>
+      <div class="gcard"><h3><a href="/de/guide/volume/">Lautstärkeregler</a></h3><p>Lautstärke des Receivers, Stummschaltung, Grenzen und die Pegelanzeige.</p></div>
+      <div class="gcard"><h3><a href="/de/heos-compatible-denon-marantz-app/">Funktioniert mit Receivern mit HEOS</a></h3><p>Was AVR Maestro mit Denon und Marantz Receivern mit HEOS macht und was der HEOS-App überlassen bleibt.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Mehr aus der Anleitung</div>
+      <h2>Weitere AVR Maestro Anleitungen</h2>
+    </div>
+    <p class="lead"><a href="/de/guide/getting-started/">Erste Schritte</a> &middot; <a href="/de/guide/receivers/">Receiver verwalten</a> &middot; <a href="/de/guide/navigation/">In der App navigieren</a> &middot; <a href="/de/guide/search/">Suche</a> &middot; <a href="/de/guide/home/">Startbildschirm</a> &middot; <a href="/de/guide/volume/">Lautstärkeregler</a> &middot; <a href="/de/guide/remote/">Fernbedienung</a> &middot; <a href="/de/guide/multi-zone/">Zonen</a> &middot; <a href="/de/guide/multi-room/">Multiroom</a> &middot; <a href="/de/guide/now-playing/">Wiedergabe</a> &middot; <a href="/de/guide/scenes/">Szenen</a> &middot; <a href="/de/guide/sound/">Klang</a> &middot; <a href="/de/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/de/guide/speakers/">Lautsprecher</a> &middot; <a href="/de/guide/locked-controls/">Warum ein Regler gesperrt ist</a> &middot; <a href="/de/guide/settings/">Einstellungen</a> &middot; <a href="/de/guide/widgets/">Widgets</a> &middot; <a href="/de/guide/custom-icons/">Eigene Symbole</a> &middot; <a href="/de/guide/on-screen-display/">Bildschirmanzeige</a> &middot; <a href="/de/guide/languages/">Sprachen</a> &middot; <a href="/de/guide/assistant/">Der Assistent</a> &middot; <a href="/de/guide/home-automation/">Hausautomation</a> &middot; <a href="/de/guide/home-assistant-dashboard/">Home-Assistant-Dashboard</a> &middot; <a href="/de/guide/backup/">Sichern &amp; Wiederherstellen</a> &middot; <a href="/de/guide/glossary/">Glossar</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Gleichen Sie jeden Raum vom Smartphone aus ab</h2>
+    <p class="lead" style="margin:0 auto 24px">Einmaliger Kauf, keine Werbung, keine Abos. In unter einer Minute verbunden.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume"><img alt="Jetzt bei Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Laden im App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Laden im Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Jetzt im Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/de/guide/">Zurück zur vollständigen Bedienungsanleitung &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/de/">Start</a>
+      <a href="/de/guide/">Benutzerhandbuch</a>
+      <a href="/de/guide/getting-started/">Erste Schritte</a>
+      <a href="/de/receivers/">Receiver</a>
+      <a href="/de/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/de/audyssey-vs-dirac/">Audyssey vs Dirac</a>
+      <a href="/de/best-denon-marantz-app/">Warum wechseln</a>
+      <a href="/de/help/">Hilfe</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-volume">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Datenschutzerklärung</a>
+      <a href="https://www.miyarahub.com/terms.html">Nutzungsbedingungen</a>
+    </div>
+    <p class="legal">AVR Maestro ist eine unabhängige App von MiyaraHub Technologies LLC und steht in keiner Verbindung zu Denon, Marantz, HEOS, Sound United, Masimo Corporation oder anderen auf dieser Seite genannten Unternehmen und wird von ihnen nicht unterstützt. HEOS ist eine Marke ihres Inhabers. Denon, Marantz, HEOS, Audyssey und Dirac Live sind Marken ihrer jeweiligen Inhaber und werden hier nur verwendet, um anzugeben, mit welchen Produkten AVR Maestro funktioniert.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

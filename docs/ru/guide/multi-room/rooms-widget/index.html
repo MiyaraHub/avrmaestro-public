@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Комнаты Multi-Room и виджет главного экрана - AVR Maestro</title>
+<meta name="description" content="Упорядочивайте колонки HEOS по комнатам, группируйте всю комнату сразу и закрепляйте колонку или группу в виджете Multi-Room на главном экране с громкостью и отключением звука." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/ru/guide/multi-room/rooms-widget/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/rooms-widget/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/rooms-widget/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="uk_UA" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Комнаты Multi-Room и виджет главного экрана - AVR Maestro" />
+<meta property="og:description" content="Упорядочивайте колонки HEOS по комнатам, группируйте всю комнату сразу и закрепляйте колонку или группу в виджете Multi-Room на главном экране с громкостью и отключением звука." />
+<meta property="og:url" content="https://avrmaestro.com/ru/guide/multi-room/rooms-widget/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Комнаты Multi-Room и виджет главного экрана - AVR Maestro" />
+<meta name="twitter:description" content="Упорядочивайте колонки HEOS по комнатам, группируйте всю комнату сразу и закрепляйте колонку или группу в виджете Multi-Room на главном экране с громкостью и отключением звука." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro - независимое приложение для управления AV-ресиверами Denon и Marantz по локальной сети.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#article",
+      "headline": "Комнаты и виджет Multi-Room на главном экране для ресиверов с поддержкой HEOS",
+      "description": "Упорядочивайте колонки HEOS по комнатам, группируйте всю комнату сразу и закрепляйте колонку или группу в виджете Multi-Room на главном экране с громкостью и отключением звука.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-organize.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/rooms-widget/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "ru"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что такое комната в AVR Maestro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Комната - это название, которое вы даёте набору колонок и которое хранится в приложении. Переместите колонку в комнату через «Параметры устройства», затем нажмите «Сгруппировать эту комнату», чтобы сгруппировать их все сразу."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Меняется ли название на самой колонке, если я её переименую?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет. «Переименовать устройство» меняет название только в AVR Maestro, а «Использовать исходное название» возвращает собственное название колонки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему на виджете Multi-Room нет кнопки отключения звука?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Кнопка отключения звука показывается, только если приложение подтвердило, что плеер отвечает на отключение звука. Если плеер этого не подтверждает, виджет остаётся без неё."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чем управляет виджет Multi-Room в сгруппированной комнате?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Громкость и отключение звука действуют на всю группу, а не на одну колонку."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/rooms-widget/#howto",
+  "name": "Как закрепить колонку или группу HEOS в виджете Multi-Room",
+  "description": "Закрепите колонку или группу, чтобы воспроизведение и громкость были на вашем главном экране.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Откройте Multi-Room",
+      "text": "Откройте экран Multi-Room с главного экрана или из навигации."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Выберите «Закрепить в виджете на главном экране»",
+      "text": "Откройте параметры колонки или группы и выберите «Закрепить в виджете на главном экране»."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Добавьте виджет",
+      "text": "Добавьте виджет Multi-Room на главный экран, если вы ещё не сделали этого. Он показывает закреплённую колонку или группу."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Руководство пользователя",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Мультирум",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Комнаты и виджет",
+      "item": "https://avrmaestro.com/guide/multi-room/rooms-widget/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/ru/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Меню" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Поиск по руководству..." data-i18n-empty="Нет совпадений для" data-i18n-language="Язык">
+      <a href="/ru/">Главная</a>
+      <a href="/ru/guide/">Руководство пользователя</a>
+      <a href="/ru/receivers/">Ресиверы</a>
+      <a href="/ru/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ru/best-denon-marantz-app/">Зачем переходить</a>
+      <a href="/ru/#top" class="cta">Скачать</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/ru/">Главная</a> &rsaquo; <a href="/ru/guide/">Руководство пользователя</a> &rsaquo; <a href="/ru/guide/multi-room/">Multi-Room</a> &rsaquo; Комнаты и виджет</div>
+      <div class="eyebrow">Комнаты и виджет</div>
+      <h1><span class="g">Комнаты</span> и виджет Multi-Room на главном экране</h1>
+      <p>Комнаты - это ваши собственные названия мест, где стоят колонки, и они хранятся в AVR Maestro. Распределите колонки по комнатам, сгруппируйте комнату одним нажатием, затем закрепите колонку или группу в виджете Multi-Room, чтобы управлять воспроизведением, громкостью и отключением звука с главного экрана.</p>
+    </div>
+    <div class="hero-shot"><img alt="Панель «Упорядочить» с комнатами и параметрами устройства" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" fetchpriority="high" /></div>
+  </div>
+</div>
+
+<section id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Комнаты</div>
+      <h2>Создайте комнаты и переместите в них колонки</h2>
+    </div>
+    <ul class="plain">
+      <li>Нажмите <b>Упорядочить</b> на экране Multi-Room. <b>Добавить комнату</b> создаёт комнату.</li>
+      <li>Переместите колонку через <b>Параметры устройства &rarr; Переместить в комнату</b> либо нажмите, удержите и перетащите её значок на комнату.</li>
+      <li>Когда колонки распределены по комнатам, кнопка <b>Сгруппировать эту комнату</b> объединяет их все сразу.</li>
+      <li><b>Переименовать устройство</b> меняет название колонки только в этом приложении. <b>Использовать исходное название</b> возвращает прежнее.</li>
+      <li>Многозонный ресивер может поместить Зону 2 или Зону 3 в комнату рядом с вашими колонками. В комнате у зоны есть свой ползунок громкости, который меняет только эту зону.</li>
+    </ul>
+<div class="hero-shot" style="margin-top:20px"><img alt="Панель «Упорядочить» с комнатами и параметрами устройства" srcset="/screenshots/multi-room-organize-662.webp 662w, /screenshots/multi-room-organize.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/multi-room-organize.webp" width="1324" height="2644" loading="lazy" /></div>
+  </div>
+</section>
+<section id="card">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Карточка на главном экране</div>
+      <h2>Карточка Multi-Room на главном экране</h2>
+    </div>
+    <ul class="plain">
+      <li>Карточка показывает колонки и группы в виде значков и кнопку <b>Управление</b>, которая открывает полный экран Multi-Room.</li>
+      <li>Добавляйте или переставляйте карточку, как любой другой виджет главного экрана. См. <a href="/ru/guide/home/">руководство по главному экрану</a>.</li>
+    </ul>
+  </div>
+</section>
+<section id="widget">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Виджет</div>
+      <h2>Закрепите колонку или группу в виджете на главном экране</h2>
+    </div>
+    <ul class="plain">
+      <li>Выберите <b>Закрепить в виджете на главном экране</b> у колонки или группы. Приложение подтвердит это сообщением <i>&lt;name&gt; в виджете Multi-Room</i>.</li>
+      <li>Виджет показывает, что играет закреплённая колонка или группа, и содержит кнопки управления воспроизведением и громкостью. Кнопка <b>отключения звука</b> появляется только если приложение подтвердило, что отключение звука на плеере работает.</li>
+      <li>В сгруппированной комнате громкость и отключение звука действуют на группу, а не на одну колонку.</li>
+      <li>Когда вы меняете активный ресивер, виджет забывает кнопки громкости и отключения звука HEOS, чтобы устаревшая кнопка никогда не отправляла команду HEOS на ресивер без HEOS.</li>
+      <li>Настройка виджетов, их размеры и цвета для каждой платформы описаны в <a href="/ru/guide/widgets/">руководстве по виджетам</a>.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Частые вопросы</div>
+      <h2>Вопросы о комнатах и виджете</h2>
+    </div>
+    <details open><summary>Что такое комната в AVR Maestro?</summary><div class="body">Комната - это название, которое вы даёте набору колонок и которое хранится в приложении. Переместите колонку в комнату через «Параметры устройства», затем нажмите «Сгруппировать эту комнату», чтобы сгруппировать их все сразу.</div></details>
+    <details><summary>Меняется ли название на самой колонке, если я её переименую?</summary><div class="body">Нет. «Переименовать устройство» меняет название только в AVR Maestro, а «Использовать исходное название» возвращает собственное название колонки.</div></details>
+    <details><summary>Почему на виджете Multi-Room нет кнопки отключения звука?</summary><div class="body">Кнопка отключения звука показывается, только если приложение подтвердило, что плеер отвечает на отключение звука. Если плеер этого не подтверждает, виджет остаётся без неё.</div></details>
+    <details><summary>Чем управляет виджет Multi-Room в сгруппированной комнате?</summary><div class="body">Громкость и отключение звука действуют на всю группу, а не на одну колонку.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Читайте дальше</div>
+      <h2>Связанные руководства</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/ru/guide/multi-room/">Мультирум</a></h3><p>Все части экрана Multi-Room: группы, комнаты, музыка, поиск и очередь.</p></div>
+      <div class="gcard"><h3><a href="/ru/guide/widgets/">Виджеты</a></h3><p>Все виджеты главного экрана с размерами, цветами и обновлением.</p></div>
+      <div class="gcard"><h3><a href="/ru/heos-compatible-denon-marantz-app/">Работает с ресиверами с поддержкой HEOS</a></h3><p>Что AVR Maestro делает с ресиверами Denon и Marantz с поддержкой HEOS и что оставляет приложению HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Другие разделы руководства</div>
+      <h2>Другие руководства по AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/ru/guide/getting-started/">Начало работы</a> &middot; <a href="/ru/guide/receivers/">Управление ресиверами</a> &middot; <a href="/ru/guide/navigation/">Навигация по приложению</a> &middot; <a href="/ru/guide/search/">Поиск</a> &middot; <a href="/ru/guide/home/">Главный экран</a> &middot; <a href="/ru/guide/volume/">Управление громкостью</a> &middot; <a href="/ru/guide/remote/">Пульт</a> &middot; <a href="/ru/guide/multi-zone/">Зоны</a> &middot; <a href="/ru/guide/multi-room/">Мультирум</a> &middot; <a href="/ru/guide/now-playing/">Сейчас играет</a> &middot; <a href="/ru/guide/scenes/">Сцены</a> &middot; <a href="/ru/guide/sound/">Звук</a> &middot; <a href="/ru/guide/graphic-eq/">Графический эквалайзер</a> &middot; <a href="/ru/guide/speakers/">Колонки</a> &middot; <a href="/ru/guide/locked-controls/">Почему элемент заблокирован</a> &middot; <a href="/ru/guide/settings/">Настройки</a> &middot; <a href="/ru/guide/widgets/">Виджеты</a> &middot; <a href="/ru/guide/custom-icons/">Пользовательские значки</a> &middot; <a href="/ru/guide/on-screen-display/">Экранное меню</a> &middot; <a href="/ru/guide/languages/">Языки</a> &middot; <a href="/ru/guide/assistant/">Помощник</a> &middot; <a href="/ru/guide/home-automation/">Автоматизация дома</a> &middot; <a href="/ru/guide/home-assistant-dashboard/">Панель Home Assistant</a> &middot; <a href="/ru/guide/backup/">Резервное копирование и восстановление</a> &middot; <a href="/ru/guide/glossary/">Глоссарий</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Вынесите комнаты на главный экран</h2>
+    <p class="lead" style="margin:0 auto 24px">Разовая покупка, без рекламы и подписок. Подключение занимает меньше минуты.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget"><img alt="Доступно в Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Загрузите в App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Загрузите в Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Доступно в Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/ru/guide/">Назад к полному руководству пользователя &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/ru/">Главная</a>
+      <a href="/ru/guide/">Руководство пользователя</a>
+      <a href="/ru/guide/getting-started/">Начало работы</a>
+      <a href="/ru/receivers/">Ресиверы</a>
+      <a href="/ru/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/ru/audyssey-vs-dirac/">Audyssey и Dirac</a>
+      <a href="/ru/best-denon-marantz-app/">Зачем переходить</a>
+      <a href="/ru/help/">Справка</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-rooms-widget">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Политика конфиденциальности</a>
+      <a href="https://www.miyarahub.com/terms.html">Условия использования</a>
+    </div>
+    <p class="legal">AVR Maestro - независимое приложение от MiyaraHub Technologies LLC, не связанное с Denon, Marantz, HEOS, Sound United, Masimo Corporation и любыми другими компаниями, названными на этой странице, и не одобренное ими. HEOS является товарным знаком своего владельца. Denon, Marantz, HEOS, Audyssey и Dirac Live являются товарными знаками их владельцев и используются здесь лишь для того, чтобы указать, с какими изделиями работает AVR Maestro.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>

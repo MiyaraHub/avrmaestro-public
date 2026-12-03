@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-itunes-app" content="app-id=6762881597" />
+<title>Бас, високі частоти та баланс для колонок HEOS - AVR Maestro</title>
+<meta name="description" content="Налаштовуйте бас, високі частоти, сабвуфер, баланс і звуковий режим на потокових плеєрах HEOS через панель «Звук» в AVR Maestro. Показується лише тоді, коли плеєр відповідає." />
+<meta name="author" content="MiyaraHub Technologies LLC" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#ff6e40" />
+<link rel="canonical" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<!--hreflang-->
+<link rel="alternate" hreflang="en" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ar" href="https://avrmaestro.com/ar/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="cs" href="https://avrmaestro.com/cs/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="da" href="https://avrmaestro.com/da/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="de" href="https://avrmaestro.com/de/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="el" href="https://avrmaestro.com/el/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="es" href="https://avrmaestro.com/es/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fi" href="https://avrmaestro.com/fi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="fr" href="https://avrmaestro.com/fr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="he" href="https://avrmaestro.com/he/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hi" href="https://avrmaestro.com/hi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="hu" href="https://avrmaestro.com/hu/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="id" href="https://avrmaestro.com/id/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="it" href="https://avrmaestro.com/it/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ja" href="https://avrmaestro.com/ja/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ko" href="https://avrmaestro.com/ko/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nb" href="https://avrmaestro.com/nb/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="nl" href="https://avrmaestro.com/nl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pl" href="https://avrmaestro.com/pl/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt" href="https://avrmaestro.com/pt/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="pt-BR" href="https://avrmaestro.com/pt-br/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ro" href="https://avrmaestro.com/ro/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="ru" href="https://avrmaestro.com/ru/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="sv" href="https://avrmaestro.com/sv/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="th" href="https://avrmaestro.com/th/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="tr" href="https://avrmaestro.com/tr/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="uk" href="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="vi" href="https://avrmaestro.com/vi/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://avrmaestro.com/zh-hans/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://avrmaestro.com/zh-hant/guide/multi-room/native-tone/" />
+<link rel="alternate" hreflang="x-default" href="https://avrmaestro.com/guide/multi-room/native-tone/" />
+<!--/hreflang-->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AVR Maestro" />
+<meta property="og:locale" content="uk_UA" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:locale:alternate" content="ar_AR" />
+<meta property="og:locale:alternate" content="cs_CZ" />
+<meta property="og:locale:alternate" content="da_DK" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="el_GR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="fi_FI" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="he_IL" />
+<meta property="og:locale:alternate" content="hi_IN" />
+<meta property="og:locale:alternate" content="hu_HU" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="ja_JP" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:locale:alternate" content="nb_NO" />
+<meta property="og:locale:alternate" content="nl_NL" />
+<meta property="og:locale:alternate" content="pl_PL" />
+<meta property="og:locale:alternate" content="pt_PT" />
+<meta property="og:locale:alternate" content="pt_BR" />
+<meta property="og:locale:alternate" content="ro_RO" />
+<meta property="og:locale:alternate" content="ru_RU" />
+<meta property="og:locale:alternate" content="sv_SE" />
+<meta property="og:locale:alternate" content="th_TH" />
+<meta property="og:locale:alternate" content="tr_TR" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta property="og:locale:alternate" content="zh_CN" />
+<meta property="og:locale:alternate" content="zh_TW" />
+<meta property="og:title" content="Бас, високі частоти та баланс для колонок HEOS - AVR Maestro" />
+<meta property="og:description" content="Налаштовуйте бас, високі частоти, сабвуфер, баланс і звуковий режим на потокових плеєрах HEOS через панель «Звук» в AVR Maestro. Показується лише тоді, коли плеєр відповідає." />
+<meta property="og:url" content="https://avrmaestro.com/uk/guide/multi-room/native-tone/" />
+<meta property="og:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Бас, високі частоти та баланс для колонок HEOS - AVR Maestro" />
+<meta name="twitter:description" content="Налаштовуйте бас, високі частоти, сабвуфер, баланс і звуковий режим на потокових плеєрах HEOS через панель «Звук» в AVR Maestro. Показується лише тоді, коли плеєр відповідає." />
+<meta name="twitter:image" content="https://avrmaestro.com/assets/og-guide.png" />
+<meta name="twitter:image:alt" content="AVR Maestro, an independent remote app for Denon and Marantz AV receivers" />
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/saira-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://avrmaestro.com/#organization",
+      "name": "MiyaraHub Technologies LLC",
+      "url": "https://miyarahub.com",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://avrmaestro.com/assets/logo-square.jpg",
+        "width": 2048,
+        "height": 2048
+      },
+      "sameAs": [
+        "https://github.com/MiyaraHub"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://avrmaestro.com/#website",
+      "url": "https://avrmaestro.com/",
+      "name": "AVR Maestro",
+      "description": "AVR Maestro - це незалежний застосунок для керування AV-ресиверами Denon і Marantz через вашу локальну мережу.",
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "inLanguage": "uk"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#article",
+      "headline": "Бас, високі частоти, сабвуфер і баланс на потокових плеєрах HEOS",
+      "description": "Налаштовуйте бас, високі частоти, сабвуфер, баланс і звуковий режим на потокових плеєрах HEOS через панель «Звук» в AVR Maestro. Показується лише тоді, коли плеєр відповідає.",
+      "image": "https://avrmaestro.com/screenshots/multi-room-screen.webp",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "mainEntityOfPage": "https://avrmaestro.com/guide/multi-room/native-tone/",
+      "isPartOf": {
+        "@id": "https://avrmaestro.com/#website"
+      },
+      "about": {
+        "@id": "https://avrmaestro.com/#app"
+      },
+      "inLanguage": "uk"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Які плеєри HEOS отримують регулятори басу та високих частот в AVR Maestro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Плеєри, що відповідають на тональні регулятори. Щойно з'єднання готове, застосунок один раз опитує плеєр і показує панель «Звук» лише для того, на що той відповів."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чому мій плеєр показує бас і високі частоти, але не баланс?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Кожен повзунок з'являється лише тоді, коли плеєр його повідомляє. Регулятор з невідомим діапазоном приховується, а не вгадується."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Де налаштувати бас і високі частоти на самому ресивері?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На сторінці «Звук», у розділі «Тон». Вони працюють, коли тональні регулятори ввімкнено, а Dynamic EQ вимкнено."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чи зберігається зміна?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Застосунок записує значення, а потім зчитує його назад. Те, що ви бачите на повзунку, - це те, що повідомляє плеєр."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": "https://avrmaestro.com/guide/multi-room/native-tone/#howto",
+  "name": "Як налаштувати бас і високі частоти на потоковому плеєрі HEOS в AVR Maestro",
+  "description": "Відкрийте панель «Звук» на плеєрі HEOS, що підтримує тональні регулятори, і змініть бас, високі частоти, сабвуфер або баланс.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Виберіть плеєр",
+      "text": "Відкрийте плеєр на екрані Multi-Room або на його картці поточного відтворення."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Відкрийте панель «Звук»",
+      "text": "Натисніть кнопку налаштування поруч із рядком гучності."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Пересуньте повзунки",
+      "text": "Перетягніть Бас, Високі частоти, Сабвуфер або Баланс чи виберіть звуковий режим. Застосунок зчитує значення назад для підтвердження."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Головна",
+      "item": "https://avrmaestro.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Посібник користувача",
+      "item": "https://avrmaestro.com/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Мультирум",
+      "item": "https://avrmaestro.com/guide/multi-room/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Бас, високі частоти та баланс",
+      "item": "https://avrmaestro.com/guide/multi-room/native-tone/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/uk/"><img src="/assets/avr-maestro-icon-64.png" alt="AVR Maestro" width="30" height="30" decoding="async" /> AVR Maestro</a>
+    <button class="nav-toggle" aria-label="Меню" aria-controls="m" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('m').classList.toggle('open'))">&#9776;</button>
+    <nav id="m" data-i18n-search="Пошук у посібнику..." data-i18n-empty="Немає збігів для" data-i18n-language="Мова">
+      <a href="/uk/">Головна</a>
+      <a href="/uk/guide/">Посібник користувача</a>
+      <a href="/uk/receivers/">Ресивери</a>
+      <a href="/uk/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/uk/best-denon-marantz-app/">Чому варто перейти</a>
+      <a href="/uk/#top" class="cta">Завантажити</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="hero split">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><a href="/uk/">Головна</a> &rsaquo; <a href="/uk/guide/">Посібник користувача</a> &rsaquo; <a href="/uk/guide/multi-room/">Multi-Room</a> &rsaquo; Бас, високі частоти та баланс</div>
+      <div class="eyebrow">Вбудований тембр</div>
+      <h1>Вбудовані <span class="g">тональні</span> регулятори для потокових плеєрів HEOS</h1>
+      <p>Потокові плеєри HEOS, що відповідають на тональні регулятори, отримують в AVR Maestro панель «Звук» з Басом, Високими частотами, Сабвуфером, Балансом і вибором звукового режиму. Кожен діапазон надходить від самого плеєра, а регулятор, якого плеєр не пропонує, просто не показується.</p>
+    </div>
+  </div>
+</div>
+
+<section id="open">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Відкрийте його</div>
+      <h2>Де знаходиться панель «Звук»</h2>
+    </div>
+    <ul class="plain">
+      <li>На плеєрі HEOS, який відповідає, кнопка налаштування розташована поруч із рядком гучності на панелі керування відтворенням і на картці поточного відтворення. Натисніть її, щоб відкрити панель <b>Звук</b>.</li>
+      <li>Панель може містити повзунки <b>Бас</b>, <b>Високі частоти</b>, <b>Сабвуфер</b> і <b>Баланс</b> та вибір <b>звукового режиму</b>. Кожен з'являється лише тоді, коли плеєр його повідомляє.</li>
+    </ul>
+  </div>
+</section>
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Чому їй можна вірити</div>
+      <h2>Діапазони та зворотний запис надходять від плеєра</h2>
+    </div>
+    <ul class="plain">
+      <li>Діапазон кожного повзунка зчитується з власного опису служби плеєра і ніколи не вписується в застосунок.</li>
+      <li>Кожна зміна підтверджується зчитуванням значення назад. Якщо плеєр його не зберігає, застосунок показує те, що тримає плеєр.</li>
+      <li>Регулятор з невідомим діапазоном приховується замість того, щоб пропонувати значення, якого плеєр не може досягти, а звуковий режим, якого плеєр не вказує, ніколи не пропонується.</li>
+      <li>Після готовності з'єднання застосунок перевіряє, на що відповідає плеєр, зберігає одну відповідь на плеєр і показує її лише для того плеєра, якому вона належить.</li>
+    </ul>
+  </div>
+</section>
+<section id="receiver">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Ресивери</div>
+      <h2>Тембр на самому ресивері</h2>
+    </div>
+    <ul class="plain">
+      <li>Власні бас і високі частоти ресивера розташовані на сторінці «Звук», а не тут. Вони доходять до ресивера лише тоді, коли тональні регулятори ввімкнено, а Dynamic EQ перебирає тональні регулятори на себе. Див. <a href="/uk/guide/sound/">посібник про звук</a>.</li>
+      <li>Власний плеєр HEOS ресивера ніколи не приймає запису гучності чи вимкнення звуку HEOS. Чому, див. у розділі <a href="/uk/guide/multi-room/volume/">Гучність і вимкнення звуку</a>.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Поширені запитання</div>
+      <h2>Поширені запитання про тембр</h2>
+    </div>
+    <details open><summary>Які плеєри HEOS отримують регулятори басу та високих частот в AVR Maestro?</summary><div class="body">Плеєри, що відповідають на тональні регулятори. Щойно з'єднання готове, застосунок один раз опитує плеєр і показує панель «Звук» лише для того, на що той відповів.</div></details>
+    <details><summary>Чому мій плеєр показує бас і високі частоти, але не баланс?</summary><div class="body">Кожен повзунок з'являється лише тоді, коли плеєр його повідомляє. Регулятор з невідомим діапазоном приховується, а не вгадується.</div></details>
+    <details><summary>Де налаштувати бас і високі частоти на самому ресивері?</summary><div class="body">На сторінці «Звук», у розділі «Тон». Вони працюють, коли тональні регулятори ввімкнено, а Dynamic EQ вимкнено.</div></details>
+    <details><summary>Чи зберігається зміна?</summary><div class="body">Застосунок записує значення, а потім зчитує його назад. Те, що ви бачите на повзунку, - це те, що повідомляє плеєр.</div></details>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Читайте далі</div>
+      <h2>Пов'язані посібники</h2>
+    </div>
+    <div class="grid">
+      <div class="gcard"><h3><a href="/uk/guide/multi-room/">Мультирум</a></h3><p>Кожна частина екрана Multi-Room: групи, кімнати, музика, пошук і черга.</p></div>
+      <div class="gcard"><h3><a href="/uk/guide/sound/">Звук</a></h3><p>Audyssey, Dirac Live, Dynamic EQ, тембр і кожна сторінка звуку на ресивері.</p></div>
+      <div class="gcard"><h3><a href="/uk/heos-compatible-denon-marantz-app/">Працює з ресиверами з підтримкою HEOS</a></h3><p>Що AVR Maestro робить з ресиверами Denon і Marantz з підтримкою HEOS і що залишає застосунку HEOS.</p></div>
+      </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Більше з посібника</div>
+      <h2>Інші посібники AVR Maestro</h2>
+    </div>
+    <p class="lead"><a href="/uk/guide/getting-started/">Початок роботи</a> &middot; <a href="/uk/guide/receivers/">Керування ресиверами</a> &middot; <a href="/uk/guide/navigation/">Навігація застосунком</a> &middot; <a href="/uk/guide/search/">Пошук</a> &middot; <a href="/uk/guide/home/">Головний екран</a> &middot; <a href="/uk/guide/volume/">Керування гучністю</a> &middot; <a href="/uk/guide/remote/">Пульт</a> &middot; <a href="/uk/guide/multi-zone/">Зони</a> &middot; <a href="/uk/guide/multi-room/">Мультирум</a> &middot; <a href="/uk/guide/now-playing/">Поточне відтворення</a> &middot; <a href="/uk/guide/scenes/">Сцени</a> &middot; <a href="/uk/guide/sound/">Звук</a> &middot; <a href="/uk/guide/graphic-eq/">Графічний еквалайзер</a> &middot; <a href="/uk/guide/speakers/">Акустика</a> &middot; <a href="/uk/guide/locked-controls/">Чому елемент керування заблоковано</a> &middot; <a href="/uk/guide/settings/">Налаштування</a> &middot; <a href="/uk/guide/widgets/">Віджети</a> &middot; <a href="/uk/guide/custom-icons/">Власні піктограми</a> &middot; <a href="/uk/guide/on-screen-display/">Екранне меню</a> &middot; <a href="/uk/guide/languages/">Мови</a> &middot; <a href="/uk/guide/assistant/">Асистент</a> &middot; <a href="/uk/guide/home-automation/">Розумний дім</a> &middot; <a href="/uk/guide/home-assistant-dashboard/">Панель Home Assistant</a> &middot; <a href="/uk/guide/backup/">Резервне копіювання &amp; відновлення</a> &middot; <a href="/uk/guide/glossary/">Глосарій</a></p>
+  </div>
+</section>
+<section class="cta">
+  <div class="wrap">
+    <h2>Налаштовуйте кожну колонку зі смартфона</h2>
+    <p class="lead" style="margin:0 auto 24px">Разова покупка, без реклами, без підписок. Підключення менш ніж за хвилину.</p>
+    <div class="badges">
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone"><img alt="Доступно в Google Play" src="/assets/badges/google-play.png" width="646" height="250" class="sb-gp" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597"><img alt="Завантажити в App Store" src="/assets/badges/app-store.svg" width="120" height="40" class="sb-as" /></a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597?platform=mac"><img alt="Завантажити в Mac App Store" src="/assets/badges/mac-app-store.svg" width="156" height="40" class="sb-as" /></a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106"><img alt="Доступно в Microsoft Store" src="/assets/badges/microsoft-store.svg" width="161" height="44" class="sb-ms" /></a>
+    </div>
+    <p class="lead" style="margin:18px auto 0;font-size:.92rem"><a href="/uk/guide/">Назад до повного посібника користувача &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="/uk/">Головна</a>
+      <a href="/uk/guide/">Посібник користувача</a>
+      <a href="/uk/guide/getting-started/">Початок роботи</a>
+      <a href="/uk/receivers/">Ресивери</a>
+      <a href="/uk/audyssey-dirac-control/">Audyssey &amp; Dirac</a>
+      <a href="/uk/audyssey-vs-dirac/">Audyssey і Dirac</a>
+      <a href="/uk/best-denon-marantz-app/">Чому варто перейти</a>
+      <a href="/uk/help/">Допомога</a>
+      <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-multi-room-native-tone">Google Play</a>
+      <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a>
+      <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a>
+      <a href="https://discord.gg/UmVtxE5fXN">Discord</a>
+      <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a>
+      <a href="https://miyarahub.com">MiyaraHub</a>
+      <a href="https://www.miyarahub.com/privacy.html">Політика конфіденційності</a>
+      <a href="https://www.miyarahub.com/terms.html">Умови використання</a>
+    </div>
+    <p class="legal">AVR Maestro - незалежний застосунок від MiyaraHub Technologies LLC, не пов'язаний із Denon, Marantz, HEOS, Sound United, Masimo Corporation чи будь-якою іншою компанією, названою на цій сторінці, і не схвалений ними. HEOS є товарним знаком його власника. Denon, Marantz, HEOS, Audyssey і Dirac Live є товарними знаками відповідних власників і використовуються тут лише для того, щоб указати, з якими пристроями працює AVR Maestro.</p>
+  </div>
+</footer>
+
+<script defer src="/assets/search.js"></script>
+<script defer src="/assets/lightbox.js"></script>
+<script src="/assets/lang.js" defer></script>
+</body>
+</html>
