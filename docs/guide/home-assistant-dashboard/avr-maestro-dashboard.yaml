@@ -17,7 +17,7 @@ sections:
       else ''grey'' }}'
     primary: AVR MAESTRO
     secondary: '{{ state_attr(''media_player.YOUR_RECEIVER'',''friendly_name'') }} | {{ states.script
-      | selectattr(''entity_id'',''search'',''avr_maestro_YOURMAC'') | list | count }} controls synced
+      | selectattr(''entity_id'',''search'',''avrm_YOURMODEL'') | list | count }} controls synced
       to Home Assistant'
     tap_action:
       action: more-info
@@ -322,7 +322,7 @@ sections:
         \ %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n{%\
         \ endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_volume_down
+    entity: script.avrm_YOURMODEL_volume_down
     icon: mdi:volume-minus
     icon_color: orange
     primary: Vol Down
@@ -332,7 +332,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_volume_down
+        entity_id: script.avrm_YOURMODEL_volume_down
     hold_action:
       action: more-info
     double_tap_action:
@@ -348,7 +348,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_volume_up
+    entity: script.avrm_YOURMODEL_volume_up
     icon: mdi:volume-plus
     icon_color: orange
     primary: Vol Up
@@ -358,7 +358,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_volume_up
+        entity_id: script.avrm_YOURMODEL_volume_up
     hold_action:
       action: more-info
     double_tap_action:
@@ -374,7 +374,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_mute_on
+    entity: script.avrm_YOURMODEL_mute_on
     icon: mdi:volume-mute
     icon_color: '{{ ''orange'' if state_attr(''media_player.YOUR_RECEIVER'',''is_volume_muted'') == true
       else ''grey'' }}'
@@ -385,7 +385,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_mute_on
+        entity_id: script.avrm_YOURMODEL_mute_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -404,7 +404,7 @@ sections:
         {% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n\
         {% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_mute_off
+    entity: script.avrm_YOURMODEL_mute_off
     icon: mdi:volume-high
     icon_color: '{{ ''orange'' if state_attr(''media_player.YOUR_RECEIVER'',''is_volume_muted'') == false
       else ''grey'' }}'
@@ -415,7 +415,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_mute_off
+        entity_id: script.avrm_YOURMODEL_mute_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -642,7 +642,7 @@ sections:
     label: '[[[ var v = states["media_player.YOUR_RECEIVER"].attributes.source; return v ? ("Now on "
       + v) : "Receiver in standby"; ]]]'
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_network
+    entity: script.avrm_YOURMODEL_input_network
     icon: mdi:volume-source
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''heos music'' else ''grey'' }}'
@@ -653,7 +653,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_network
+        entity_id: script.avrm_YOURMODEL_input_network
     hold_action:
       action: more-info
     double_tap_action:
@@ -673,7 +673,7 @@ sections:
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
     secondary: Network streaming, HEOS built in
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_blu_ray
+    entity: script.avrm_YOURMODEL_input_blu_ray
     icon: mdi:movie-open
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''blu-ray'' else ''grey'' }}'
@@ -684,7 +684,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_blu_ray
+        entity_id: script.avrm_YOURMODEL_input_blu_ray
     hold_action:
       action: more-info
     double_tap_action:
@@ -703,7 +703,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_cbl_sat
+    entity: script.avrm_YOURMODEL_input_cbl_sat
     icon: mdi:television-classic
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''cbl/sat'' else ''grey'' }}'
@@ -714,7 +714,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_cbl_sat
+        entity_id: script.avrm_YOURMODEL_input_cbl_sat
     hold_action:
       action: more-info
     double_tap_action:
@@ -733,7 +733,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_media_player
+    entity: script.avrm_YOURMODEL_input_media_player
     icon: mdi:television-play
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''nvidia shield'' else ''grey'' }}'
@@ -744,7 +744,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_media_player
+        entity_id: script.avrm_YOURMODEL_input_media_player
     hold_action:
       action: more-info
     double_tap_action:
@@ -763,7 +763,7 @@ sections:
         \ 1px solid rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border:\
         \ 1px solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_game1
+    entity: script.avrm_YOURMODEL_input_game1
     icon: mdi:microsoft-xbox
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''xbox'' else ''grey'' }}'
@@ -774,7 +774,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_game1
+        entity_id: script.avrm_YOURMODEL_input_game1
     hold_action:
       action: more-info
     double_tap_action:
@@ -793,7 +793,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_game2
+    entity: script.avrm_YOURMODEL_input_game2
     icon: mdi:sony-playstation
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''ps5'' else ''grey'' }}'
@@ -804,7 +804,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_game2
+        entity_id: script.avrm_YOURMODEL_input_game2
     hold_action:
       action: more-info
     double_tap_action:
@@ -823,7 +823,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_tv_audio
+    entity: script.avrm_YOURMODEL_input_tv_audio
     icon: mdi:television
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''tv audio'' else ''grey'' }}'
@@ -834,7 +834,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_tv_audio
+        entity_id: script.avrm_YOURMODEL_input_tv_audio
     hold_action:
       action: more-info
     double_tap_action:
@@ -853,7 +853,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_cd
+    entity: script.avrm_YOURMODEL_input_cd
     icon: mdi:disc
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''cd'' else ''grey'' }}'
@@ -864,7 +864,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_cd
+        entity_id: script.avrm_YOURMODEL_input_cd
     hold_action:
       action: more-info
     double_tap_action:
@@ -883,7 +883,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_phono
+    entity: script.avrm_YOURMODEL_input_phono
     icon: mdi:record-player
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''phono'' else ''grey'' }}'
@@ -894,7 +894,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_phono
+        entity_id: script.avrm_YOURMODEL_input_phono
     hold_action:
       action: more-info
     double_tap_action:
@@ -913,7 +913,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_tuner
+    entity: script.avrm_YOURMODEL_input_tuner
     icon: mdi:radio
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''tuner'' else ''grey'' }}'
@@ -924,7 +924,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_tuner
+        entity_id: script.avrm_YOURMODEL_input_tuner
     hold_action:
       action: more-info
     double_tap_action:
@@ -943,7 +943,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_aux1
+    entity: script.avrm_YOURMODEL_input_aux1
     icon: mdi:hdmi-port
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''aux1'' else ''grey'' }}'
@@ -954,7 +954,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_aux1
+        entity_id: script.avrm_YOURMODEL_input_aux1
     hold_action:
       action: more-info
     double_tap_action:
@@ -973,7 +973,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_aux2
+    entity: script.avrm_YOURMODEL_input_aux2
     icon: mdi:hdmi-port
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''aux2'' else ''grey'' }}'
@@ -984,7 +984,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_aux2
+        entity_id: script.avrm_YOURMODEL_input_aux2
     hold_action:
       action: more-info
     double_tap_action:
@@ -1003,7 +1003,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_input_bluetooth
+    entity: script.avrm_YOURMODEL_input_bluetooth
     icon: mdi:bluetooth
     icon_color: '{{ ''orange'' if (state_attr(''media_player.YOUR_RECEIVER'',''source'') or '''')|lower
       == ''bluetooth'' else ''grey'' }}'
@@ -1014,7 +1014,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_input_bluetooth
+        entity_id: script.avrm_YOURMODEL_input_bluetooth
     hold_action:
       action: more-info
     double_tap_action:
@@ -1083,7 +1083,7 @@ sections:
       in " + a.sound_mode_raw) : (a.sound_mode ? ("Now in " + a.sound_mode) : "Receiver in standby");
       ]]]'
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_soundmode_stereo
+    entity: script.avrm_YOURMODEL_soundmode_stereo
     icon: mdi:speaker
     icon_color: '{{ ''orange'' if ''STEREO'' in ((state_attr(''media_player.YOUR_RECEIVER'',''sound_mode'')
       or '''') ~ '' '' ~ (state_attr(''media_player.YOUR_RECEIVER'',''sound_mode_raw'') or ''''))|upper
@@ -1098,7 +1098,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_soundmode_stereo
+        entity_id: script.avrm_YOURMODEL_soundmode_stereo
     hold_action:
       action: more-info
     double_tap_action:
@@ -1120,7 +1120,7 @@ sections:
         \ 17, 0.88));\n  border: 1px solid rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15,\
         \ 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_soundmode_dolby
+    entity: script.avrm_YOURMODEL_soundmode_dolby
     icon: mdi:surround-sound
     icon_color: '{{ ''orange'' if ''DOLBY'' in ((state_attr(''media_player.YOUR_RECEIVER'',''sound_mode'')
       or '''') ~ '' '' ~ (state_attr(''media_player.YOUR_RECEIVER'',''sound_mode_raw'') or ''''))|upper
@@ -1132,7 +1132,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_soundmode_dolby
+        entity_id: script.avrm_YOURMODEL_soundmode_dolby
     hold_action:
       action: more-info
     double_tap_action:
@@ -1151,7 +1151,7 @@ sections:
         \ 17, 0.88));\n  border: 1px solid rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15,\
         \ 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_soundmode_mch_stereo
+    entity: script.avrm_YOURMODEL_soundmode_mch_stereo
     icon: mdi:surround-sound-7-1
     icon_color: '{{ ''orange'' if ''MCH STEREO'' in ((state_attr(''media_player.YOUR_RECEIVER'',''sound_mode'')
       or '''') ~ '' '' ~ (state_attr(''media_player.YOUR_RECEIVER'',''sound_mode_raw'') or ''''))|upper
@@ -1163,7 +1163,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_soundmode_mch_stereo
+        entity_id: script.avrm_YOURMODEL_soundmode_mch_stereo
     hold_action:
       action: more-info
     double_tap_action:
@@ -1182,7 +1182,7 @@ sections:
         \ 17, 0.88));\n  border: 1px solid rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15,\
         \ 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_soundmode_pure_direct
+    entity: script.avrm_YOURMODEL_soundmode_pure_direct
     icon: mdi:sine-wave
     icon_color: '{{ ''orange'' if ''PURE DIRECT'' in ((state_attr(''media_player.YOUR_RECEIVER'',''sound_mode'')
       or '''') ~ '' '' ~ (state_attr(''media_player.YOUR_RECEIVER'',''sound_mode_raw'') or ''''))|upper
@@ -1194,7 +1194,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_soundmode_pure_direct
+        entity_id: script.avrm_YOURMODEL_soundmode_pure_direct
     hold_action:
       action: more-info
     double_tap_action:
@@ -1290,7 +1290,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_multeq_reference
+    entity: script.avrm_YOURMODEL_multeq_reference
     icon: mdi:equalizer
     icon_color: orange
     primary: Reference
@@ -1300,7 +1300,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_multeq_reference
+        entity_id: script.avrm_YOURMODEL_multeq_reference
     hold_action:
       action: more-info
     double_tap_action:
@@ -1316,7 +1316,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_multeq_flat
+    entity: script.avrm_YOURMODEL_multeq_flat
     icon: mdi:waveform
     icon_color: orange
     primary: Flat
@@ -1326,7 +1326,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_multeq_flat
+        entity_id: script.avrm_YOURMODEL_multeq_flat
     hold_action:
       action: more-info
     double_tap_action:
@@ -1342,7 +1342,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_multeq_bypass
+    entity: script.avrm_YOURMODEL_multeq_bypass
     icon: mdi:sine-wave
     icon_color: orange
     primary: Bypass L / R
@@ -1352,7 +1352,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_multeq_bypass
+        entity_id: script.avrm_YOURMODEL_multeq_bypass
     hold_action:
       action: more-info
     double_tap_action:
@@ -1368,7 +1368,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_multeq_off
+    entity: script.avrm_YOURMODEL_multeq_off
     icon: mdi:equalizer
     icon_color: grey
     primary: MultEQ Off
@@ -1378,7 +1378,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_multeq_off
+        entity_id: script.avrm_YOURMODEL_multeq_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -1421,7 +1421,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dyneq_on
+    entity: script.avrm_YOURMODEL_dyneq_on
     icon: mdi:brightness-percent
     icon_color: '{{ ''orange'' if state_attr(''media_player.YOUR_RECEIVER'',''dynamic_eq'') == true else
       ''grey'' }}'
@@ -1432,7 +1432,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dyneq_on
+        entity_id: script.avrm_YOURMODEL_dyneq_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -1451,7 +1451,7 @@ sections:
         {% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n\
         {% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dyneq_off
+    entity: script.avrm_YOURMODEL_dyneq_off
     icon: mdi:brightness-percent
     icon_color: '{% if state_attr(''media_player.YOUR_RECEIVER'',''dynamic_eq'') is none %}grey{% elif
       not state_attr(''media_player.YOUR_RECEIVER'',''dynamic_eq'') %}orange{% else %}grey{% endif %}'
@@ -1462,7 +1462,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dyneq_off
+        entity_id: script.avrm_YOURMODEL_dyneq_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -1508,7 +1508,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dynvol_light
+    entity: script.avrm_YOURMODEL_dynvol_light
     icon: mdi:volume-low
     icon_color: orange
     primary: Light
@@ -1518,7 +1518,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dynvol_light
+        entity_id: script.avrm_YOURMODEL_dynvol_light
     hold_action:
       action: more-info
     double_tap_action:
@@ -1534,7 +1534,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dynvol_medium
+    entity: script.avrm_YOURMODEL_dynvol_medium
     icon: mdi:volume-medium
     icon_color: orange
     primary: Medium
@@ -1544,7 +1544,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dynvol_medium
+        entity_id: script.avrm_YOURMODEL_dynvol_medium
     hold_action:
       action: more-info
     double_tap_action:
@@ -1560,7 +1560,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dynvol_heavy
+    entity: script.avrm_YOURMODEL_dynvol_heavy
     icon: mdi:volume-high
     icon_color: orange
     primary: Heavy
@@ -1570,7 +1570,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dynvol_heavy
+        entity_id: script.avrm_YOURMODEL_dynvol_heavy
     hold_action:
       action: more-info
     double_tap_action:
@@ -1586,7 +1586,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dynvol_off
+    entity: script.avrm_YOURMODEL_dynvol_off
     icon: mdi:volume-mute
     icon_color: grey
     primary: Dyn Vol Off
@@ -1596,7 +1596,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dynvol_off
+        entity_id: script.avrm_YOURMODEL_dynvol_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -1639,7 +1639,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_lfc_on
+    entity: script.avrm_YOURMODEL_lfc_on
     icon: mdi:waves
     icon_color: orange
     primary: LFC On
@@ -1649,7 +1649,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_lfc_on
+        entity_id: script.avrm_YOURMODEL_lfc_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -1665,7 +1665,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_lfc_off
+    entity: script.avrm_YOURMODEL_lfc_off
     icon: mdi:waves
     icon_color: grey
     primary: LFC Off
@@ -1675,7 +1675,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_lfc_off
+        entity_id: script.avrm_YOURMODEL_lfc_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -1718,7 +1718,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dirac_slot_1
+    entity: script.avrm_YOURMODEL_dirac_slot_1
     icon: mdi:tune-variant
     icon_color: orange
     primary: Slot 1
@@ -1728,7 +1728,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dirac_slot_1
+        entity_id: script.avrm_YOURMODEL_dirac_slot_1
     hold_action:
       action: more-info
     double_tap_action:
@@ -1744,7 +1744,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dirac_slot_2
+    entity: script.avrm_YOURMODEL_dirac_slot_2
     icon: mdi:tune-variant
     icon_color: orange
     primary: Slot 2
@@ -1754,7 +1754,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dirac_slot_2
+        entity_id: script.avrm_YOURMODEL_dirac_slot_2
     hold_action:
       action: more-info
     double_tap_action:
@@ -1770,7 +1770,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dirac_slot_3
+    entity: script.avrm_YOURMODEL_dirac_slot_3
     icon: mdi:tune-variant
     icon_color: orange
     primary: Slot 3
@@ -1780,7 +1780,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dirac_slot_3
+        entity_id: script.avrm_YOURMODEL_dirac_slot_3
     hold_action:
       action: more-info
     double_tap_action:
@@ -1796,7 +1796,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dirac_off
+    entity: script.avrm_YOURMODEL_dirac_off
     icon: mdi:tune-variant
     icon_color: grey
     primary: Dirac Off
@@ -1806,7 +1806,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dirac_off
+        entity_id: script.avrm_YOURMODEL_dirac_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -1858,7 +1858,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_scene_1782176461993
+    entity: script.avrm_YOURMODEL_scene_1782176461993
     icon: mdi:theater
     icon_color: orange
     primary: Movie Night
@@ -1868,7 +1868,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_scene_1782176461993
+        entity_id: script.avrm_YOURMODEL_scene_1782176461993
     hold_action:
       action: more-info
     double_tap_action:
@@ -1884,11 +1884,11 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
     secondary: powers on, Speaker Preset 2, Nvidia Shield, Movie mode, Dirac slot 3, 13 channel levels,
-      subwoofer level adjust, -20.0 dB{% set lt = state_attr('script.avr_maestro_YOURMAC_scene_1782176461993','last_triggered')
+      subwoofer level adjust, -20.0 dB{% set lt = state_attr('script.avrm_YOURMODEL_scene_1782176461993','last_triggered')
       %}{% if lt %} | recalled {{ relative_time(lt) }} ago{% endif %}
     multiline_secondary: true
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_scene_1782814855171
+    entity: script.avrm_YOURMODEL_scene_1782814855171
     icon: mdi:tune
     icon_color: orange
     primary: Speaker Trim
@@ -1898,7 +1898,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_scene_1782814855171
+        entity_id: script.avrm_YOURMODEL_scene_1782814855171
     hold_action:
       action: more-info
     double_tap_action:
@@ -1913,11 +1913,11 @@ sections:
         \ 0.2px;\n  --card-secondary-font-size: 11px;\n  --card-secondary-color: #A6A6AD;\n  --icon-size:\
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
-    secondary: 11 channel levels, subwoofer level adjust{% set lt = state_attr('script.avr_maestro_YOURMAC_scene_1782814855171','last_triggered')
+    secondary: 11 channel levels, subwoofer level adjust{% set lt = state_attr('script.avrm_YOURMODEL_scene_1782814855171','last_triggered')
       %}{% if lt %} | recalled {{ relative_time(lt) }} ago{% endif %}
     multiline_secondary: true
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_scene_1782865214972
+    entity: script.avrm_YOURMODEL_scene_1782865214972
     icon: mdi:speaker-multiple
     icon_color: orange
     primary: Full Channel Levels
@@ -1927,7 +1927,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_scene_1782865214972
+        entity_id: script.avrm_YOURMODEL_scene_1782865214972
     hold_action:
       action: more-info
     double_tap_action:
@@ -1942,11 +1942,11 @@ sections:
         \ 0.2px;\n  --card-secondary-font-size: 11px;\n  --card-secondary-color: #A6A6AD;\n  --icon-size:\
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
-    secondary: 13 channel levels{% set lt = state_attr('script.avr_maestro_YOURMAC_scene_1782865214972','last_triggered')
+    secondary: 13 channel levels{% set lt = state_attr('script.avrm_YOURMODEL_scene_1782865214972','last_triggered')
       %}{% if lt %} | recalled {{ relative_time(lt) }} ago{% endif %}
     multiline_secondary: true
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_scene_1782865221344
+    entity: script.avrm_YOURMODEL_scene_1782865221344
     icon: mdi:equalizer
     icon_color: orange
     primary: Reference Calibration
@@ -1956,7 +1956,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_scene_1782865221344
+        entity_id: script.avrm_YOURMODEL_scene_1782865221344
     hold_action:
       action: more-info
     double_tap_action:
@@ -1971,7 +1971,7 @@ sections:
         \ 0.2px;\n  --card-secondary-font-size: 11px;\n  --card-secondary-color: #A6A6AD;\n  --icon-size:\
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
-    secondary: 13 channel levels, subwoofer level adjust{% set lt = state_attr('script.avr_maestro_YOURMAC_scene_1782865221344','last_triggered')
+    secondary: 13 channel levels, subwoofer level adjust{% set lt = state_attr('script.avrm_YOURMODEL_scene_1782865221344','last_triggered')
       %}{% if lt %} | recalled {{ relative_time(lt) }} ago{% endif %}
     multiline_secondary: true
 - type: grid
@@ -2011,7 +2011,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_smartselect_1
+    entity: script.avrm_YOURMODEL_smartselect_1
     icon: mdi:numeric-1-box-outline
     icon_color: orange
     primary: Smart Select 1
@@ -2021,7 +2021,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_smartselect_1
+        entity_id: script.avrm_YOURMODEL_smartselect_1
     hold_action:
       action: more-info
     double_tap_action:
@@ -2037,7 +2037,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_smartselect_2
+    entity: script.avrm_YOURMODEL_smartselect_2
     icon: mdi:numeric-2-box-outline
     icon_color: orange
     primary: Smart Select 2
@@ -2047,7 +2047,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_smartselect_2
+        entity_id: script.avrm_YOURMODEL_smartselect_2
     hold_action:
       action: more-info
     double_tap_action:
@@ -2063,7 +2063,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_smartselect_3
+    entity: script.avrm_YOURMODEL_smartselect_3
     icon: mdi:numeric-3-box-outline
     icon_color: orange
     primary: Smart Select 3
@@ -2073,7 +2073,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_smartselect_3
+        entity_id: script.avrm_YOURMODEL_smartselect_3
     hold_action:
       action: more-info
     double_tap_action:
@@ -2089,7 +2089,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_smartselect_4
+    entity: script.avrm_YOURMODEL_smartselect_4
     icon: mdi:numeric-4-box-outline
     icon_color: orange
     primary: Smart Select 4
@@ -2099,7 +2099,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_smartselect_4
+        entity_id: script.avrm_YOURMODEL_smartselect_4
     hold_action:
       action: more-info
     double_tap_action:
@@ -2178,7 +2178,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_all_zone_stereo_on
+    entity: script.avrm_YOURMODEL_all_zone_stereo_on
     icon: mdi:speaker-multiple
     icon_color: '{{ ''orange'' if ''ALL ZONE STEREO'' in ((state_attr(''media_player.YOUR_RECEIVER'',''sound_mode'')
       or '''') ~ '' '' ~ (state_attr(''media_player.YOUR_RECEIVER'',''sound_mode_raw'') or ''''))|upper
@@ -2190,7 +2190,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_all_zone_stereo_on
+        entity_id: script.avrm_YOURMODEL_all_zone_stereo_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -2210,7 +2210,7 @@ sections:
         \ rgba(255, 122, 24, 0.80);\n{% else %}\n  background: rgba(15, 15, 17, 0.72);\n  border: 1px\
         \ solid rgba(255, 122, 24, 0.14);\n{% endif %}\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_all_zone_stereo_off
+    entity: script.avrm_YOURMODEL_all_zone_stereo_off
     icon: mdi:speaker-multiple
     icon_color: grey
     primary: All Zones Off
@@ -2220,7 +2220,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_all_zone_stereo_off
+        entity_id: script.avrm_YOURMODEL_all_zone_stereo_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -2263,7 +2263,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_speaker_preset_1
+    entity: script.avrm_YOURMODEL_speaker_preset_1
     icon: mdi:hexagon-multiple
     icon_color: orange
     primary: Preset 1
@@ -2273,7 +2273,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_speaker_preset_1
+        entity_id: script.avrm_YOURMODEL_speaker_preset_1
     hold_action:
       action: more-info
     double_tap_action:
@@ -2289,7 +2289,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_speaker_preset_2
+    entity: script.avrm_YOURMODEL_speaker_preset_2
     icon: mdi:hexagon-multiple-outline
     icon_color: orange
     primary: Preset 2
@@ -2299,7 +2299,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_speaker_preset_2
+        entity_id: script.avrm_YOURMODEL_speaker_preset_2
     hold_action:
       action: more-info
     double_tap_action:
@@ -2342,7 +2342,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_subwoofer_trim_on
+    entity: script.avrm_YOURMODEL_subwoofer_trim_on
     icon: mdi:speaker
     icon_color: orange
     primary: Sub Trim On
@@ -2352,7 +2352,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_subwoofer_trim_on
+        entity_id: script.avrm_YOURMODEL_subwoofer_trim_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -2368,7 +2368,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_subwoofer_trim_off
+    entity: script.avrm_YOURMODEL_subwoofer_trim_off
     icon: mdi:speaker
     icon_color: grey
     primary: Sub Trim Off
@@ -2378,7 +2378,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_subwoofer_trim_off
+        entity_id: script.avrm_YOURMODEL_subwoofer_trim_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -2394,7 +2394,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_virtualizer_on
+    entity: script.avrm_YOURMODEL_virtualizer_on
     icon: mdi:surround-sound-5-1-2
     icon_color: orange
     primary: Virtualizer On
@@ -2404,7 +2404,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_virtualizer_on
+        entity_id: script.avrm_YOURMODEL_virtualizer_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -2420,7 +2420,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_virtualizer_off
+    entity: script.avrm_YOURMODEL_virtualizer_off
     icon: mdi:surround-sound-5-1-2
     icon_color: grey
     primary: Virtualizer Off
@@ -2430,7 +2430,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_virtualizer_off
+        entity_id: script.avrm_YOURMODEL_virtualizer_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -2509,7 +2509,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dimmer_bright
+    entity: script.avrm_YOURMODEL_dimmer_bright
     icon: mdi:brightness-7
     icon_color: orange
     primary: Bright
@@ -2519,7 +2519,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dimmer_bright
+        entity_id: script.avrm_YOURMODEL_dimmer_bright
     hold_action:
       action: more-info
     double_tap_action:
@@ -2535,7 +2535,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dimmer_dim
+    entity: script.avrm_YOURMODEL_dimmer_dim
     icon: mdi:brightness-5
     icon_color: orange
     primary: Dim
@@ -2545,7 +2545,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dimmer_dim
+        entity_id: script.avrm_YOURMODEL_dimmer_dim
     hold_action:
       action: more-info
     double_tap_action:
@@ -2561,7 +2561,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dimmer_dark
+    entity: script.avrm_YOURMODEL_dimmer_dark
     icon: mdi:brightness-3
     icon_color: orange
     primary: Dark
@@ -2571,7 +2571,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dimmer_dark
+        entity_id: script.avrm_YOURMODEL_dimmer_dark
     hold_action:
       action: more-info
     double_tap_action:
@@ -2587,7 +2587,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_dimmer_off
+    entity: script.avrm_YOURMODEL_dimmer_off
     icon: mdi:brightness-2
     icon_color: grey
     primary: Display Off
@@ -2597,7 +2597,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_dimmer_off
+        entity_id: script.avrm_YOURMODEL_dimmer_off
     hold_action:
       action: more-info
     double_tap_action:
@@ -2640,7 +2640,7 @@ sections:
       - justify-self: start
       - text-transform: uppercase
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_eco_on
+    entity: script.avrm_YOURMODEL_eco_on
     icon: mdi:leaf
     icon_color: orange
     primary: Eco On
@@ -2650,7 +2650,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_eco_on
+        entity_id: script.avrm_YOURMODEL_eco_on
     hold_action:
       action: more-info
     double_tap_action:
@@ -2666,7 +2666,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_eco_auto
+    entity: script.avrm_YOURMODEL_eco_auto
     icon: mdi:leaf-maple
     icon_color: orange
     primary: Eco Auto
@@ -2676,7 +2676,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_eco_auto
+        entity_id: script.avrm_YOURMODEL_eco_auto
     hold_action:
       action: more-info
     double_tap_action:
@@ -2692,7 +2692,7 @@ sections:
         \ 30px;\n  --spacing: 10px;\n  border-radius: 14px;\n  box-shadow: none;\n  backdrop-filter: blur(6px);\n\
         \  background: rgba(15, 15, 17, 0.72);\n  border: 1px solid rgba(255, 122, 24, 0.14);\n}\n"
   - type: custom:mushroom-template-card
-    entity: script.avr_maestro_YOURMAC_eco_off
+    entity: script.avrm_YOURMODEL_eco_off
     icon: mdi:leaf-off
     icon_color: grey
     primary: Eco Off
@@ -2702,7 +2702,7 @@ sections:
       action: perform-action
       perform_action: script.turn_on
       target:
-        entity_id: script.avr_maestro_YOURMAC_eco_off
+        entity_id: script.avrm_YOURMODEL_eco_off
     hold_action:
       action: more-info
     double_tap_action:

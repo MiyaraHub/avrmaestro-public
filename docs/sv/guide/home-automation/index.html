@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "sv"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Ingår AI-assistenten i den betalda upplåsningen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nej. AI-assistenten på enheten är gratis. Hemautomation - Home Assistant, Hubitat, utgående webhooks och Multi AVR Scenes - är den enda betalda upplåsningen i AVR Maestro."
+        "text": "Nej. AI-assistenten på enheten är gratis. Hemautomation - Home Assistant, Hubitat, utgående webhooks och Scen för flera AVRs - är den enda betalda upplåsningen i AVR Maestro."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">I appen: Inställningar, sedan Hemautomation</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="På den här sidan"><p class="otp-title">På den här sidan</p><ol><li><a href="#why-it-runs-without-the-app">Varför den körs utan appen</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant, från början till slut</a></li><li><a href="#build-a-dashboard-worth-looking-at">Bygg en dashboard värd att titta på</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Högtalarförval, Dirac och Audyssey också</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant kan se vad som är aktivt</a></li><li><a href="#export-sound-modes-rest">Exportera ljudlägen (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">Dina andra zoner, från samma dashboard</a></li><li><a href="#names-that-survive-a-rename">Namn som överlever ett namnbyte</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhooks</a></li><li><a href="#setting-one-up-step-by-step">Så ställer du in en, steg för steg</a></li><li><a href="#what-actually-gets-sent">Vad som faktiskt skickas</a></li><li><a href="#when-a-webhook-does-not-arrive">När en webhook inte kommer fram</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Hemautomation är den enda upplåsningen. AI-assistenten är gratis.</a></li><li><a href="#home-automation-answered">Hemautomation, besvarad</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Varför den körs utan appen</h2>
+      <h2 id="why-it-runs-without-the-app">Varför den körs utan appen</h2>
     </div>
     <p class="lead">De flesta integrationer gör din telefon till mellanhand: telefonen hör kommandot, telefonen skickar det, och automationen fungerar bara medan telefonen är vaken och på nätverket.</p>
     <p class="lead">AVR Maestro gör inte så. Den <b>kompilerar</b> dina scener till skript som bor på din hubb, och hubben skickar kommandona till mottagarens lokala IP. Appens uppgift är slut när synkroniseringen är klar.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant, från början till slut</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant, från början till slut</h2>
     </div>
     <ul class="plain">
       <li><b>1. Lägg först till din mottagare i Home Assistant.</b> Inställningar &rsaquo; Enheter och tjänster &rsaquo; Lägg till integration &rsaquo; <b>Denon AVR</b> (eller <b>HEOS</b>), och sedan din mottagares lokala IP. Home Assistant skapar en mediespelarentitet för den.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">När den är synkad</div>
-        <h2>Bygg en dashboard värd att titta på</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Bygg en dashboard värd att titta på</h2>
         <p>Home Assistant har nu en kontroll för allt din mottagare kan få order om, och ingen åsikt alls om hur de ska ordnas. <a href="/sv/guide/home-assistant-dashboard/">Dashboardexemplet</a> är ett sätt att ordna dem, med hela YAML:en: käll- och surroundbrickor som lyser när de är den aktiva, volym i riktiga dB, dina scener som läser sina egna namn och en ärlig karta över vad Home Assistant kan och inte kan se.</p>
       </div>
       <img alt="En Home Assistant-dashboard byggd av AVR Maestros synkade kontroller" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Inte bara scener</div>
-        <h2>Högtalarförval, Dirac och Audyssey också</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Högtalarförval, Dirac och Audyssey också</h2>
         <p>Slå på <b>Synkronisera avancerade kontroller</b> så publicerar appen ett skript för mycket mer än dina scener: varje högtalarförval, varje Dirac Live-filterplats, varje Audyssey-kurva. En full synkronisering på en Cinema 30 landar på över sjuttio skript, så en dashboardknapp eller ett röstkommando kan läsa in ett Dirac-filter eller byta rumskurva på samma sätt som det återkallar en scen.</p>
       </div>
       <img alt="AVR Maestros Home Assistant-skärm med Synkronisera avancerade kontroller påslaget" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Den läser, inte bara skriver</div>
-        <h2>Home Assistant kan se vad som är aktivt</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant kan se vad som är aktivt</h2>
         <p>Ett skript kan köras men aldrig läsas, så tidiga dashboards kunde byta Audyssey-kurva eller Dirac-plats utan något sätt att visa vilken som var på. De avläsningar appen redan har - det aktuella surroundläget, det aktiva Dirac-filtret, högtalarförvalet, dimmern och dussintals till - publiceras nu som attribut på mottagarens statussensor, så att en bricka kan lysa för den inställning som faktiskt körs.</p>
       </div>
       <img alt="AVR Maestro publicerar kontrollskript för högtalarförval, Dirac Live och Audyssey till Home Assistant" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Ljudlägen som skript</div>
-        <h2>Exportera ljudlägen (REST)</h2>
+        <h2 id="export-sound-modes-rest">Exportera ljudlägen (REST)</h2>
         <p>I avsnittet Home Assistant öppnar <b>Exportera ljudlägen (REST)</b> <b>Avancerat skript (REST)</b>: ett Home Assistant-skript för varje ljudläge som din mottagare listar, så att en knapp på en instrumentpanel eller en automation kan välja ett surroundläge direkt. Appen läser listan från mottagaren, så slå på mottagaren och öppna <a href="/sv/guide/sound/">fliken Ljud</a> en gång först; innan dess ber appen dig göra det i stället för att exportera en tom lista.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Varje rum</div>
-        <h2>Dina andra zoner, från samma dashboard</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">Dina andra zoner, från samma dashboard</h2>
         <p>Ström, volym och ljud av för Zon 2 och Zon 3 publiceras som egna skript, så att en uteplats eller ett andra rum svarar på en dashboard eller en röstassistent på samma sätt som huvudzonen alltid har gjort. Bara de zoner din mottagare faktiskt rapporterar får knappar, så en mottagare med två zoner får aldrig en Zon 3.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Skript- och entitets-ID:n</div>
-        <h2>Namn som överlever ett namnbyte</h2>
+        <h2 id="names-that-survive-a-rename">Namn som överlever ett namnbyte</h2>
         <p>Skript döps efter scenen och mottagarens MAC-adress, så ett namnbyte på scenen eller mottagaren uppdaterar samma skript i stället för att skapa ett andra.</p>
         <p>Om en knapp på instrumentpanelen, en automation eller ett röstalias anropar ett skript som heter efter scenen och mottagaren, ersätter nästa synkronisering det skriptet med det som heter efter MAC-adressen. <b>Peka om det en gång</b>: öppna skriptet i Home Assistant för att hitta dess aktuella entity ID och använd det.</p>
         <p>Entiteter som läses från mottagaren - <code>cinema30</code> i stället för trettiotvå tecken maskinidentifierare - så att listan är läsbar och autokomplettering hittar dem. Entity ID som dina automationer redan använder fortsätter att fungera.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhooks</h2>
+      <h2 id="webhooks">Webhooks</h2>
     </div>
     <p class="lead">Home Assistant och Hubitat skickar kommandon <em>till</em> mottagaren. Webhooks går åt andra hållet: när mottagaren gör något berättar de det för vad som helst annat. Slå på mottagaren så postar AVR Maestro ett litet meddelande till en adress du väljer - det meddelandet är webhooken.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="Bladet Lägg till automationsutlösare: utlösarhändelse, vart det ska skickas och ett webhook-ID" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>En händelse, en destination, ett ID</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">De fyra utlösarna</h3>
+    <h3 style="margin-top:34px">De tretton utlösarna</h3>
+    <p class="lead">Utlösarna för Zon 2 och Zon 3 erbjuds bara när din mottagare har den zonen. Ett format utlöser en gång när det dyker upp, och format visas i listan efter att mottagaren har rapporterat dem.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Utlösarhändelse</th><th>Aktiveras när</th><th>Kan avgränsas till</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Mottagare avstängd</td><td>Mottagaren går i standby</td><td>-</td></tr>
         <tr><td>Aktiv ingång ändrad</td><td>Den valda källan ändras</td><td>En ingång, under <em>Utlös endast för ingångskälla</em></td></tr>
         <tr><td>Scen återkallad</td><td>En scen tillämpas</td><td>En scen, under <em>Välj scen</em></td></tr>
+        <tr><td>Zon 2 slogs på</td><td>Zon 2 slås på</td><td>-</td></tr>
+        <tr><td>Zon 2 stängdes av</td><td>Zon 2 stängs av</td><td>-</td></tr>
+        <tr><td>Zon 3 slogs på</td><td>Zon 3 slås på</td><td>-</td></tr>
+        <tr><td>Zon 3 stängdes av</td><td>Zon 3 stängs av</td><td>-</td></tr>
+        <tr><td>HDMI-signal dök upp</td><td>En videosignal kommer in på HDMI-ingången</td><td>-</td></tr>
+        <tr><td>HDMI-signal förlorad</td><td>Videosignalen försvinner</td><td>-</td></tr>
+        <tr><td>Signalformat ändrat</td><td>Det inkommande formatet ändras</td><td>Ett format (Dolby Atmos, DTS:X, Dolby Vision, HDR eller 4K), under <em>Utlös endast för det här formatet</em></td></tr>
+        <tr><td>Mottagaren tystad</td><td>Mottagaren är tystad</td><td>-</td></tr>
+        <tr><td>Mottagarens ljud återställt</td><td>Mottagarens ljud är återställt</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">Ingångslistan är den din egen mottagare rapporterar, så den speglar redan alla källor du har döpt om eller dolt. Scenlistan är dina egna scener.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Så ställer du in en, steg för steg</h2>
+      <h2 id="setting-one-up-step-by-step">Så ställer du in en, steg för steg</h2>
     </div>
     <p class="lead">Det här är Home Assistant-vägen, som de flesta vill ha. Gör Home Assistant-delen först - appen behöver något att peka på.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">Byt <b>Vart det ska skickas</b> till <b>Övrigt</b> och klistra in en fullständig URL i <b>Webhook-URL</b>. Allt som tar emot en POST fungerar - ett Node-RED-flöde, en IFTTT-applet, ett skript på en NAS, en Hubitat Maker API-ändpunkt. Den vägen sparar adressen exakt som du skrev den, så om destinationen flyttas redigerar du utlösaren.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Vad som faktiskt skickas</h2>
+      <h2 id="what-actually-gets-sent">Vad som faktiskt skickas</h2>
     </div>
     <p class="lead">En liten JSON-kropp. Kortet <b>Vad som skickas</b> på samma skärm beskriver det i klartext för den utlösare du valde, så du behöver aldrig gissa - och det här är fältnamnen din automation läser:</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>När en webhook inte kommer fram</h2>
+      <h2 id="when-a-webhook-does-not-arrive">När en webhook inte kommer fram</h2>
     </div>
     <p class="lead">I den ordning det är värt att kontrollera, eftersom de två första nästan alltid är orsaken:</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Vad som är betalt och vad som inte är det</div>
-        <h2>Hemautomation är den enda upplåsningen. AI-assistenten är gratis.</h2>
-        <p><b>Hemautomation (Pro)</b> - Home Assistant, Hubitat, utgående webhooks och Multi AVR Scenes - är en engångsupplåsning. Allt annat i AVR Maestro, inklusive AI-assistenten på enheten, ingår i appen.</p>
-        <p>En <a href="/sv/guide/scenes/#multi-avr">Multi AVR Scene</a> ställer in två eller flera mottagare med ett tryck, var och en med sin egen scen. Scener för en enskild mottagare förblir gratis.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Hemautomation är den enda upplåsningen. AI-assistenten är gratis.</h2>
+        <p><b>Hemautomation (Pro)</b> - Home Assistant, Hubitat, utgående webhooks och Scen för flera AVRs - är en engångsupplåsning. Allt annat i AVR Maestro, inklusive AI-assistenten på enheten, ingår i appen.</p>
+        <p>En <a href="/sv/guide/scenes/#multi-avr">Scen för flera AVR</a> ställer in två eller flera mottagare med ett tryck, var och en med sin egen scen. Scener för en enskild mottagare förblir gratis.</p>
         <p>Har du redan köpt det, på den här enheten eller en annan med samma butikskonto? Tryck på <b>Återställ köp</b> under upplåsningsknappen.</p>
         <p>Röststyrning når din mottagare <em>genom</em> Hemautomation, via din hubb. AVR Maestro kör ingen egen röstigenkänning.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vanliga frågor</div>
-      <h2>Hemautomation, besvarad</h2>
+      <h2 id="home-automation-answered">Hemautomation, besvarad</h2>
     </div>
     <details open><summary>Måste min telefon vara på för att röststyrningen ska fungera?</summary><div class="body">Nej. AVR Maestro kompilerar dina scener till inbyggda Home Assistant-skript. Home Assistant pratar direkt med mottagaren på ditt lokala nätverk, så din telefon kan vara avstängd, i viloläge eller i ett annat land.</div></details>
     <details><summary>Vilka röstassistenter kan styra min mottagare?</summary><div class="body">Vilken du än redan använder. AVR Maestro lägger inte till något eget röstlager - den publicerar skript till Home Assistant eller Hubitat, och de görs tillgängliga för Alexa, Google Assistant eller Siri Shortcuts av den hubb du redan litar på.</div></details>
-    <details><summary>Ingår AI-assistenten i den betalda upplåsningen?</summary><div class="body">Nej. AI-assistenten på enheten är gratis. Hemautomation - Home Assistant, Hubitat, utgående webhooks och Multi AVR Scenes - är den enda betalda upplåsningen i AVR Maestro.</div></details>
+    <details><summary>Ingår AI-assistenten i den betalda upplåsningen?</summary><div class="body">Nej. AI-assistenten på enheten är gratis. Hemautomation - Home Assistant, Hubitat, utgående webhooks och Scen för flera AVRs - är den enda betalda upplåsningen i AVR Maestro.</div></details>
     <details><summary>Lämnar något mitt hemnätverk?</summary><div class="body">Inte för styrning. Appen pratar med din mottagare och din hubb över ditt eget nätverk. Ingenting dirigeras via någon MiyaraHub-server. En webhook går dit du pekar den, och det är ditt val.</div></details>
     <details><summary>Köpt Hemautomation på en annan enhet, eller installerat om?</summary><div class="body">Öppna <i>Inställningar &rsaquo; Hemautomation (Pro)</i> och tryck på <b>Återställ köp</b> under upplåsningsknappen. Om du har köpt upplåsningen tidigare med samma butikskonto kommer den tillbaka utan att du betalar igen.</div></details>
     <details><summary>Var förvaras mina Home Assistant- och Hubitat-tokens?</summary><div class="body">I enhetens säkra lagring: Keystore på Android och Keychain på iPhone, iPad och Mac, inte i appens vanliga inställningar. Återställ appdata rensar dem också, och Android kopierar inte appens data till en säkerhetskopia i Google Drive. Om du skriver en hubb- eller webhook-adress som finns på internet och börjar med http://, varnar appen för att din token och dina data skulle passera internet okrypterade och föreslår https://. Adresser i ditt eget nätverk visar aldrig varningen.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Om det inte fungerar</p><ul><li>Inget ljud? Börja med <a href="/sv/guide/no-sound/">Inget ljud</a>.</li><li>Går det inte att ansluta? Gå igenom <a href="/sv/guide/getting-started/">Kom igång</a> en gång till.</li><li>Sitter du fortfarande fast? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Rapportera ett problem</a> och ange vilken mottagare du har.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Mer av guiden</div>
-      <h2>Andra guider för AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Andra guider för AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/sv/guide/getting-started/">Kom igång</a> &middot; <a href="/sv/guide/receivers/">Hantera mottagare</a> &middot; <a href="/sv/guide/navigation/">Navigera i appen</a> &middot; <a href="/sv/guide/search/">Sök</a> &middot; <a href="/sv/guide/home/">Hemskärm</a> &middot; <a href="/sv/guide/volume/">Volymkontroller</a> &middot; <a href="/sv/guide/remote/">Fjärrkontroll</a> &middot; <a href="/sv/guide/multi-zone/">Zoner</a> &middot; <a href="/sv/guide/now-playing/">Spelas nu</a> &middot; <a href="/sv/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/sv/guide/scenes/">Scener</a> &middot; <a href="/sv/guide/sound/">Ljud</a> &middot; <a href="/sv/guide/graphic-eq/">Grafisk EQ</a> &middot; <a href="/sv/guide/speakers/">Högtalare</a> &middot; <a href="/sv/guide/locked-controls/">Varför ett reglage är låst</a> &middot; <a href="/sv/guide/settings/">Inställningar</a> &middot; <a href="/sv/guide/widgets/">Widgetar</a> &middot; <a href="/sv/guide/custom-icons/">Anpassade ikoner</a> &middot; <a href="/sv/guide/on-screen-display/">Skärmvisning</a> &middot; <a href="/sv/guide/languages/">Språk</a> &middot; <a href="/sv/guide/assistant/">Assistenten</a> &middot; <a href="/sv/guide/home-assistant-dashboard/">Home Assistant-instrumentpanel</a> &middot; <a href="/sv/guide/backup/">Säkerhetskopiering och återställning</a> &middot; <a href="/sv/guide/glossary/">Ordlista</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Senast uppdaterad <time datetime="2026-11-16">16 november 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/sv/">Hem</a> <a href="/sv/guide/">Användarguide</a> <a href="/sv/guide/home-assistant-troubleshooting/">Felsökning för Home Assistant</a> &middot; <a href="/sv/guide/getting-started/">Kom igång</a> <a href="/sv/receivers/">Mottagare</a> <a href="/sv/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/sv/audyssey-vs-dirac/">Audyssey mot Dirac</a> <a href="/sv/best-denon-marantz-app/">Därför byter man</a> <a href="/sv/help/">Hjälp</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Integritetspolicy</a> <a href="https://www.miyarahub.com/terms.html">Användarvillkor</a>
     </div>
-    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och har ingen koppling till och stöds inte av Denon, Marantz, Sound United, Masimo Corporation eller något annat företag som nämns på den här sidan. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant och Siri är varumärken som tillhör respektive ägare och används här enbart för identifiering.</p>
+    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och är inte knuten till eller godkänd av Denon, Marantz, Sound United (ett företag inom HARMAN), Samsung Electronics eller något annat företag som nämns på den här sidan. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant och Siri är varumärken som tillhör respektive ägare och används här enbart för identifiering.</p>
   </div>
 </footer>
 

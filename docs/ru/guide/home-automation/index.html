@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "ru"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Входит ли AI-помощник в платную разблокировку?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Нет. ИИ-ассистент на устройстве бесплатен. Автоматизация дома - Home Assistant, Hubitat, исходящие вебхуки и Multi AVR Scenes - это единственная платная разблокировка в AVR Maestro."
+        "text": "Нет. ИИ-ассистент на устройстве бесплатен. Автоматизация дома - Home Assistant, Hubitat, исходящие вебхуки и Сцена для нескольких AVRs - это единственная платная разблокировка в AVR Maestro."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">В приложении: Настройки, затем Автоматизация дома</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="На этой странице"><p class="otp-title">На этой странице</p><ol><li><a href="#why-it-runs-without-the-app">Почему это работает без приложения</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant от начала до конца</a></li><li><a href="#build-a-dashboard-worth-looking-at">Соберите дашборд, на который приятно смотреть</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Пресеты колонок, Dirac и Audyssey тоже</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant видит, что активно</a></li><li><a href="#export-sound-modes-rest">Экспортировать режимы звука (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">Другие зоны - с того же дашборда</a></li><li><a href="#names-that-survive-a-rename">Имена, которые переживают переименование</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Вебхуки</a></li><li><a href="#setting-one-up-step-by-step">Настройка шаг за шагом</a></li><li><a href="#what-actually-gets-sent">Что именно отправляется</a></li><li><a href="#when-a-webhook-does-not-arrive">Если вебхук не приходит</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Автоматизация дома - единственная разблокировка. AI-помощник бесплатный.</a></li><li><a href="#home-automation-answered">Автоматизация дома: ответы на вопросы</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Почему это работает без приложения</h2>
+      <h2 id="why-it-runs-without-the-app">Почему это работает без приложения</h2>
     </div>
     <p class="lead">Большинство интеграций делают телефон посредником: телефон слышит команду, телефон её отправляет, и автоматизация работает, только пока телефон бодрствует и находится в сети.</p>
     <p class="lead">AVR Maestro так не делает. Он <b>компилирует</b> ваши сцены в скрипты, которые живут на вашем хабе, а хаб отправляет команды на локальный IP вашего ресивера. Работа приложения заканчивается, когда завершается синхронизация.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant от начала до конца</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant от начала до конца</h2>
     </div>
     <ul class="plain">
       <li><b>1. Сначала добавьте ваш ресивер в Home Assistant.</b> Настройки &rsaquo; Устройства &amp; службы &rsaquo; Добавить интеграцию &rsaquo; <b>Denon AVR</b> (или <b>HEOS</b>), затем локальный IP вашего ресивера. Home Assistant создаст для него сущность медиаплеера.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">После синхронизации</div>
-        <h2>Соберите дашборд, на который приятно смотреть</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Соберите дашборд, на который приятно смотреть</h2>
         <p>В Home Assistant теперь есть элемент управления для всего, что можно приказать ресиверу, и вообще никакого мнения о том, как их расположить. <a href="/ru/guide/home-assistant-dashboard/">Пример дашборда</a> - это один из вариантов с полным YAML: плитки источников и объёмного звука, которые загораются, когда они активны, громкость в настоящих дБ, сцены с их собственными названиями и честная карта того, что Home Assistant видит, а что нет.</p>
       </div>
       <img alt="Дашборд Home Assistant, собранный из синхронизированных элементов управления AVR Maestro" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Не только сцены</div>
-        <h2>Пресеты колонок, Dirac и Audyssey тоже</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Пресеты колонок, Dirac и Audyssey тоже</h2>
         <p>Включите <b>Синхронизировать расширенные элементы управления</b>, и приложение опубликует скрипт гораздо больше чем для сцен: каждый пресет колонок, каждый слот фильтра Dirac Live, каждую кривую Audyssey. Полная синхронизация на Cinema 30 даёт больше семидесяти скриптов, так что кнопка дашборда или голосовая команда может загрузить фильтр Dirac или переключить кривую помещения так же, как вызывает сцену.</p>
       </div>
       <img alt="Экран Home Assistant в AVR Maestro с включённой синхронизацией расширенных элементов управления" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Он не только пишет, но и читает</div>
-        <h2>Home Assistant видит, что активно</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant видит, что активно</h2>
         <p>Скрипт можно запустить, но нельзя прочитать, поэтому ранние дашборды могли переключить кривую Audyssey или слот Dirac, но не могли показать, какой был включён. Показания, которые у приложения уже есть - текущий режим объёмного звука, активный фильтр Dirac, пресет колонок, диммер и десятки других - теперь публикуются как атрибуты на датчике состояния ресивера, и плитка может загореться для настройки, которая действительно работает.</p>
       </div>
       <img alt="AVR Maestro публикует в Home Assistant скрипты пресетов колонок, Dirac Live и Audyssey" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Режимы звука как скрипты</div>
-        <h2>Экспортировать режимы звука (REST)</h2>
+        <h2 id="export-sound-modes-rest">Экспортировать режимы звука (REST)</h2>
         <p>В разделе Home Assistant <b>Экспортировать режимы звука (REST)</b> открывает <b>Расширенный скрипт (REST)</b>: по одному скрипту Home Assistant для каждого режима звука, который перечисляет ваш ресивер, чтобы кнопка на панели или автоматизация могли напрямую выбрать режим объёмного звука. Приложение считывает этот список с ресивера, поэтому сначала включите ресивер и один раз откройте <a href="/ru/guide/sound/">вкладку «Звук»</a>; до тех пор оно просит вас об этом, а не экспортирует пустой список.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Каждая комната</div>
-        <h2>Другие зоны - с того же дашборда</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">Другие зоны - с того же дашборда</h2>
         <p>Питание, громкость и отключение звука для Зоны 2 и Зоны 3 публикуются как отдельные скрипты, так что веранда или вторая комната отвечает дашборду или голосовому ассистенту так же, как всегда отвечала основная зона. Кнопки появляются только для зон, о которых сообщает ваш ресивер, так что у двухзонного ресивера никогда не вырастет Зона 3.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">ID скриптов и сущностей</div>
-        <h2>Имена, которые переживают переименование</h2>
+        <h2 id="names-that-survive-a-rename">Имена, которые переживают переименование</h2>
         <p>Скрипты называются по сцене и MAC-адресу ресивера, поэтому переименование сцены или ресивера обновляет тот же скрипт, а не создаёт второй.</p>
         <p>Если кнопка на панели, автоматизация или голосовой псевдоним вызывает скрипт, названный по сцене и ресиверу, при следующей синхронизации этот скрипт заменяется скриптом, названным по MAC-адресу. <b>Перенаправьте его один раз</b>: откройте скрипт в Home Assistant, найдите его текущий entity ID и используйте его.</p>
         <p>Сущности, прочитанные с ресивера - <code>cinema30</code> вместо тридцати двух символов машинного идентификатора - чтобы список читался, а автодополнение находило их. Entity ID, которые уже используются в автоматизациях, продолжают работать.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Вебхуки</h2>
+      <h2 id="webhooks">Вебхуки</h2>
     </div>
     <p class="lead">Home Assistant и Hubitat отправляют команды <em>на</em> ресивер. Вебхуки идут в обратную сторону: когда ресивер что-то делает, сообщите об этом всем остальным. Включите ресивер, и AVR Maestro отправит короткое сообщение на выбранный вами адрес - это сообщение и есть вебхук.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="Окно «Добавить триггер автоматизации»: событие триггера, куда отправлять и ID вебхука" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>Событие, адрес назначения, ID</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">Четыре триггера</h3>
+    <h3 style="margin-top:34px">Тринадцать триггеров</h3>
+    <p class="lead">Триггеры Зоны 2 и Зоны 3 предлагаются, только если в вашем ресивере есть эта зона. Формат срабатывает один раз при появлении, а в списке форматы появляются после того, как ресивер их сообщит.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Событие триггера</th><th>Срабатывает, когда</th><th>Можно сузить до</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Питание ресивера OFF</td><td>Ресивер переходит в режим ожидания</td><td>-</td></tr>
         <tr><td>Активный вход изменён</td><td>Меняется выбранный источник</td><td>Один вход, в поле <em>Срабатывать только для источника входа</em></td></tr>
         <tr><td>Сцена вызвана</td><td>Применяется сцена</td><td>Одна сцена, в поле <em>Выбрать сцену</em></td></tr>
+        <tr><td>Зона 2 включена</td><td>Зона 2 включается</td><td>-</td></tr>
+        <tr><td>Зона 2 выключена</td><td>Зона 2 выключается</td><td>-</td></tr>
+        <tr><td>Зона 3 включена</td><td>Зона 3 включается</td><td>-</td></tr>
+        <tr><td>Зона 3 выключена</td><td>Зона 3 выключается</td><td>-</td></tr>
+        <tr><td>Появился сигнал HDMI</td><td>На вход HDMI поступает видеосигнал</td><td>-</td></tr>
+        <tr><td>Сигнал HDMI потерян</td><td>Видеосигнал пропадает</td><td>-</td></tr>
+        <tr><td>Формат сигнала изменился</td><td>Входящий формат меняется</td><td>Один формат (Dolby Atmos, DTS:X, Dolby Vision, HDR или 4K) в разделе <em>Срабатывать только для этого формата</em></td></tr>
+        <tr><td>Звук ресивера отключён</td><td>Звук ресивера отключён</td><td>-</td></tr>
+        <tr><td>Звук ресивера включён</td><td>Звук ресивера включён</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">Список входов - тот, который сообщает ваш ресивер, поэтому он уже учитывает любые переименованные или скрытые источники. Список сцен - ваши собственные сцены.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Настройка шаг за шагом</h2>
+      <h2 id="setting-one-up-step-by-step">Настройка шаг за шагом</h2>
     </div>
     <p class="lead">Это маршрут через Home Assistant, который нужен большинству. Сначала сделайте половину в Home Assistant - приложению нужно, на что указывать.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">Переключите <b>Куда отправлять</b> на <b>Другое</b> и вставьте полный URL в <b>URL вебхука</b>. Подойдёт всё, что принимает POST - поток Node-RED, апплет IFTTT, скрипт на NAS, конечная точка Maker API в Hubitat. Этот маршрут хранит адрес точно так, как вы его ввели, поэтому если адресат переехал, редактируйте триггер.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Что именно отправляется</h2>
+      <h2 id="what-actually-gets-sent">Что именно отправляется</h2>
     </div>
     <p class="lead">Небольшое тело JSON. Карточка <b>Что отправляется</b> на том же экране простым языком описывает его для выбранного триггера, так что гадать не придётся, а вот названия полей, которые читает ваша автоматизация:</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Если вебхук не приходит</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Если вебхук не приходит</h2>
     </div>
     <p class="lead">В порядке, в котором стоит проверять, потому что причина почти всегда в первых двух:</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Что платно, а что нет</div>
-        <h2>Автоматизация дома - единственная разблокировка. AI-помощник бесплатный.</h2>
-        <p><b>Автоматизация дома (Pro)</b> - Home Assistant, Hubitat, исходящие вебхуки и Multi AVR Scenes - это разовая разблокировка. Всё остальное в AVR Maestro, включая ИИ-ассистента на устройстве, входит в приложение.</p>
-        <p><a href="/ru/guide/scenes/#multi-avr">Multi AVR Scene</a> настраивает два или больше ресиверов одним касанием, каждый со своей Сценой. Сцены для одного ресивера остаются бесплатными.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Автоматизация дома - единственная разблокировка. AI-помощник бесплатный.</h2>
+        <p><b>Автоматизация дома (Pro)</b> - Home Assistant, Hubitat, исходящие вебхуки и Сцена для нескольких AVRs - это разовая разблокировка. Всё остальное в AVR Maestro, включая ИИ-ассистента на устройстве, входит в приложение.</p>
+        <p><a href="/ru/guide/scenes/#multi-avr">Сцена для нескольких AVR</a> настраивает два или больше ресиверов одним касанием, каждый со своей Сценой. Сцены для одного ресивера остаются бесплатными.</p>
         <p>Уже купили, на этом устройстве или другом с той же учётной записью магазина? Коснитесь <b>Восстановить покупки</b> под кнопкой разблокировки.</p>
         <p>Голосовое управление достигает вашего ресивера <em>через</em> автоматизацию дома, посредством вашего хаба. AVR Maestro не использует собственное распознавание голоса.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Частые вопросы</div>
-      <h2>Автоматизация дома: ответы на вопросы</h2>
+      <h2 id="home-automation-answered">Автоматизация дома: ответы на вопросы</h2>
     </div>
     <details open><summary>Нужно ли держать телефон включённым, чтобы работало голосовое управление?</summary><div class="body">Нет. AVR Maestro превращает ваши сцены во встроенные скрипты Home Assistant. Home Assistant общается с ресивером напрямую по вашей локальной сети, так что телефон может быть выключен, спать или находиться в другой стране.</div></details>
     <details><summary>Какие голосовые ассистенты могут управлять моим ресивером?</summary><div class="body">Любой, которым вы уже пользуетесь. AVR Maestro не добавляет собственный голосовой слой - он публикует скрипты в Home Assistant или Hubitat, а хаб, которому вы уже доверяете, открывает их для Alexa, Google Assistant или Siri Shortcuts.</div></details>
-    <details><summary>Входит ли AI-помощник в платную разблокировку?</summary><div class="body">Нет. ИИ-ассистент на устройстве бесплатен. Автоматизация дома - Home Assistant, Hubitat, исходящие вебхуки и Multi AVR Scenes - это единственная платная разблокировка в AVR Maestro.</div></details>
+    <details><summary>Входит ли AI-помощник в платную разблокировку?</summary><div class="body">Нет. ИИ-ассистент на устройстве бесплатен. Автоматизация дома - Home Assistant, Hubitat, исходящие вебхуки и Сцена для нескольких AVRs - это единственная платная разблокировка в AVR Maestro.</div></details>
     <details><summary>Покидает ли что-нибудь мою домашнюю сеть?</summary><div class="body">Для управления - нет. Приложение общается с вашим ресивером и хабом по вашей собственной сети. Ничего не проходит через сервер MiyaraHub. Вебхук уходит туда, куда вы его направите, и это ваш выбор.</div></details>
     <details><summary>Купили автоматизацию дома на другом устройстве или переустановили приложение?</summary><div class="body">Откройте <i>Настройки &rsaquo; Автоматизация дома (Pro)</i> и коснитесь <b>Восстановить покупки</b> под кнопкой разблокировки. Если вы уже покупали разблокировку с той же учётной записью магазина, она вернётся без повторной оплаты.</div></details>
     <details><summary>Где хранятся мои токены Home Assistant и Hubitat?</summary><div class="body">В защищённом хранилище вашего устройства: Keystore на Android и Keychain на iPhone, iPad и Mac, а не в обычных настройках приложения. Сброс данных приложения очищает и их, а Android не копирует данные приложения в резервную копию Google Drive. Если вы вводите адрес хаба или вебхука, который находится в интернете и начинается с http://, приложение предупредит, что ваш токен и данные пойдут по интернету в незашифрованном виде, и предложит https://. Адреса в вашей собственной сети предупреждение не показывают.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Если что-то не работает</p><ul><li>Нет звука? Начните с раздела <a href="/ru/guide/no-sound/">Нет звука</a>.</li><li>Не удаётся подключиться? Пройдите раздел <a href="/ru/guide/getting-started/">Начало работы</a> ещё раз.</li><li>Всё ещё не получается? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Сообщите о проблеме</a> и укажите, какой у вас ресивер.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Другие разделы руководства</div>
-      <h2>Другие руководства по AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Другие руководства по AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/ru/guide/getting-started/">Начало работы</a> &middot; <a href="/ru/guide/receivers/">Управление ресиверами</a> &middot; <a href="/ru/guide/navigation/">Навигация по приложению</a> &middot; <a href="/ru/guide/search/">Поиск</a> &middot; <a href="/ru/guide/home/">Главный экран</a> &middot; <a href="/ru/guide/volume/">Управление громкостью</a> &middot; <a href="/ru/guide/remote/">Пульт</a> &middot; <a href="/ru/guide/multi-zone/">Зоны</a> &middot; <a href="/ru/guide/now-playing/">Сейчас играет</a> &middot; <a href="/ru/guide/radio/">Радио (FM/AM)</a> &middot; <a href="/ru/guide/scenes/">Сцены</a> &middot; <a href="/ru/guide/sound/">Звук</a> &middot; <a href="/ru/guide/graphic-eq/">Графический эквалайзер</a> &middot; <a href="/ru/guide/speakers/">Колонки</a> &middot; <a href="/ru/guide/locked-controls/">Почему элемент заблокирован</a> &middot; <a href="/ru/guide/settings/">Настройки</a> &middot; <a href="/ru/guide/widgets/">Виджеты</a> &middot; <a href="/ru/guide/custom-icons/">Пользовательские значки</a> &middot; <a href="/ru/guide/on-screen-display/">Экранное меню</a> &middot; <a href="/ru/guide/languages/">Языки</a> &middot; <a href="/ru/guide/assistant/">Помощник</a> &middot; <a href="/ru/guide/home-assistant-dashboard/">Панель Home Assistant</a> &middot; <a href="/ru/guide/backup/">Резервное копирование и восстановление</a> &middot; <a href="/ru/guide/glossary/">Глоссарий</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Обновлено <time datetime="2026-11-16">16 ноября 2026 г.</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/ru/">Главная</a> <a href="/ru/guide/">Руководство пользователя</a> <a href="/ru/guide/home-assistant-troubleshooting/">Устранение проблем с Home Assistant</a> &middot; <a href="/ru/guide/getting-started/">Начало работы</a> <a href="/ru/receivers/">Ресиверы</a> <a href="/ru/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/ru/audyssey-vs-dirac/">Audyssey и Dirac</a> <a href="/ru/best-denon-marantz-app/">Зачем переходить</a> <a href="/ru/help/">Справка</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Политика конфиденциальности</a> <a href="https://www.miyarahub.com/terms.html">Условия использования</a>
     </div>
-    <p class="legal">AVR Maestro - независимое приложение от MiyaraHub Technologies LLC. Оно не связано с компаниями Denon, Marantz, Sound United, Masimo Corporation и любыми другими компаниями, названными на этой странице, и не одобрено ими. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant и Siri - товарные знаки соответствующих владельцев, а они используются здесь только для идентификации.</p>
+    <p class="legal">AVR Maestro - независимое приложение от MiyaraHub Technologies LLC. Оно не связано с компаниями Denon, Marantz, Sound United (компания HARMAN), Samsung Electronics и любыми другими компаниями, упомянутыми на этой странице, и не одобрено ими. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant и Siri являются товарными знаками соответствующих владельцев и упоминаются здесь только для идентификации.</p>
   </div>
 </footer>
 

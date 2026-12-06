@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "zh-Hant"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "AI 助理屬於付費解鎖的一部分嗎？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不需要。裝置端 AI 助理是免費的。居家自動化（Home Assistant、Hubitat、對外 Webhook 和 Multi AVR Scene）是 AVR Maestro 中唯一的付費解鎖項目。"
+        "text": "不需要。裝置端 AI 助理是免費的。居家自動化（Home Assistant、Hubitat、對外 Webhook 和 多台AVR的場景）是 AVR Maestro 中唯一的付費解鎖項目。"
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">在應用程式中：設定，然後居家自動化</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="本頁內容"><p class="otp-title">本頁內容</p><ol><li><a href="#why-it-runs-without-the-app">為什麼不需要應用程式也能執行</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant，從頭到尾</a></li><li><a href="#build-a-dashboard-worth-looking-at">打造一個值得一看的儀表板</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">喇叭預設、Dirac 與 Audyssey 也包含在內</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant 看得到目前啟用的是什麼</a></li><li><a href="#export-sound-modes-rest">匯出音效模式（REST）</a></li><li><a href="#your-other-zones-from-the-same-dashboard">您的其他分區，同一個儀表板就能控制</a></li><li><a href="#names-that-survive-a-rename">重新命名後依然有效的名稱</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhook</a></li><li><a href="#setting-one-up-step-by-step">逐步設定一個</a></li><li><a href="#what-actually-gets-sent">實際送出的內容</a></li><li><a href="#when-a-webhook-does-not-arrive">Webhook 沒有送達時</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">居家自動化是唯一的解鎖項目。AI 助理是免費的。</a></li><li><a href="#home-automation-answered">居家自動化常見問題</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>為什麼不需要應用程式也能執行</h2>
+      <h2 id="why-it-runs-without-the-app">為什麼不需要應用程式也能執行</h2>
     </div>
     <p class="lead">大多數整合都讓您的手機充當中間人：手機聽到指令、手機送出指令，而自動化只有在手機清醒且連上網路時才能運作。</p>
     <p class="lead">AVR Maestro 不這樣做。它會將您的場景<b>編譯</b>成存放在中樞上的腳本，再由中樞將指令送到接收器的區域網路 IP。同步完成後，應用程式的工作就結束了。</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant，從頭到尾</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant，從頭到尾</h2>
     </div>
     <ul class="plain">
       <li><b>1. 請先將您的接收器新增至 Home Assistant。</b>設定 &rsaquo; 裝置 &amp; 服務 &rsaquo; 新增整合 &rsaquo; <b>Denon AVR</b>（或 <b>HEOS</b>），然後輸入接收器的本機 IP。Home Assistant 會為它建立一個媒體播放器實體。</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">同步完成之後</div>
-        <h2>打造一個值得一看的儀表板</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">打造一個值得一看的儀表板</h2>
         <p>Home Assistant 現在為接收器能接受的每項指令都提供了控制項，但對該怎麼排列完全沒有意見。<a href="/zh-hant/guide/home-assistant-dashboard/">儀表板範例</a>就是一種附完整 YAML 的排列方式：成為使用中項目時會亮起的訊源與環繞磚、以真實 dB 顯示的音量、會讀取自己名稱的場景，以及一張誠實標示 Home Assistant 看得到與看不到什麼的地圖。</p>
       </div>
       <img alt="以 AVR Maestro 同步的控制項打造的 Home Assistant 儀表板" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">不只是場景</div>
-        <h2>喇叭預設、Dirac 與 Audyssey 也包含在內</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">喇叭預設、Dirac 與 Audyssey 也包含在內</h2>
         <p>開啟<b>同步進階控制項</b>後，應用程式發布的腳本就遠不只您的場景：每個喇叭預設、每個 Dirac Live 濾波器槽位，以及每條 Audyssey 曲線都有。在 Cinema 30 上完整同步會產生七十多個腳本，所以儀表板按鈕或語音指令可以載入 Dirac 濾波器或切換房間曲線，就像叫出一個場景一樣。</p>
       </div>
       <img alt="AVR Maestro 的 Home Assistant 畫面，已開啟同步進階控制項" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">不只寫入，也能讀取</div>
-        <h2>Home Assistant 看得到目前啟用的是什麼</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant 看得到目前啟用的是什麼</h2>
         <p>腳本只能執行，無法讀取，因此早期的儀表板雖然能切換 Audyssey 曲線或 Dirac 槽位，卻無法顯示目前是哪一個。應用程式已掌握的讀數，包括即時環繞模式、使用中的 Dirac 濾波器、喇叭預設、亮度和其他數十項，現在都會以屬性的形式發布在接收器的狀態感測器上，讓磚能為實際運作中的設定亮起。</p>
       </div>
       <img alt="AVR Maestro 將喇叭預設、Dirac Live 與 Audyssey 控制腳本發布到 Home Assistant" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">以指令碼呈現的音效模式</div>
-        <h2>匯出音效模式（REST）</h2>
+        <h2 id="export-sound-modes-rest">匯出音效模式（REST）</h2>
         <p>在 Home Assistant 區段中，<b>匯出音效模式（REST）</b>會開啟<b>進階指令碼（REST）</b>：接收器列出的每種音效模式各產生一個 Home Assistant 指令碼，讓儀表板按鈕或自動化可以直接選擇環繞模式。應用程式從接收器讀取該清單，所以請先開啟接收器並開啟<a href="/zh-hant/guide/sound/">音效分頁</a>一次；在那之前，它會要求您這麼做，而不是匯出空白清單。</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">每個房間</div>
-        <h2>您的其他分區，同一個儀表板就能控制</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">您的其他分區，同一個儀表板就能控制</h2>
         <p>分區 2 與分區 3 的電源、音量與靜音會各自發布為獨立腳本，因此露台或第二個房間，就能像主分區一直以來那樣回應儀表板或語音助理。只有接收器實際回報的分區才會有按鈕，所以雙分區的接收器永遠不會多出分區 3。</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">腳本與實體 ID</div>
-        <h2>重新命名後依然有效的名稱</h2>
+        <h2 id="names-that-survive-a-rename">重新命名後依然有效的名稱</h2>
         <p>腳本以場景與接收器的 MAC 位址命名，因此重新命名場景或接收器時，會更新原有腳本，而不是產生第二個。</p>
         <p>如果儀表板按鈕、自動化或語音別名呼叫的是僅以場景和接收器命名的腳本，下次同步會將該腳本取代為以 MAC 位址命名的腳本。<b>只需重新指向一次</b>：在 Home Assistant 中開啟該腳本，找到其目前的 entity ID 並改用它。</p>
         <p>從接收器讀取的實體 - 以 <code>cinema30</code> 取代 32 個字元的機器識別碼 - 讓清單清楚易讀，自動完成也能找到它們。自動化已在使用的 entity ID 仍然有效。</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhook</h2>
+      <h2 id="webhooks">Webhook</h2>
     </div>
     <p class="lead">Home Assistant 與 Hubitat 是將指令送<em>到</em>接收器。Webhook 則是反方向：當接收器有動作時，通知其他任何東西。開啟接收器，AVR Maestro 就會向您指定的位址送出一則小訊息，這則訊息就是 Webhook。</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="「新增自動化觸發器」面板：觸發事件、傳送目的地與 Webhook ID" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>一個事件、一個目的地、一個 ID</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">四種觸發器</h3>
+    <h3 style="margin-top:34px">十三種觸發器</h3>
+    <p class="lead">只有當您的接收器具備分區 2 或分區 3 時，才會提供對應的觸發器。每種格式在出現時只會觸發一次，且接收器回報格式之後，格式才會出現在清單中。</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>觸發事件</th><th>觸發時機</th><th>可縮小範圍至</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>接收器電源關閉</td><td>接收器進入待機</td><td>-</td></tr>
         <tr><td>使用中輸入已變更</td><td>已選訊源改變</td><td>單一輸入，位於<em>僅針對輸入訊源觸發</em>下</td></tr>
         <tr><td>已叫出場景</td><td>套用了某個場景</td><td>單一場景，位於<em>選擇場景</em>下</td></tr>
+        <tr><td>分區 2 已開啟</td><td>分區 2 電源開啟</td><td>-</td></tr>
+        <tr><td>分區 2 已關閉</td><td>分區 2 電源關閉</td><td>-</td></tr>
+        <tr><td>分區 3 已開啟</td><td>分區 3 電源開啟</td><td>-</td></tr>
+        <tr><td>分區 3 已關閉</td><td>分區 3 電源關閉</td><td>-</td></tr>
+        <tr><td>HDMI 訊號出現</td><td>HDMI 輸入收到視訊訊號</td><td>-</td></tr>
+        <tr><td>HDMI 訊號中斷</td><td>視訊訊號消失</td><td>-</td></tr>
+        <tr><td>訊號格式已變更</td><td>輸入的格式發生變化</td><td>單一格式（Dolby Atmos、DTS:X、Dolby Vision、HDR 或 4K），位於<em>僅此格式觸發</em>之下</td></tr>
+        <tr><td>接收器已靜音</td><td>接收器處於靜音狀態</td><td>-</td></tr>
+        <tr><td>接收器已取消靜音</td><td>接收器已取消靜音狀態</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">輸入清單是您自己的接收器所回報的，因此已反映您重新命名或隱藏的任何訊源。場景清單則是您自己的場景。</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>逐步設定一個</h2>
+      <h2 id="setting-one-up-step-by-step">逐步設定一個</h2>
     </div>
     <p class="lead">這是 Home Assistant 路線，也是大多數人想要的。請先完成 Home Assistant 那一半，因為應用程式需要有指向的目標。</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">將<b>傳送目的地</b>切換為<b>其他</b>，並在 <b>Webhook URL</b> 貼上完整的 URL。任何接受 POST 的東西都可以，例如 Node-RED 流程、IFTTT 小程式、NAS 上的腳本，或 Hubitat Maker API 端點。這條路線會原封不動地儲存您輸入的位址，因此目的地移動時，您需要編輯該觸發器。</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>實際送出的內容</h2>
+      <h2 id="what-actually-gets-sent">實際送出的內容</h2>
     </div>
     <p class="lead">一個小型 JSON 內容。同一畫面上的<b>傳送內容</b>卡片，會用白話描述您所選觸發器的內容，所以您不必猜測；以下是您的自動化會讀取的欄位名稱：</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhook 沒有送達時</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Webhook 沒有送達時</h2>
     </div>
     <p class="lead">請依序檢查，因為前兩項幾乎都是原因所在：</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">哪些要付費，哪些不用</div>
-        <h2>居家自動化是唯一的解鎖項目。AI 助理是免費的。</h2>
-        <p><b>居家自動化（Pro）</b>（Home Assistant、Hubitat、對外 Webhook 和 Multi AVR Scene）是一次性解鎖。AVR Maestro 的其餘所有功能，包括裝置端 AI 助理，都已包含在應用程式中。</p>
-        <p><a href="/zh-hant/guide/scenes/#multi-avr">Multi AVR Scene</a> 一鍵設定兩台或更多接收器，每台都有各自的場景。單台接收器的場景仍然免費。</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">居家自動化是唯一的解鎖項目。AI 助理是免費的。</h2>
+        <p><b>居家自動化（Pro）</b>（Home Assistant、Hubitat、對外 Webhook 和 多台AVR的場景）是一次性解鎖。AVR Maestro 的其餘所有功能，包括裝置端 AI 助理，都已包含在應用程式中。</p>
+        <p><a href="/zh-hant/guide/scenes/#multi-avr">多台AVR的場景</a> 一鍵設定兩台或更多接收器，每台都有各自的場景。單台接收器的場景仍然免費。</p>
         <p>已經購買過了，無論是在這台裝置或使用同一個商店帳號的另一台裝置？請點選解鎖按鈕下方的<b>還原購買項目</b>。</p>
         <p>語音控制是<em>透過</em>居家自動化，經由您的中樞來控制接收器。AVR Maestro 本身不執行語音辨識。</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">常見問題</div>
-      <h2>居家自動化常見問題</h2>
+      <h2 id="home-automation-answered">居家自動化常見問題</h2>
     </div>
     <details open><summary>語音控制時，我的手機需要開著嗎？</summary><div class="body">不需要。AVR Maestro 會將您的場景編譯成原生的 Home Assistant 腳本。Home Assistant 直接透過您的區域網路與接收器通訊，所以您的手機可以關機、休眠，甚至身在另一個國家。</div></details>
     <details><summary>哪些語音助理可以控制我的接收器？</summary><div class="body">您原本在用的那個都可以。AVR Maestro 不會自行加入語音層，它只是把腳本發布到 Home Assistant 或 Hubitat，再由您信任的中樞開放給 Alexa、Google Assistant 或 Siri 捷徑使用。</div></details>
-    <details><summary>AI 助理屬於付費解鎖的一部分嗎？</summary><div class="body">不需要。裝置端 AI 助理是免費的。居家自動化（Home Assistant、Hubitat、對外 Webhook 和 Multi AVR Scene）是 AVR Maestro 中唯一的付費解鎖項目。</div></details>
+    <details><summary>AI 助理屬於付費解鎖的一部分嗎？</summary><div class="body">不需要。裝置端 AI 助理是免費的。居家自動化（Home Assistant、Hubitat、對外 Webhook 和 多台AVR的場景）是 AVR Maestro 中唯一的付費解鎖項目。</div></details>
     <details><summary>有任何資料會離開我的家用網路嗎？</summary><div class="body">控制用途不會。應用程式透過您自己的網路與接收器及中樞通訊，沒有任何內容經過 MiyaraHub 的伺服器。Webhook 會送到您指定的地方，這由您決定。</div></details>
     <details><summary>在另一台裝置上購買了居家自動化，或重新安裝了應用程式？</summary><div class="body">開啟<i>設定 &rsaquo; 居家自動化（進階版）</i>，然後點選解鎖按鈕下方的<b>還原購買項目</b>。如果您先前以同一個商店帳號購買過解鎖，無需重新付費即可恢復。</div></details>
     <details><summary>我的 Home Assistant 和 Hubitat 權杖存放在哪裡？</summary><div class="body">存放在您裝置的安全儲存空間：Android 上是 Keystore，iPhone、iPad 與 Mac 上是 Keychain，而不是應用程式的一般設定。重設應用程式資料也會清除它們，而且 Android 不會把應用程式的資料複製到 Google Drive 備份。如果您輸入位於網際網路上且以 http:// 開頭的中樞或 webhook 位址，應用程式會警告您的權杖與資料將未加密地經過網際網路，並建議使用 https://。您自己網路內的位址則永遠不會顯示警告。</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">如果無法運作</p><ul><li>沒有聲音？請先看<a href="/zh-hant/guide/no-sound/">沒有聲音</a>。</li><li>無法連線？請重新閱讀<a href="/zh-hant/guide/getting-started/">入門指南</a>。</li><li>仍然無法解決？請<a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">回報問題</a>，並告知您使用的接收器型號。</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">指南的更多內容</div>
-      <h2>其他 AVR Maestro 指南</h2>
+      <h2 id="other-avr-maestro-guides">其他 AVR Maestro 指南</h2>
     </div>
     <p class="lead"><a href="/zh-hant/guide/getting-started/">入門指南</a> &middot; <a href="/zh-hant/guide/receivers/">管理接收器</a> &middot; <a href="/zh-hant/guide/navigation/">導覽應用程式</a> &middot; <a href="/zh-hant/guide/search/">搜尋</a> &middot; <a href="/zh-hant/guide/home/">主畫面</a> &middot; <a href="/zh-hant/guide/volume/">音量控制項</a> &middot; <a href="/zh-hant/guide/remote/">遙控器</a> &middot; <a href="/zh-hant/guide/multi-zone/">分區</a> &middot; <a href="/zh-hant/guide/now-playing/">正在播放</a> &middot; <a href="/zh-hant/guide/radio/">收音機（FM/AM）</a> &middot; <a href="/zh-hant/guide/scenes/">場景</a> &middot; <a href="/zh-hant/guide/sound/">音效</a> &middot; <a href="/zh-hant/guide/graphic-eq/">圖形等化器</a> &middot; <a href="/zh-hant/guide/speakers/">喇叭</a> &middot; <a href="/zh-hant/guide/locked-controls/">控制項為何鎖定</a> &middot; <a href="/zh-hant/guide/settings/">設定</a> &middot; <a href="/zh-hant/guide/widgets/">小工具</a> &middot; <a href="/zh-hant/guide/custom-icons/">自訂圖示</a> &middot; <a href="/zh-hant/guide/on-screen-display/">螢幕顯示</a> &middot; <a href="/zh-hant/guide/languages/">語言</a> &middot; <a href="/zh-hant/guide/assistant/">助理</a> &middot; <a href="/zh-hant/guide/home-assistant-dashboard/">Home Assistant 儀表板</a> &middot; <a href="/zh-hant/guide/backup/">備份與還原</a> &middot; <a href="/zh-hant/guide/glossary/">詞彙表</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">最後更新 <time datetime="2026-11-16">2026年11月16日</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/zh-hant/">首頁</a> <a href="/zh-hant/guide/">使用指南</a> <a href="/zh-hant/guide/home-assistant-troubleshooting/">Home Assistant 疑難排解</a> &middot; <a href="/zh-hant/guide/getting-started/">入門指南</a> <a href="/zh-hant/receivers/">接收器</a> <a href="/zh-hant/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/zh-hant/audyssey-vs-dirac/">Audyssey 與 Dirac 比較</a> <a href="/zh-hant/best-denon-marantz-app/">為什麼要換</a> <a href="/zh-hant/help/">說明</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">隱私權政策</a> <a href="https://www.miyarahub.com/terms.html">使用條款</a>
     </div>
-    <p class="legal">AVR Maestro 是 MiyaraHub Technologies LLC 開發的獨立應用程式，與 Denon、Marantz、Sound United、Masimo Corporation 或本頁提及的任何其他公司皆無關聯，亦未獲其背書。Denon、Marantz、HEOS、Home Assistant、Hubitat、Audyssey、Dirac Live、Alexa、Google Assistant 與 Siri 為各自所有者的商標，在此僅供辨識之用。</p>
+    <p class="legal">AVR Maestro 是 MiyaraHub Technologies LLC 開發的獨立應用程式，與Denon、Marantz、Sound United（HARMAN 旗下公司）、Samsung Electronics或本頁提及的任何其他公司無關聯，也未獲其背書。Denon、Marantz、HEOS、Home Assistant、Hubitat、Audyssey、Dirac Live、Alexa、Google Assistant和Siri是其各自所有者的商標，在此僅用於識別。</p>
   </div>
 </footer>
 

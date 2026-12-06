@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "tr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Varlık kimliklerim bu kılavuzdakilerle aynı olacak mı?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kalıp aynı olur, orta kısım olmaz. AVR Maestro betiklerini alıcının MAC adresine göre adlandırır; böylece yeniden adlandırma betiği çatallamak yerine aynı betiği günceller. Sizinkinde önce script.avr_maestro_ gelir, ardından kendi on iki karakteriniz, sonra kontrolün adı. Kendi listenizi görmek için Home Assistant'ta Geliştirici Araçları, ardından Durumlar bölümünü açın ve avr_maestro ile filtreleyin."
+        "text": "Kalıp sabittir, orta kısım değildir. AVR Maestro betiklerini alıcınızın modeline göre adlandırır; bu yüzden yeniden adlandırma, aynı betiği çatallamak yerine günceller. Sizinki script.avrm_ ile başlayıp modelinizin küçük harfli hâliyle (Cinema 30 için cinema30) ve ardından kontrol adıyla devam eder. Home Assistant'ta Developer Tools, ardından States bölümünü açıp avrm_ ile filtreleyerek kendi listenizi görün."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Bu sayfada"><p class="otp-title">Bu sayfada</p><ol><li><a href="#before-you-start">Başlamadan önce</a></li><li><a href="#install-four-cards-from-hacs">HACS'ten dört kart kurun</a></li><li><a href="#find-your-two-entity-ids">İki varlık kimliğinizi bulun</a></li><li><a href="#create-the-view">Görünümü oluşturun</a></li><li><a href="#add-a-control">Bir kontrol ekleyin</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Etkin olan olduğunda yansın</a></li><li><a href="#give-each-section-a-live-header">Her bölüme canlı bir başlık verin</a></li><li><a href="#show-volume-in-db">Sesi dB olarak gösterin</a></li><li><a href="#add-your-scenes">Sahnelerinizi ekleyin</a></li><li><a href="#add-history">Geçmiş ekleyin</a></li><li><a href="#or-take-the-whole-thing">Ya da hepsini alın</a></li><li><a href="#if-a-tile-never-lights-up">Bir karo hiç yanmıyorsa</a></li><li><a href="#other-things-worth-knowing">Bilmeye değer diğer şeyler</a></li><li><a href="#the-dashboard-answered">Gösterge paneli, yanıtlandı</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Başlamadan önce</h2>
+      <h2 id="before-you-start">Başlamadan önce</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro, Home Assistant'a bağlandı ve senkronize oldu.</b> <a href="/tr/guide/home-automation/">Kurulum kılavuzu</a> bunu anlatır. Üzerine bir şey kurmadan önce kontrollerinizi Home Assistant içinde görebiliyor olmalısınız.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 1</div>
-      <h2>HACS'ten dört kart kurun</h2>
+      <h2 id="install-four-cards-from-hacs">HACS'ten dört kart kurun</h2>
     </div>
     <p class="lead">Dördü de varsayılan HACS mağazasında. Home Assistant'ta: <b>HACS &rsaquo; Ön Yüz &rsaquo; Depoları Keşfet &amp; İndir</b>, adı aratın, İndir'e basın, ardından tarayıcınızı yenileyin.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 2</div>
-      <h2>İki varlık kimliğinizi bulun</h2>
+      <h2 id="find-your-two-entity-ids">İki varlık kimliğinizi bulun</h2>
     </div>
     <p class="lead">Bu sayfadaki her kod parçası iki yer tutucu kullanır. Kendinizinkileri bir kez bulun, gerisi kopyala yapıştır.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Ayarlar &rsaquo; Cihazlar &amp; Hizmetler &rsaquo; alıcınız &rsaquo; medya oynatıcı varlığı. Şuna benzer bir şey: <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Geliştirici Araçları &rsaquo; Durumlar, ardından varlık filtresine <code>avr_maestro</code> yazın. Tüm kontrol listeniz görünür.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Geliştirici Araçları &rsaquo; Durumlar, ardından varlık filtresine <code>avrm_</code> yazın. Tüm kontrol listeniz görünür.</li>
     </ul>
-    <p class="lead">Her betik kimliğinin ortası alıcınızın MAC adresidir: on iki küçük harfli karakter, hepsinde aynı. Bir kez kopyalayın. Bu sayfada <code>MAC</code> yazan her yere kendinizinkini koyun.</p>
-    <div class="note"><b><code>unavailable</code> yazan olanları yok sayın.</b> Eski sürümler betikleri MAC yerine alıcının adına göre adlandırıyordu. O zamanlar eşitlediyseniz bu eski betikler hâlâ listelenir ve ölüdür. Canlı olanlar MAC adıyla adlandırılmış olanlardır.</div>
+    <p class="lead">Her betik kimliğinin orta kısmı alıcınızın küçük harfli modelidir, en fazla on iki karakter (Cinema 30 için <code>cinema30</code>) ve hepsinde aynıdır. Bir kez kopyalayın. Bu sayfanın <code>MODEL</code> yazdığı her yere kendi modelinizi koyun.</p>
+    <div class="note"><b><code>unavailable</code> yazanların hepsini yok sayın.</b> Eski sürümler betikleri <code>avr_maestro_</code> ve ardından alıcının adı veya MAC adresiyle adlandırıyordu. O zamanlar senkronize ettiyseniz bu eski betikler hâlâ listede görünebilir. Güncel olanlar <code>avrm_</code> ile başlar.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 3</div>
-      <h2>Görünümü oluşturun</h2>
+      <h2 id="create-the-view">Görünümü oluşturun</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Ayarlar &rsaquo; Gösterge Panelleri &rsaquo; Gösterge Paneli Ekle &rsaquo; Sıfırdan yeni gösterge paneli. İstediğiniz adı verin.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 4</div>
-      <h2>Bir kontrol ekleyin</h2>
+      <h2 id="add-a-control">Bir kontrol ekleyin</h2>
     </div>
     <p class="lead">Tahtadaki en basit şeyle başlayın; böylece karmaşık bir şey kurmadan önce varlık kimliklerinizin doğru olduğunu görürsünüz. Bir bölüm ekleyin, bir kart ekleyin, YAML'da düzenle deyin ve yapıştırın:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Standart Home Assistant. HACS gerekmez.</p>
     <p class="lead">Dokunun. Alıcı değişirse kimlikleriniz doğrudur ve aşağıdaki her şey çalışır. Hiçbir şey olmazsa 2. adıma dönün.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 5</div>
-      <h2>Etkin olan olduğunda yansın</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Etkin olan olduğunda yansın</h2>
     </div>
     <p class="lead">Öğrenmeye değer kalıp budur; panodaki her kaynak ve surround karosu bunun bir kopyasıdır. Kart bir betik gönderir ve rengini alıcı varlığından alır; böylece gerçekten açık olan giriş yanar, diğerleri yanmaz.</p>
     <figure><img alt="Nvidia Shield'ın turuncu yandığı ve diğer on iki girişin karanlık olduğu kaynak ızgarası" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Bir karo yanık, on iki karo karanlık</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 6</div>
-      <h2>Her bölüme canlı bir başlık verin</h2>
+      <h2 id="give-each-section-a-live-header">Her bölüme canlı bir başlık verin</h2>
     </div>
     <p class="lead">Sade bir başlık boşa giden alandır. Canlı değeri altına koyun, “Kaynaklar” da “Kaynaklar / Şu an Nvidia Shield” olsun.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 7</div>
-      <h2>Sesi dB olarak gösterin</h2>
+      <h2 id="show-volume-in-db">Sesi dB olarak gösterin</h2>
     </div>
     <p class="lead">Home Assistant sesi kesir olarak bildirir. Kimse alıcıyı “0.67” değerine ayarlamaz. Tek satırlık bir hesap bunu düzeltir ve bölümün tamamı bir alıcı gibi okunmaya başlar.</p>
     <figure><img alt="Ses bölümü: bir kaydırıcı, yukarı, aşağı, sessize alma ve dört dB ön ayarı" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Gece, Diyalog, Film ve Yüksek; her biri ayarladığı dB ile etiketli</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 8</div>
-      <h2>Sahnelerinizi ekleyin</h2>
+      <h2 id="add-your-scenes">Sahnelerinizi ekleyin</h2>
     </div>
     <p class="lead">Adı yazmak yerine betikten okuyun; AVR Maestro'da bir Sahneyi yeniden adlandırdığınızda gösterge paneline dokunmadan karo da yeni adı alır.</p>
     <figure><img alt="Her biri geri yüklediği ayarları sıralayan dört sahne karosu" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Her karo, sahnesinin gerçekte neyi geri yüklediğini söyler</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">İki replace() çağrısı, ön eki ve alıcı adını kolay addan ayıklar.</p>
     <p class="lead">İkinci satır fazladan bir dakikaya değer. Havalı adlı düğmelerden oluşan bir duvar akşam 11'de size hiçbir şey söylemez; her birinin neyi geri yüklediğini söyleyen bir satır ise hangisine basacağınızı söyler.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 9</div>
-      <h2>Geçmiş ekleyin</h2>
+      <h2 id="add-history">Geçmiş ekleyin</h2>
     </div>
     <p class="lead">Alıcının medya oynatıcı varlığı Home Assistant tarafından diğerleri gibi kaydedilir; yani dinleme geçmişi bedavadır. Aşağıdaki her şey o tek varlıktan gelir: ek sensör yok, yardımcı yok, önce yapılandırılacak hiçbir şey yok.</p>
     <figure><img alt="Beş geçmiş grafiği: güç ve etkinlik, dB cinsinden ana ses, güne göre ses, kullanılan kaynak ve surround modu" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Beş grafik, tek varlık, yedi gün</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Adım 10</div>
-      <h2>Ya da hepsini alın</h2>
+      <h2 id="or-take-the-whole-thing">Ya da hepsini alın</h2>
     </div>
     <p class="lead">Eksiksiz görünüm, her bölüm ve her kart; varlık kimlikleri yerine yer tutucularla.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Görünüm YAML dosyasını indirin</a>.</li>
-      <li><b>2.</b> Herhangi bir metin düzenleyicide açın ve göründükleri her yerde iki metni değiştirin: <code>YOUR_RECEIVER</code> yerine medya oynatıcı varlığınızın adını, <code>YOURMAC</code> yerine 2. adımdaki alıcınıza ait on iki karakteri yazın.</li>
+      <li><b>2.</b> Herhangi bir metin düzenleyicide açın ve her göründüğü yerde iki dizeyi değiştirin: <code>YOUR_RECEIVER</code> yerine medya oynatıcı varlığınızın adını, <code>YOURMODEL</code> yerine 2. adımdaki alıcı modelinizi yazın.</li>
       <li><b>3.</b> Home Assistant'ta gösterge panelinizi açın, kalem simgesine, üç nokta menüsüne ve <b>Ham yapılandırma düzenleyicisi</b> seçeneğine gidin, ardından bir görünüm olarak yapıştırın.</li>
     </ol>
     <div class="note"><b>Sahne kimlikleriniz eşleşmeyecek.</b> Sahne betikleri, Sahnenin oluşturulduğu ana göre adlandırılır; dosyadaki dört tanesi sisteminizde yoktur, bu yüzden o kartlar görünür ama hiçbir şey yapmaz. Varlık kimliklerini 2. adımdaki kendi kimliklerinizle değiştirin ya da Sahneler bölümünü silip 8. adımla yeniden kurun.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Bir karo hiç yanmıyorsa</h2>
+      <h2 id="if-a-tile-never-lights-up">Bir karo hiç yanmıyorsa</h2>
     </div>
     <p class="lead">Yanlış kurduğunuzu düşünmeden önce: bazıları yanamaz ve hangileri olduğunu bilmeye değer.</p>
     <p class="lead">Bir karo, ancak Home Assistant durumu okuyabiliyorsa gösterebilir ve alıcınızı iki yerden okur. Denon AVR entegrasyonu temel bilgileri medya oynatıcı varlığında yayınlar. Gerisini AVR Maestro yayınlar: bir <b>Status Bridge</b> sensörü, <code>sensor.avr_maestro_your_receiver</code>, oluşturur ve zaten elinde olan okumaları öznitelik olarak üzerine yazar.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Bilmeye değer diğer şeyler</h2>
+      <h2 id="other-things-worth-knowing">Bilmeye değer diğer şeyler</h2>
     </div>
     <ul class="plain">
       <li><b>Karolar beklediğinizin üçte biri genişliğinde çıkıyor.</b> 3 sütuna yayılan bir bölümde iç ızgara 12 değil <b>36</b> sütundur. Yan yana dört karo için <code>grid_options: {columns: 9}</code> yapın. Altı karo için 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Sık sorulan sorular</div>
-      <h2>Gösterge paneli, yanıtlandı</h2>
+      <h2 id="the-dashboard-answered">Gösterge paneli, yanıtlandı</h2>
     </div>
     <details open><summary>Bunu oluşturmak için HACS üzerinden özel kartlara ihtiyacım var mı?</summary><div class="body">Çalışması için hayır. Bu sayfadaki her kontrol sade bir Home Assistant düğme kartından çalışır. Mushroom, button-card, card-mod ve apexcharts-card ise ekran görüntülerindeki görünümü veren şeylerdir; aşağıdaki her bölüm hangisini kullandığını ve o olmadan neyi kaybettiğinizi söyler.</div></details>
     <details><summary>Bazı düğmeler neden yanıyor, bazıları neden yanmıyor?</summary><div class="body">Home Assistant, alıcınızdan eşleşen durumu okuyabildiğinde bir düğme yanar. Kaynak, surround modu, ses ve sessize alma alıcının kendi medya oynatıcı varlığından gelir; bunlar yanar. Audyssey eğrisi, Dirac yuvası, kararma, eco modu ve hoparlör ön ayarı Denon entegrasyonu tarafından yayınlanmaz; Home Assistant hangisinin etkin olduğunu bilemez ve siz birine dokunana kadar düğmeler yanmaz.</div></details>
     <details><summary>Yüzde yerine gerçek dB sesini gösterebilir miyim?</summary><div class="body">Evet. Home Assistant, volume_level değerini alıcının ana ses seviyesinin 100'e bölünmüş hali olarak yayınlar; Denon ve Marantz alıcılarda MV 80, 0 dB referansıdır. Yani dB, volume_level çarpı 100 eksi 80'e eşittir. 0.67 değerindeki bir volume_level, ana ses seviyesi 67 demektir; bu da -13.0 dB eder.</div></details>
-    <details><summary>Varlık kimliklerim bu kılavuzdakilerle aynı olacak mı?</summary><div class="body">Kalıp aynı olur, orta kısım olmaz. AVR Maestro betiklerini alıcının MAC adresine göre adlandırır; böylece yeniden adlandırma betiği çatallamak yerine aynı betiği günceller. Sizinkinde önce script.avr_maestro_ gelir, ardından kendi on iki karakteriniz, sonra kontrolün adı. Kendi listenizi görmek için Home Assistant'ta Geliştirici Araçları, ardından Durumlar bölümünü açın ve avr_maestro ile filtreleyin.</div></details>
+    <details><summary>Varlık kimliklerim bu kılavuzdakilerle aynı olacak mı?</summary><div class="body">Kalıp sabittir, orta kısım değildir. AVR Maestro betiklerini alıcınızın modeline göre adlandırır; bu yüzden yeniden adlandırma, aynı betiği çatallamak yerine günceller. Sizinki script.avrm_ ile başlayıp modelinizin küçük harfli hâliyle (Cinema 30 için cinema30) ve ardından kontrol adıyla devam eder. Home Assistant&#x27;ta Developer Tools, ardından States bölümünü açıp avrm_ ile filtreleyerek kendi listenizi görün.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Çalışmazsa</p><ul><li>Ses yok mu? <a href="/tr/guide/no-sound/">Ses yok</a> bölümüyle başlayın.</li><li>Bağlanamıyor musunuz? <a href="/tr/guide/getting-started/">Başlarken</a> bölümünü baştan gözden geçirin.</li><li>Hâlâ çözemediniz mi? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Sorun bildirin</a> ve hangi alıcıya sahip olduğunuzu belirtin.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Rehberin devamı</div>
-      <h2>Diğer AVR Maestro rehberleri</h2>
+      <h2 id="other-avr-maestro-guides">Diğer AVR Maestro rehberleri</h2>
     </div>
     <p class="lead"><a href="/tr/guide/getting-started/">Başlarken</a> &middot; <a href="/tr/guide/receivers/">Alıcıları yönet</a> &middot; <a href="/tr/guide/navigation/">Uygulamada gezinme</a> &middot; <a href="/tr/guide/search/">Arama</a> &middot; <a href="/tr/guide/home/">Ana Ekran</a> &middot; <a href="/tr/guide/volume/">Ses Kontrolleri</a> &middot; <a href="/tr/guide/remote/">Uzaktan Kumanda</a> &middot; <a href="/tr/guide/multi-zone/">Bölgeler</a> &middot; <a href="/tr/guide/now-playing/">Şu An Çalıyor</a> &middot; <a href="/tr/guide/radio/">Radyo (FM/AM)</a> &middot; <a href="/tr/guide/scenes/">Sahneler</a> &middot; <a href="/tr/guide/sound/">Ses</a> &middot; <a href="/tr/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/tr/guide/speakers/">Hoparlörler</a> &middot; <a href="/tr/guide/locked-controls/">Bir kontrol neden kilitli</a> &middot; <a href="/tr/guide/settings/">Ayarlar</a> &middot; <a href="/tr/guide/widgets/">Widget'lar</a> &middot; <a href="/tr/guide/custom-icons/">Özel Simgeler</a> &middot; <a href="/tr/guide/on-screen-display/">Ekran Menüsü</a> &middot; <a href="/tr/guide/languages/">Diller</a> &middot; <a href="/tr/guide/assistant/">Asistan</a> &middot; <a href="/tr/guide/home-automation/">Ev Otomasyonu</a> &middot; <a href="/tr/guide/backup/">Yedekleme ve Geri Yükleme</a> &middot; <a href="/tr/guide/glossary/">Sözlük</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Son güncelleme: <time datetime="2026-10-01">1 Ekim 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Gizlilik politikası</a>
       <a href="https://www.miyarahub.com/terms.html">Kullanım koşulları</a>
     </div>
-    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC tarafından geliştirilen bağımsız bir uygulamadır; Denon, Marantz, Sound United, Masimo Corporation veya bu sayfada adı geçen başka hiçbir şirketle bağlantılı değildir ve bunlar tarafından onaylanmamıştır. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey ve Nvidia Shield, ilgili sahiplerinin ticari markaları veya projeleridir ve burada yalnızca tanımlama amacıyla kullanılmıştır.</p>
+    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC tarafından geliştirilen bağımsız bir uygulamadır ve Denon, Marantz, Sound United (bir HARMAN şirketi), Samsung Electronics veya bu sayfada adı geçen başka herhangi bir şirket ile bağlantılı değildir ve bunlar tarafından onaylanmamıştır. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey ve Nvidia Shield, ilgili sahiplerinin ticari markaları veya projeleridir ve burada yalnızca tanımlama amacıyla kullanılmıştır.</p>
   </div>
 </footer>
 

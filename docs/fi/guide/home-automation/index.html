@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "fi"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Kuuluuko tekoälyavustaja maksulliseen avaukseen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ei. Laitteella toimiva tekoälyavustaja on ilmainen. Kodin automaatio - Home Assistant, Hubitat, lähtevät webhookit ja Multi AVR Scene - on ainoa maksullinen avaus sovelluksessa AVR Maestro."
+        "text": "Ei. Laitteella toimiva tekoälyavustaja on ilmainen. Kodin automaatio - Home Assistant, Hubitat, lähtevät webhookit ja Kohtaus useille AVR:ille - on ainoa maksullinen avaus sovelluksessa AVR Maestro."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">Sovelluksessa: Asetukset, sitten Kodin automaatio</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Tällä sivulla"><p class="otp-title">Tällä sivulla</p><ol><li><a href="#why-it-runs-without-the-app">Miksi se toimii ilman sovellusta</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant, alusta loppuun</a></li><li><a href="#build-a-dashboard-worth-looking-at">Rakenna kojelauta, jota kannattaa katsoa</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Myös kaiutinesiasetukset, Dirac ja Audyssey</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant näkee, mikä on aktiivinen</a></li><li><a href="#export-sound-modes-rest">Vie äänitilat (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">Muut vyöhykkeesi samalta kojelaudalta</a></li><li><a href="#names-that-survive-a-rename">Nimet, jotka säilyvät uudelleennimeämisessä</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhookit</a></li><li><a href="#setting-one-up-step-by-step">Yhden asettaminen vaihe vaiheelta</a></li><li><a href="#what-actually-gets-sent">Mitä oikeasti lähetetään</a></li><li><a href="#when-a-webhook-does-not-arrive">Kun webhook ei saavu perille</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Kodin automaatio on ainoa avaus. Tekoälyavustaja on ilmainen.</a></li><li><a href="#home-automation-answered">Kodin automaatio, vastauksia</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Miksi se toimii ilman sovellusta</h2>
+      <h2 id="why-it-runs-without-the-app">Miksi se toimii ilman sovellusta</h2>
     </div>
     <p class="lead">Useimmat integraatiot tekevät puhelimestasi välittäjän: puhelin kuulee komennon, puhelin lähettää sen, ja automaatio toimii vain kun puhelin on hereillä ja verkossa.</p>
     <p class="lead">AVR Maestro ei toimi niin. Se <b>kokoaa</b> tilanteesi skripteiksi, jotka elävät keskusyksikölläsi, ja keskusyksikkö lähettää komennot vastaanottimesi paikalliseen IP-osoitteeseen. Sovelluksen työ päättyy, kun synkronointi on valmis.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant, alusta loppuun</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant, alusta loppuun</h2>
     </div>
     <ul class="plain">
       <li><b>1. Lisää ensin vastaanottimesi Home Assistantiin.</b> Asetukset &rsaquo; Laitteet &amp; palvelut &rsaquo; Lisää integraatio &rsaquo; <b>Denon AVR</b> (tai <b>HEOS</b>), sitten vastaanottimesi paikallinen IP-osoite. Home Assistant luo sille mediasoitinentiteetin.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Kun synkronointi on tehty</div>
-        <h2>Rakenna kojelauta, jota kannattaa katsoa</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Rakenna kojelauta, jota kannattaa katsoa</h2>
         <p>Home Assistantilla on nyt ohjain kaikelle, mitä vastaanottimelle voi käskeä, mutta ei lainkaan mielipidettä siitä, miten ne järjestetään. <a href="/fi/guide/home-assistant-dashboard/">Kojelauta-esimerkki</a> on yksi järjestely täydellä YAML:lla: lähde- ja surround-ruudut, jotka syttyvät kun ne ovat aktiivisia, äänenvoimakkuus todellisina desibeleinä, tilanteet, jotka lukevat omat nimensä, ja rehellinen kartta siitä, mitä Home Assistant näkee ja mitä ei.</p>
       </div>
       <img alt="Home Assistant -kojelauta, rakennettu AVR Maestron synkronoiduista ohjaimista" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Ei vain tilanteet</div>
-        <h2>Myös kaiutinesiasetukset, Dirac ja Audyssey</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Myös kaiutinesiasetukset, Dirac ja Audyssey</h2>
         <p>Ota käyttöön <b>Synkronoi lisäohjaimet</b>, niin sovellus julkaisee skriptin paljon useammalle kuin tilanteillesi: jokaiselle kaiutinesiasetukselle, jokaiselle Dirac Live -suodinpaikalle ja jokaiselle Audyssey-käyrälle. Täysi synkronointi Cinema 30:llä tuottaa yli seitsemänkymmentä skriptiä, joten kojelaudan painike tai äänikomento voi ladata Dirac-suodattimen tai vaihtaa huonekäyrän samaan tapaan kuin palauttaa tilanteen.</p>
       </div>
       <img alt="AVR Maestron Home Assistant -näyttö, Synkronoi lisäohjaimet käytössä" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Se lukee, ei vain kirjoita</div>
-        <h2>Home Assistant näkee, mikä on aktiivinen</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant näkee, mikä on aktiivinen</h2>
         <p>Skriptin voi ajaa mutta ei lukea, joten varhaiset kojelaudat osasivat vaihtaa Audyssey-käyrän tai Dirac-paikan mutta eivät näyttää, mikä oli päällä. Lukemat, jotka sovelluksella jo on - reaaliaikainen surround-tila, aktiivinen Dirac-suodatin, kaiutinesiasetus, himmennin ja kymmeniä muita - julkaistaan nyt vastaanottimen tila-anturin attribuutteina, joten ruutu voi syttyä sille asetukselle, joka oikeasti on käytössä.</p>
       </div>
       <img alt="AVR Maestro julkaisee Kaiutinesiasetus-, Dirac Live- ja Audyssey-ohjainskriptit Home Assistantiin" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Äänitilat skripteinä</div>
-        <h2>Vie äänitilat (REST)</h2>
+        <h2 id="export-sound-modes-rest">Vie äänitilat (REST)</h2>
         <p>Home Assistant -osiossa <b>Vie äänitilat (REST)</b> avaa kohdan <b>Lisäskripti (REST)</b>: yksi Home Assistant -skripti jokaista vastaanottimesi listaamaa äänitilaa kohden, jotta kojelaudan painike tai automaatio voi valita surround-tilan suoraan. Sovellus lukee listan vastaanottimesta, joten käynnistä vastaanotin ja avaa <a href="/fi/guide/sound/">Ääni-välilehti</a> kerran ensin; siihen asti sovellus pyytää sinua tekemään sen sen sijaan, että veisi tyhjän listan.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Jokainen huone</div>
-        <h2>Muut vyöhykkeesi samalta kojelaudalta</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">Muut vyöhykkeesi samalta kojelaudalta</h2>
         <p>Vyöhykkeiden 2 ja 3 virta, äänenvoimakkuus ja mykistys julkaistaan omina skripteinään, joten terassi tai toinen huone vastaa kojelaudalle tai ääniavustajalle samalla tavalla kuin päävyöhyke aina. Vain ne vyöhykkeet, jotka vastaanottimesi oikeasti ilmoittaa, saavat painikkeet, joten kahden vyöhykkeen vastaanottimelle ei koskaan ilmesty Vyöhykettä 3.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Skriptien ja entiteettien tunnukset</div>
-        <h2>Nimet, jotka säilyvät uudelleennimeämisessä</h2>
+        <h2 id="names-that-survive-a-rename">Nimet, jotka säilyvät uudelleennimeämisessä</h2>
         <p>Skriptit nimetään tilanteen ja vastaanottimen MAC-osoitteen mukaan, joten tilanteen tai vastaanottimen uudelleennimeäminen päivittää saman skriptin eikä luo toista.</p>
         <p>Jos hallintapaneelin painike, automaatio tai äänialias kutsuu skriptiä, joka on nimetty vain tilanteen ja vastaanottimen mukaan, seuraava synkronointi korvaa kyseisen skriptin MAC-osoitteen mukaan nimetyllä skriptillä. <b>Osoita se uudelleen kerran</b>: avaa skripti Home Assistantissa nähdäksesi sen nykyisen entiteetin tunnuksen, ja käytä sitä.</p>
         <p>Vastaanottimesta luetut entiteetit - <code>cinema30</code> kolmenkymmenenkahden merkin konetunnisteen sijaan - jotta luettelo on luettava ja automaattinen täydennys löytää ne. Entiteettien tunnukset, joita automaatiosi jo käyttävät, toimivat edelleen.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhookit</h2>
+      <h2 id="webhooks">Webhookit</h2>
     </div>
     <p class="lead">Home Assistant ja Hubitat lähettävät komentoja <em>vastaanottimelle</em>. Webhookit kulkevat toiseen suuntaan: kun vastaanotin tekee jotakin, kerro siitä muulle. Käynnistä vastaanotin, niin AVR Maestro lähettää pienen viestin valitsemaasi osoitteeseen - se viesti on webhook.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="Lisää automaatiolaukaisin -taulukko: laukaisutapahtuma, minne lähetetään ja webhook-tunnus" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>Tapahtuma, kohde, tunnus</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">Neljä laukaisinta</h3>
+    <h3 style="margin-top:34px">Kolmetoista laukaisinta</h3>
+    <p class="lead">Vyöhyke 2:n ja Vyöhyke 3:n laukaisimet tarjotaan vain, kun vastaanottimessasi on kyseinen vyöhyke. Muoto laukeaa kerran, kun se ilmestyy, ja muodot näkyvät luettelossa, kun vastaanotin on ilmoittanut ne.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Laukaisutapahtuma</th><th>Laukeaa, kun</th><th>Voidaan rajata</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Vastaanottimen virta pois</td><td>Vastaanotin siirtyy valmiustilaan</td><td>-</td></tr>
         <tr><td>Aktiivinen tulo vaihtui</td><td>Valittu lähde vaihtuu</td><td>Yksi tulo, kohdassa <em>Laukaise vain tulolähteelle</em></td></tr>
         <tr><td>Tilanne palautettu</td><td>Tilanne otetaan käyttöön</td><td>Yksi tilanne, kohdassa <em>Valitse tilanne</em></td></tr>
+        <tr><td>Vyöhyke 2 kytkettiin päälle</td><td>Vyöhyke 2 käynnistyy</td><td>-</td></tr>
+        <tr><td>Vyöhyke 2 kytkettiin pois</td><td>Vyöhyke 2 sammuu</td><td>-</td></tr>
+        <tr><td>Vyöhyke 3 kytkettiin päälle</td><td>Vyöhyke 3 käynnistyy</td><td>-</td></tr>
+        <tr><td>Vyöhyke 3 kytkettiin pois</td><td>Vyöhyke 3 sammuu</td><td>-</td></tr>
+        <tr><td>HDMI-signaali ilmestyi</td><td>HDMI-tuloon saapuu videosignaali</td><td>-</td></tr>
+        <tr><td>HDMI-signaali katosi</td><td>Videosignaali katoaa</td><td>-</td></tr>
+        <tr><td>Signaalin muoto vaihtui</td><td>Saapuva muoto vaihtuu</td><td>Yksi muoto (Dolby Atmos, DTS:X, Dolby Vision, HDR tai 4K) kohdassa <em>Laukaise vain tälle muodolle</em></td></tr>
+        <tr><td>Vastaanotin mykistetty</td><td>Vastaanotin on mykistetty</td><td>-</td></tr>
+        <tr><td>Vastaanottimen mykistys poistettu</td><td>Vastaanottimen mykistys on poistettu</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">Tuloluettelo on oman vastaanottimesi ilmoittama, joten se heijastaa jo kaikkia uudelleennimeämiäsi tai piilottamiasi lähteitä. Tilanneluettelo on omat tilanteesi.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Yhden asettaminen vaihe vaiheelta</h2>
+      <h2 id="setting-one-up-step-by-step">Yhden asettaminen vaihe vaiheelta</h2>
     </div>
     <p class="lead">Tämä on Home Assistant -reitti, jonka useimmat haluavat. Tee Home Assistantin puoli ensin - sovellus tarvitsee jotakin, mihin osoittaa.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">Vaihda <b>Minne se lähetetään</b> arvoon <b>Muu</b> ja liitä koko URL-osoite kenttään <b>Webhookin URL-osoite</b>. Kaikki, mikä hyväksyy POSTin, toimii - Node-RED-kulku, IFTTT-sovelma, NAS-laitteen skripti, Hubitat Maker API -päätepiste. Tämä reitti tallentaa osoitteen täsmälleen kirjoittamallasi tavalla, joten jos kohde siirtyy, muokkaat laukaisinta.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Mitä oikeasti lähetetään</h2>
+      <h2 id="what-actually-gets-sent">Mitä oikeasti lähetetään</h2>
     </div>
     <p class="lead">Pieni JSON-runko. Saman näytön <b>Mitä se lähettää</b> -kortti kertoo sen selkokielellä valitsemallesi laukaisimelle, joten sinun ei tarvitse arvailla - ja nämä ovat kenttien nimet, jotka automaatiosi lukee:</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Kun webhook ei saavu perille</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Kun webhook ei saavu perille</h2>
     </div>
     <p class="lead">Tarkistettava tässä järjestyksessä, koska kaksi ensimmäistä on lähes aina syy:</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Mikä on maksullista ja mikä ei</div>
-        <h2>Kodin automaatio on ainoa avaus. Tekoälyavustaja on ilmainen.</h2>
-        <p><b>Kodin automaatio (Pro)</b> - Home Assistant, Hubitat, lähtevät webhookit ja Multi AVR Scene - on kertaluonteinen avaus. Kaikki muu sovelluksessa AVR Maestro, laitteella toimiva tekoälyavustaja mukaan lukien, kuuluu sovellukseen.</p>
-        <p><a href="/fi/guide/scenes/#multi-avr">Multi AVR Scene</a> asettaa kaksi tai useampia vastaanottimia yhdellä napautuksella, kullekin oman tilanteensa. Yhden vastaanottimen tilanteet pysyvät ilmaisina.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Kodin automaatio on ainoa avaus. Tekoälyavustaja on ilmainen.</h2>
+        <p><b>Kodin automaatio (Pro)</b> - Home Assistant, Hubitat, lähtevät webhookit ja Kohtaus useille AVR:ille - on kertaluonteinen avaus. Kaikki muu sovelluksessa AVR Maestro, laitteella toimiva tekoälyavustaja mukaan lukien, kuuluu sovellukseen.</p>
+        <p><a href="/fi/guide/scenes/#multi-avr">Kohtaus useille AVR:ille</a> asettaa kaksi tai useampia vastaanottimia yhdellä napautuksella, kullekin oman tilanteensa. Yhden vastaanottimen tilanteet pysyvät ilmaisina.</p>
         <p>Oletko jo ostanut sen, tällä laitteella tai toisella samalla kauppatilillä? Napauta <b>Palauta ostokset</b> avauspainikkeen alla.</p>
         <p>Äänikomennot tavoittavat vastaanottimesi <em>Kodin automaation</em> kautta, keskusyksikkösi välityksellä. AVR Maestro ei suorita omaa puheentunnistustaan.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Usein kysyttyä</div>
-      <h2>Kodin automaatio, vastauksia</h2>
+      <h2 id="home-automation-answered">Kodin automaatio, vastauksia</h2>
     </div>
     <details open><summary>Pitääkö puhelimeni olla päällä, jotta äänikomennot toimivat?</summary><div class="body">Ei. AVR Maestro kokoaa tilanteesi natiiveiksi Home Assistant -skripteiksi. Home Assistant puhuu vastaanottimelle suoraan paikallisverkossasi, joten puhelimesi voi olla sammutettuna, lepotilassa tai toisessa maassa.</div></details>
     <details><summary>Millä ääniavustajilla voin ohjata vastaanotintani?</summary><div class="body">Millä tahansa, jota jo käytät. AVR Maestro ei lisää omaa äänikerrostaan - se julkaisee skriptit Home Assistantiin tai Hubitatiin, ja jo luottamasi keskusyksikkö tarjoaa ne Alexalle, Google Assistantille tai Siri-oikoteille.</div></details>
-    <details><summary>Kuuluuko tekoälyavustaja maksulliseen avaukseen?</summary><div class="body">Ei. Laitteella toimiva tekoälyavustaja on ilmainen. Kodin automaatio - Home Assistant, Hubitat, lähtevät webhookit ja Multi AVR Scene - on ainoa maksullinen avaus sovelluksessa AVR Maestro.</div></details>
+    <details><summary>Kuuluuko tekoälyavustaja maksulliseen avaukseen?</summary><div class="body">Ei. Laitteella toimiva tekoälyavustaja on ilmainen. Kodin automaatio - Home Assistant, Hubitat, lähtevät webhookit ja Kohtaus useille AVR:ille - on ainoa maksullinen avaus sovelluksessa AVR Maestro.</div></details>
     <details><summary>Poistuuko mitään kotiverkostani?</summary><div class="body">Ei ohjauksen osalta. Sovellus puhuu vastaanottimellesi ja keskusyksikölle omassa verkossasi. Mitään ei reititetä MiyaraHubin palvelimen kautta. Webhook menee sinne, minne sen osoitat, ja se on sinun valintasi.</div></details>
     <details><summary>Ostitko Kodin automaation toisella laitteella tai asensitko sovelluksen uudelleen?</summary><div class="body">Avaa <i>Asetukset &rsaquo; Kodin automaatio (Pro)</i> ja napauta <b>Palauta ostokset</b> avauspainikkeen alla. Jos ostit avauksen aiemmin samalla kauppatilillä, se palautuu ilman uutta maksua.</div></details>
     <details><summary>Missä säilytetään tunnisteet (token), joita Home Assistant ja Hubitat käyttävät?</summary><div class="body">Laitteesi suojatussa tallennustilassa: Androidilla Keystoressa ja iPhonella, iPadilla ja Macilla Keychainissa, ei sovelluksen tavallisissa asetuksissa. Sovelluksen tietojen nollaus tyhjentää myös ne, eikä Android kopioi sovelluksen tietoja Google Drive -varmuuskopioon. Jos kirjoitat hubin tai webhookin osoitteen, joka on internetissä ja alkaa merkinnällä http://, sovellus varoittaa, että tunnuksesi ja tietosi kulkisivat internetin yli salaamattomina, ja ehdottaa osoitetta https://. Oman verkkosi osoitteista varoitusta ei koskaan näytetä.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Jos se ei toimi</p><ul><li>Ei ääntä? Aloita kohdasta <a href="/fi/guide/no-sound/">Ei ääntä</a>.</li><li>Yhteys ei toimi? Käy <a href="/fi/guide/getting-started/">Aloitus</a> uudelleen läpi.</li><li>Oletko yhä jumissa? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Ilmoita ongelmasta</a> ja kerro, mikä vastaanotin sinulla on.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Lisää oppaasta</div>
-      <h2>Muut AVR Maestro -oppaat</h2>
+      <h2 id="other-avr-maestro-guides">Muut AVR Maestro -oppaat</h2>
     </div>
     <p class="lead"><a href="/fi/guide/getting-started/">Aloittaminen</a> &middot; <a href="/fi/guide/receivers/">Hallitse vastaanottimia</a> &middot; <a href="/fi/guide/navigation/">Sovelluksessa liikkuminen</a> &middot; <a href="/fi/guide/search/">Haku</a> &middot; <a href="/fi/guide/home/">Aloitusnäyttö</a> &middot; <a href="/fi/guide/volume/">Äänenvoimakkuuden hallinta</a> &middot; <a href="/fi/guide/remote/">Kaukosäädin</a> &middot; <a href="/fi/guide/multi-zone/">Vyöhykkeet</a> &middot; <a href="/fi/guide/now-playing/">Nyt soi</a> &middot; <a href="/fi/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/fi/guide/scenes/">Tilanteet</a> &middot; <a href="/fi/guide/sound/">Ääni</a> &middot; <a href="/fi/guide/graphic-eq/">Graafinen taajuuskorjain</a> &middot; <a href="/fi/guide/speakers/">Kaiuttimet</a> &middot; <a href="/fi/guide/locked-controls/">Miksi säätö on lukittu</a> &middot; <a href="/fi/guide/settings/">Asetukset</a> &middot; <a href="/fi/guide/widgets/">Widgetit</a> &middot; <a href="/fi/guide/custom-icons/">Mukautetut kuvakkeet</a> &middot; <a href="/fi/guide/on-screen-display/">Kuvaruutunäyttö</a> &middot; <a href="/fi/guide/languages/">Kielet</a> &middot; <a href="/fi/guide/assistant/">Avustaja</a> &middot; <a href="/fi/guide/home-assistant-dashboard/">Home Assistant -kojelauta</a> &middot; <a href="/fi/guide/backup/">Varmuuskopiointi ja palautus</a> &middot; <a href="/fi/guide/glossary/">Sanasto</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Viimeksi päivitetty <time datetime="2026-11-16">16. marraskuuta 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/fi/">Etusivu</a> <a href="/fi/guide/">Käyttöopas</a> <a href="/fi/guide/home-assistant-troubleshooting/">Home Assistantin vianmääritys</a> &middot; <a href="/fi/guide/getting-started/">Aloittaminen</a> <a href="/fi/receivers/">Vastaanottimet</a> <a href="/fi/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/fi/audyssey-vs-dirac/">Audyssey vs Dirac</a> <a href="/fi/best-denon-marantz-app/">Miksi vaihtaa</a> <a href="/fi/help/">Ohje</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Tietosuojakäytäntö</a> <a href="https://www.miyarahub.com/terms.html">Käyttöehdot</a>
     </div>
-    <p class="legal">AVR Maestro on MiyaraHub Technologies LLC:n itsenäinen sovellus, eikä se ole sidoksissa Denoniin, Marantziin, Sound Unitediin, Masimo Corporationiin tai mihinkään muuhun tällä sivulla mainittuun yritykseen eivätkä ne tue sitä. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant ja Siri ovat omistajiensa tavaramerkkejä, joita käytetään tässä vain tunnistamiseen.</p>
+    <p class="legal">AVR Maestro on itsenäinen sovellus, jonka on tehnyt MiyaraHub Technologies LLC. Sovellus ei ole sidoksissa seuraaviin eikä niiden hyväksymä: Denon, Marantz, Sound United (HARMAN-yhtiö), Samsung Electronics tai mikään muu tällä sivulla mainittu yritys. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant ja Siri ovat omistajiensa tavaramerkkejä, ja niitä käytetään tässä vain tunnistamiseen.</p>
   </div>
 </footer>
 

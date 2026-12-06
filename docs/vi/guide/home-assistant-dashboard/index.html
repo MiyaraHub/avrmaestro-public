@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "vi"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "ID thực thể của tôi có giống với các ID trong hướng dẫn này không?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Phần đầu và phần cuối thì giống, phần giữa thì không. AVR Maestro đặt tên các tập lệnh theo địa chỉ MAC của receiver để khi đổi tên, tập lệnh cũ được cập nhật thay vì bị tách thành bản sao. Tên của bạn sẽ có dạng script.avr_maestro_ rồi đến mười hai ký tự riêng của bạn, sau đó là tên điều khiển. Hãy mở Developer Tools rồi States trong Home Assistant và lọc theo avr_maestro để xem danh sách của bạn."
+        "text": "Phần mẫu thì giữ nguyên, phần giữa thì không. AVR Maestro đặt tên các script theo kiểu máy của đầu thu, nên khi đổi tên thì script hiện có được cập nhật thay vì tạo bản sao. Tên của bạn sẽ có dạng script.avrm_ rồi đến kiểu máy viết thường (Cinema 30 là cinema30), rồi đến tên điều khiển. Hãy mở Developer Tools rồi States trong Home Assistant và lọc theo avrm_ để xem danh sách của riêng bạn."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Trên trang này"><p class="otp-title">Trên trang này</p><ol><li><a href="#before-you-start">Trước khi bắt đầu</a></li><li><a href="#install-four-cards-from-hacs">Cài bốn thẻ từ HACS</a></li><li><a href="#find-your-two-entity-ids">Tìm hai ID thực thể của bạn</a></li><li><a href="#create-the-view">Tạo view</a></li><li><a href="#add-a-control">Thêm một điều khiển</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Cho nó sáng lên khi đó là mục đang dùng</a></li><li><a href="#give-each-section-a-live-header">Cho mỗi section một tiêu đề trực tiếp</a></li><li><a href="#show-volume-in-db">Hiển thị âm lượng theo dB</a></li><li><a href="#add-your-scenes">Thêm các Cảnh của bạn</a></li><li><a href="#add-history">Thêm lịch sử</a></li><li><a href="#or-take-the-whole-thing">Hoặc lấy trọn bộ</a></li><li><a href="#if-a-tile-never-lights-up">Nếu một ô không bao giờ sáng</a></li><li><a href="#other-things-worth-knowing">Một số điều khác đáng biết</a></li><li><a href="#the-dashboard-answered">Giải đáp về dashboard</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Trước khi bắt đầu</h2>
+      <h2 id="before-you-start">Trước khi bắt đầu</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro đã được liên kết với Home Assistant và đã đồng bộ.</b> <a href="/vi/guide/home-automation/">Hướng dẫn thiết lập</a> sẽ nói rõ phần này. Bạn nên thấy các điều khiển của mình trong Home Assistant trước khi xây dựng bất cứ thứ gì dựa trên chúng.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 1</div>
-      <h2>Cài bốn thẻ từ HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Cài bốn thẻ từ HACS</h2>
     </div>
     <p class="lead">Cả bốn đều có trong kho HACS mặc định. Trong Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, tìm theo tên, bấm Download, rồi tải lại trình duyệt.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 2</div>
-      <h2>Tìm hai ID thực thể của bạn</h2>
+      <h2 id="find-your-two-entity-ids">Tìm hai ID thực thể của bạn</h2>
     </div>
     <p class="lead">Mọi đoạn mã trên trang này dùng hai chỗ giữ chỗ. Chỉ cần tìm ID của bạn một lần, phần còn lại là sao chép và dán.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Cài đặt &rsaquo; Thiết bị &amp; Dịch vụ &rsaquo; receiver của bạn &rsaquo; thực thể media player. Có dạng như <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Công cụ nhà phát triển &rsaquo; Trạng thái, rồi nhập <code>avr_maestro</code> vào bộ lọc thực thể. Toàn bộ danh sách điều khiển của bạn sẽ hiện ra.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Công cụ nhà phát triển &rsaquo; Trạng thái, rồi nhập <code>avrm_</code> vào bộ lọc thực thể. Toàn bộ danh sách điều khiển của bạn sẽ hiện ra.</li>
     </ul>
-    <p class="lead">Phần giữa của mọi ID tập lệnh là địa chỉ MAC của receiver, gồm mười hai ký tự viết thường, giống nhau ở tất cả. Sao chép một lần. Mọi nơi trang này ghi <code>MAC</code>, hãy điền giá trị của bạn.</p>
-    <div class="note"><b>Bỏ qua những mục có ghi <code>unavailable</code>.</b> Các bản cũ đặt tên tập lệnh theo tên receiver thay vì địa chỉ MAC. Nếu bạn đã đồng bộ từ thời đó, những mục cũ vẫn còn trong danh sách và đã không còn dùng được. Các mục còn sống là những mục đặt tên theo MAC.</div>
+    <p class="lead">Phần giữa của mọi ID script là kiểu máy đầu thu của bạn viết thường, tối đa mười hai ký tự (Cinema 30 là <code>cinema30</code>), giống nhau ở tất cả. Hãy sao chép một lần. Ở mọi chỗ trang này ghi <code>MODEL</code>, hãy điền giá trị của bạn.</p>
+    <div class="note"><b>Bỏ qua những mục có <code>unavailable</code>.</b> Các bản dựng cũ đặt tên script là <code>avr_maestro_</code> theo sau là tên hoặc MAC của đầu thu. Nếu bạn đã đồng bộ vào thời đó, các mục cũ có thể vẫn còn trong danh sách. Các mục đang dùng bắt đầu bằng <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 3</div>
-      <h2>Tạo view</h2>
+      <h2 id="create-the-view">Tạo view</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch. Đặt tên tùy ý.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 4</div>
-      <h2>Thêm một điều khiển</h2>
+      <h2 id="add-a-control">Thêm một điều khiển</h2>
     </div>
     <p class="lead">Bắt đầu với thứ đơn giản nhất trên bảng để biết chắc các ID thực thể của bạn đúng trước khi dựng bất cứ thứ gì phức tạp. Thêm một section, thêm một thẻ, chọn Edit in YAML rồi dán:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Home Assistant gốc. Không cần HACS.</p>
     <p class="lead">Bấm vào nó. Nếu receiver thay đổi, ID của bạn đúng và mọi thứ bên dưới sẽ chạy. Nếu không có gì xảy ra, hãy quay lại bước 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 5</div>
-      <h2>Cho nó sáng lên khi đó là mục đang dùng</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Cho nó sáng lên khi đó là mục đang dùng</h2>
     </div>
     <p class="lead">Đây là mẫu đáng học nhất, và mọi ô nguồn vào lẫn surround trên bảng đều là bản sao của nó. Thẻ gửi một tập lệnh, rồi tự tô màu dựa trên thực thể receiver, nhờ đó nguồn vào bạn đang dùng sẽ sáng còn các nguồn còn lại thì không.</p>
     <figure><img alt="Lưới nguồn vào với Nvidia Shield sáng màu cam và mười hai nguồn còn lại tối" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Một ô sáng, mười hai ô tối</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 6</div>
-      <h2>Cho mỗi section một tiêu đề trực tiếp</h2>
+      <h2 id="give-each-section-a-live-header">Cho mỗi section một tiêu đề trực tiếp</h2>
     </div>
     <p class="lead">Một tiêu đề trơn là khoảng trống vô ích. Đặt giá trị trực tiếp bên dưới và “Sources” sẽ thành “Sources / Now on Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 7</div>
-      <h2>Hiển thị âm lượng theo dB</h2>
+      <h2 id="show-volume-in-db">Hiển thị âm lượng theo dB</h2>
     </div>
     <p class="lead">Home Assistant báo âm lượng dưới dạng phân số. Chẳng ai chỉnh receiver về “0.67” cả. Một dòng phép tính sẽ giải quyết chuyện đó và cả khu vực này bắt đầu đọc như một chiếc receiver thực thụ.</p>
     <figure><img alt="Khu vực âm lượng: thanh trượt, tăng, giảm, tắt tiếng và bốn mức dB cài sẵn" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie và Loud, mỗi mức ghi rõ số dB mà nó đặt</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 8</div>
-      <h2>Thêm các Cảnh của bạn</h2>
+      <h2 id="add-your-scenes">Thêm các Cảnh của bạn</h2>
     </div>
     <p class="lead">Đọc tên từ tập lệnh thay vì gõ tay, và khi bạn đổi tên một Cảnh trong AVR Maestro, ô tương ứng tự đổi tên mà không cần sửa dashboard.</p>
     <figure><img alt="Bốn ô Cảnh, mỗi ô liệt kê các cài đặt mà Cảnh đó khôi phục" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Mỗi ô cho biết Cảnh của nó thực sự khôi phục những gì</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Hai lệnh replace() cắt tiền tố và tên receiver ra khỏi tên thân thiện.</p>
     <p class="lead">Một dòng thứ hai rất đáng bỏ thêm một phút. Một bức tường nút đặt tên bay bổng chẳng cho bạn biết gì lúc 11 giờ đêm; một dòng nói rõ mỗi nút khôi phục điều gì sẽ cho bạn biết nên bấm nút nào.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 9</div>
-      <h2>Thêm lịch sử</h2>
+      <h2 id="add-history">Thêm lịch sử</h2>
     </div>
     <p class="lead">Thực thể media player của receiver được Home Assistant ghi lại như mọi thực thể khác, nên bạn có sẵn lịch sử nghe mà không tốn công. Mọi thứ bên dưới đều lấy từ một thực thể duy nhất: không cần thêm cảm biến, không cần helper, không phải cấu hình gì trước.</p>
     <figure><img alt="Năm biểu đồ lịch sử: nguồn điện và hoạt động, âm lượng master theo dB, âm lượng theo ngày, nguồn vào đang dùng và chế độ surround" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Năm biểu đồ, một thực thể, bảy ngày</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Bước 10</div>
-      <h2>Hoặc lấy trọn bộ</h2>
+      <h2 id="or-take-the-whole-thing">Hoặc lấy trọn bộ</h2>
     </div>
     <p class="lead">View hoàn chỉnh, mọi section và mọi thẻ, với chỗ giữ chỗ thay cho ID thực thể.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Tải về YAML của giao diện</a>.</li>
-      <li><b>2.</b> Mở nó bằng bất kỳ trình soạn thảo văn bản nào và thay hai chuỗi ở mọi nơi chúng xuất hiện: <code>YOUR_RECEIVER</code> bằng tên thực thể media player của bạn, và <code>YOURMAC</code> bằng mười hai ký tự của receiver bạn lấy ở bước 2.</li>
+      <li><b>2.</b> Mở nó bằng bất kỳ trình soạn thảo văn bản nào và thay hai chuỗi, ở mọi nơi chúng xuất hiện: <code>YOUR_RECEIVER</code> bằng tên thực thể trình phát media của bạn, và <code>YOURMODEL</code> bằng kiểu máy đầu thu của bạn ở bước 2.</li>
       <li><b>3.</b> Trong Home Assistant, mở dashboard của bạn, bấm biểu tượng bút chì, menu ba chấm, <b>Raw configuration editor</b>, rồi dán vào dưới dạng một view.</li>
     </ol>
     <div class="note"><b>ID các Cảnh của bạn sẽ không khớp.</b> Tập lệnh Cảnh được đặt tên theo thời điểm Cảnh được tạo, nên bốn Cảnh trong tệp không tồn tại trên hệ thống của bạn: các thẻ đó vẫn hiển thị nhưng không làm gì. Hãy thay ID thực thể của chúng bằng ID của bạn ở bước 2, hoặc xóa section Cảnh và dựng lại theo bước 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Nếu một ô không bao giờ sáng</h2>
+      <h2 id="if-a-tile-never-lights-up">Nếu một ô không bao giờ sáng</h2>
     </div>
     <p class="lead">Trước khi cho rằng bạn dựng sai: một số ô không thể sáng lên, và nên biết đó là những ô nào.</p>
     <p class="lead">Một ô chỉ hiển thị được trạng thái nếu Home Assistant đọc được nó, và Home Assistant đọc receiver của bạn từ hai nơi. Tích hợp Denon AVR công bố những thông tin cơ bản trên thực thể media player. AVR Maestro công bố phần còn lại: nó tạo một cảm biến <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, và ghi các số đọc mà nó đang có vào đó dưới dạng thuộc tính.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Một số điều khác đáng biết</h2>
+      <h2 id="other-things-worth-knowing">Một số điều khác đáng biết</h2>
     </div>
     <ul class="plain">
       <li><b>Các ô ra chỉ bằng một phần ba chiều rộng bạn mong đợi.</b> Trong một section trải rộng 3 cột, lưới bên trong có <b>36</b> cột chứ không phải 12. Để có bốn ô trên một hàng, đặt <code>grid_options: {columns: 9}</code>. Sáu ô một hàng thì đặt 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Câu hỏi thường gặp</div>
-      <h2>Giải đáp về dashboard</h2>
+      <h2 id="the-dashboard-answered">Giải đáp về dashboard</h2>
     </div>
     <details open><summary>Tôi có cần thẻ tùy chỉnh từ HACS để dựng cái này không?</summary><div class="body">Không cần để nó hoạt động. Mọi nút điều khiển trên trang này đều chạy từ thẻ nút thuần của Home Assistant. Mushroom, button-card, card-mod và apexcharts-card là những thứ giúp nó trông như trong ảnh chụp màn hình, và mỗi phần bên dưới đều cho biết nó dùng thẻ nào và bạn mất gì nếu không có.</div></details>
     <details><summary>Vì sao một số nút sáng lên còn số khác thì không?</summary><div class="body">Một nút sáng lên khi Home Assistant đọc được trạng thái tương ứng từ receiver của bạn. Nguồn vào, chế độ surround, âm lượng và tắt tiếng được trả về từ thực thể media player của chính receiver, nên các mục đó được làm nổi bật. Đường cong Audyssey, slot Dirac, độ sáng, chế độ eco và speaker preset không được tích hợp Denon công bố, nên Home Assistant không có cách nào biết mục nào đang hoạt động và các nút sẽ không sáng cho đến khi bạn bấm một nút.</div></details>
     <details><summary>Tôi có thể hiển thị âm lượng dB thực thay vì phần trăm không?</summary><div class="body">Có. Home Assistant công bố volume_level bằng âm lượng master của receiver chia cho 100, và trên các receiver Denon và Marantz, MV 80 là mốc tham chiếu 0 dB. Vì vậy dB bằng volume_level nhân 100, trừ 80. Giá trị volume_level 0.67 tương ứng âm lượng master 67, tức là -13.0 dB.</div></details>
-    <details><summary>ID thực thể của tôi có giống với các ID trong hướng dẫn này không?</summary><div class="body">Phần đầu và phần cuối thì giống, phần giữa thì không. AVR Maestro đặt tên các tập lệnh theo địa chỉ MAC của receiver để khi đổi tên, tập lệnh cũ được cập nhật thay vì bị tách thành bản sao. Tên của bạn sẽ có dạng script.avr_maestro_ rồi đến mười hai ký tự riêng của bạn, sau đó là tên điều khiển. Hãy mở Developer Tools rồi States trong Home Assistant và lọc theo avr_maestro để xem danh sách của bạn.</div></details>
+    <details><summary>ID thực thể của tôi có giống với các ID trong hướng dẫn này không?</summary><div class="body">Phần mẫu thì giữ nguyên, phần giữa thì không. AVR Maestro đặt tên các script theo kiểu máy của đầu thu, nên khi đổi tên thì script hiện có được cập nhật thay vì tạo bản sao. Tên của bạn sẽ có dạng script.avrm_ rồi đến kiểu máy viết thường (Cinema 30 là cinema30), rồi đến tên điều khiển. Hãy mở Developer Tools rồi States trong Home Assistant và lọc theo avrm_ để xem danh sách của riêng bạn.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Nếu không hoạt động</p><ul><li>Không có âm thanh? Hãy bắt đầu với <a href="/vi/guide/no-sound/">Không có âm thanh</a>.</li><li>Không kết nối được? Hãy xem lại <a href="/vi/guide/getting-started/">Bắt đầu</a> từ đầu.</li><li>Vẫn chưa được? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Báo cáo sự cố</a> và cho biết bạn đang dùng đầu thu nào.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Xem thêm trong hướng dẫn</div>
-      <h2>Các hướng dẫn khác về AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Các hướng dẫn khác về AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/vi/guide/getting-started/">Bắt đầu</a> &middot; <a href="/vi/guide/receivers/">Quản lý đầu thu</a> &middot; <a href="/vi/guide/navigation/">Điều hướng ứng dụng</a> &middot; <a href="/vi/guide/search/">Tìm kiếm</a> &middot; <a href="/vi/guide/home/">Màn hình chính</a> &middot; <a href="/vi/guide/volume/">Điều khiển âm lượng</a> &middot; <a href="/vi/guide/remote/">Điều khiển từ xa</a> &middot; <a href="/vi/guide/multi-zone/">Vùng</a> &middot; <a href="/vi/guide/now-playing/">Đang phát</a> &middot; <a href="/vi/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/vi/guide/scenes/">Cảnh</a> &middot; <a href="/vi/guide/sound/">Âm thanh</a> &middot; <a href="/vi/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/vi/guide/speakers/">Loa</a> &middot; <a href="/vi/guide/locked-controls/">Vì sao một điều khiển bị khóa</a> &middot; <a href="/vi/guide/settings/">Cài đặt</a> &middot; <a href="/vi/guide/widgets/">Tiện ích</a> &middot; <a href="/vi/guide/custom-icons/">Biểu tượng tùy chỉnh</a> &middot; <a href="/vi/guide/on-screen-display/">Hiển thị trên màn hình</a> &middot; <a href="/vi/guide/languages/">Ngôn ngữ</a> &middot; <a href="/vi/guide/assistant/">Trợ lý</a> &middot; <a href="/vi/guide/home-automation/">Tự động hóa nhà</a> &middot; <a href="/vi/guide/backup/">Sao lưu &amp; Khôi phục</a> &middot; <a href="/vi/guide/glossary/">Thuật ngữ</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Cập nhật lần cuối <time datetime="2026-10-01">ngày 1 tháng 10 năm 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Chính sách quyền riêng tư</a>
       <a href="https://www.miyarahub.com/terms.html">Điều khoản sử dụng</a>
     </div>
-    <p class="legal">AVR Maestro là ứng dụng độc lập của MiyaraHub Technologies LLC, không trực thuộc hay được xác nhận bởi Denon, Marantz, Sound United, Masimo Corporation hay bất kỳ công ty nào khác được nêu trên trang này. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey và Nvidia Shield là nhãn hiệu hoặc dự án của chủ sở hữu tương ứng, chỉ được dùng ở đây để nhận diện.</p>
+    <p class="legal">AVR Maestro là ứng dụng độc lập của MiyaraHub Technologies LLC và không có liên kết hay được bảo trợ bởi Denon, Marantz, Sound United (một công ty của HARMAN) hoặc Samsung Electronics, cũng như bất kỳ công ty nào khác được nêu tên trên trang này. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey và Nvidia Shield là nhãn hiệu hoặc dự án của các chủ sở hữu tương ứng, chỉ được dùng ở đây để nhận diện.</p>
   </div>
 </footer>
 

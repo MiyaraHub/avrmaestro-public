@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "hu"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Megegyeznek majd az entitásazonosítóim az ebben az útmutatóban szereplőkkel?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A minta igen, a középső rész nem. Az AVR Maestro a szkriptjeit a készülék MAC-címéről nevezi el, így egy átnevezés ugyanazt a szkriptet frissíti, nem pedig másodpéldányt hoz létre. A tiéd így néz ki: script.avr_maestro_, majd a saját tizenkét karaktered, végül a vezérlő neve. Nyisd meg a Home Assistantban a Fejlesztői eszközök, majd az Állapotok oldalt, és szűrj az avr_maestro szóra, hogy lásd a saját listádat."
+        "text": "A minta marad, a közepe viszont nem. Az AVR Maestro a szkripteket a készüléked típusáról nevezi el, így az átnevezés ugyanazt a szkriptet frissíti, nem hoz létre másolatot. A tiéd így fog kinézni: script.avrm_, majd a típus kisbetűvel (egy Cinema 30 esetén cinema30), végül a vezérlő neve. Nyisd meg a Home Assistantban a Developer Tools, majd a States részt, és szűrj az avrm_ szövegre, hogy lásd a saját listádat."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Ezen az oldalon"><p class="otp-title">Ezen az oldalon</p><ol><li><a href="#before-you-start">Mielőtt elkezdenéd</a></li><li><a href="#install-four-cards-from-hacs">Telepíts négy kártyát a HACS-ből</a></li><li><a href="#find-your-two-entity-ids">Keresd meg a két entitásazonosítódat</a></li><li><a href="#create-the-view">Hozd létre a nézetet</a></li><li><a href="#add-a-control">Adj hozzá egy vezérlőt</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Világítson, amikor ez az aktív</a></li><li><a href="#give-each-section-a-live-header">Adj minden szakasznak élő fejlécet</a></li><li><a href="#show-volume-in-db">Mutasd a hangerőt dB-ben</a></li><li><a href="#add-your-scenes">Add hozzá a Jeleneteidet</a></li><li><a href="#add-history">Add hozzá az előzményeket</a></li><li><a href="#or-take-the-whole-thing">Vagy vidd az egészet</a></li><li><a href="#if-a-tile-never-lights-up">Ha egy csempe soha nem világít</a></li><li><a href="#other-things-worth-knowing">Egyéb tudnivalók</a></li><li><a href="#the-dashboard-answered">Az irányítópult, megválaszolva</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Mielőtt elkezdenéd</h2>
+      <h2 id="before-you-start">Mielőtt elkezdenéd</h2>
     </div>
     <ul class="plain">
       <li><b>Az AVR Maestro kapcsolódik a Home Assistant-hoz, és szinkronizált.</b> Ezt <a href="/hu/guide/home-automation/">a beállítási útmutató</a> mutatja be. Mielőtt bármit építenél rájuk, győződj meg róla, hogy a vezérlőid megjelennek a Home Assistant-ban.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">1. lépés</div>
-      <h2>Telepíts négy kártyát a HACS-ből</h2>
+      <h2 id="install-four-cards-from-hacs">Telepíts négy kártyát a HACS-ből</h2>
     </div>
     <p class="lead">Mind a négy megtalálható az alapértelmezett HACS-tárolóban. A Home Assistantban: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, keress rá a névre, Download, majd töltsd újra a böngészőt.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">2. lépés</div>
-      <h2>Keresd meg a két entitásazonosítódat</h2>
+      <h2 id="find-your-two-entity-ids">Keresd meg a két entitásazonosítódat</h2>
     </div>
     <p class="lead">Az oldal minden kódrészlete két helyőrzőt használ. Keresd meg a sajátjaidat egyszer, a többi már csak másolás és beillesztés.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Beállítások &rsaquo; Eszközök &amp; szolgáltatások &rsaquo; a készüléked &rsaquo; a médialejátszó entitás. Valami ilyesmi: <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Fejlesztői eszközök &rsaquo; Állapotok, és írd be a(z) <code>avr_maestro</code> szöveget az entitásszűrőbe. Megjelenik a teljes vezérlőlistád.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Fejlesztői eszközök &rsaquo; Állapotok, és írd be a(z) <code>avrm_</code> szöveget az entitásszűrőbe. Megjelenik a teljes vezérlőlistád.</li>
     </ul>
-    <p class="lead">Minden szkriptazonosító közepe a készülék MAC-címe, tizenkét kisbetűs karakter, mindegyiken ugyanaz. Másold ki egyszer. Ahol az oldal ezt írja: <code>MAC</code>, ott told be a sajátodat.</p>
-    <div class="note"><b>Hagyd figyelmen kívül azokat, amelyekben ez szerepel: <code>unavailable</code>.</b> A régebbi verziók a szkripteket a készülék nevéről nevezték el, nem a MAC-címéről. Ha akkor szinkronizáltál, ezek a régiek még mindig listázva vannak, de halottak. Az élők a MAC-cím alapján elnevezettek.</div>
+    <p class="lead">Minden szkriptazonosító közepe a készüléked típusa kisbetűvel, legfeljebb tizenkét karakterben (egy Cinema 30 esetén <code>cinema30</code>), mindegyiken ugyanaz. Másold ki egyszer. Ahol ezen az oldalon <code>MODEL</code> szerepel, oda a sajátodat írd.</p>
+    <div class="note"><b>Hagyd figyelmen kívül azokat, amelyekben <code>unavailable</code> szerepel.</b> A régebbi verziók a szkripteket <code>avr_maestro_</code> előtaggal, utána a készülék nevével vagy MAC-címével nevezték el. Ha akkor szinkronizáltál, ezek a régiek még szerepelhetnek a listán. Az élők így kezdődnek: <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">3. lépés</div>
-      <h2>Hozd létre a nézetet</h2>
+      <h2 id="create-the-view">Hozd létre a nézetet</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Beállítások &rsaquo; Irányítópultok &rsaquo; Irányítópult hozzáadása &rsaquo; Új irányítópult a semmiből. Nevezd el, ahogy akarod.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">4. lépés</div>
-      <h2>Adj hozzá egy vezérlőt</h2>
+      <h2 id="add-a-control">Adj hozzá egy vezérlőt</h2>
     </div>
     <p class="lead">Kezdd a tábla legegyszerűbb elemével, hogy még a bonyolult dolgok megépítése előtt tudd, jók-e az entitásazonosítóid. Adj hozzá egy szakaszt, egy kártyát, Edit in YAML, és illeszd be:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Alap Home Assistant. Nincs szükség HACS-re.</p>
     <p class="lead">Koppints rá. Ha a készülék reagál, jók az azonosítóid, és minden alábbi működni fog. Ha nem történik semmi, térj vissza a 2. lépéshez.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">5. lépés</div>
-      <h2>Világítson, amikor ez az aktív</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Világítson, amikor ez az aktív</h2>
     </div>
     <p class="lead">Ez az a minta, amelyet érdemes megtanulni, és a tábla minden forrás- és térhatású csempéje ennek a másolata. A kártya egy szkriptet küld, és a színét a készülék entitásából veszi, így az éppen használt bemenet világít, a többi nem.</p>
     <figure><img alt="A forrásrács, amelyen az Nvidia Shield narancssárgán világít, a másik tizenkét bemenet pedig sötét" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Egy kivilágított csempe, tizenkét sötét</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">6. lépés</div>
-      <h2>Adj minden szakasznak élő fejlécet</h2>
+      <h2 id="give-each-section-a-live-header">Adj minden szakasznak élő fejlécet</h2>
     </div>
     <p class="lead">Egy sima cím holt tér. Tedd alá az élő értéket, és a „Sources” így lesz: „Sources / Now on Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">7. lépés</div>
-      <h2>Mutasd a hangerőt dB-ben</h2>
+      <h2 id="show-volume-in-db">Mutasd a hangerőt dB-ben</h2>
     </div>
     <p class="lead">A Home Assistant törtként közli a hangerőt. Senki sem állít be egy készüléket „0.67”-re. Egyetlen sor matek megoldja, és a teljes szakasz végre úgy olvasódik, mint egy készülék.</p>
     <figure><img alt="A hangerőszakasz: csúszka, fel, le, némítás és négy dB-előbeállítás" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie és Loud, mindegyiken a beállított dB-érték látható</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">8. lépés</div>
-      <h2>Add hozzá a Jeleneteidet</h2>
+      <h2 id="add-your-scenes">Add hozzá a Jeleneteidet</h2>
     </div>
     <p class="lead">A nevet olvasd ki a szkriptből, ne gépeld be, így ha az AVR Maestro-ban átnevezel egy Jelenetet, a csempe neve is változik, az irányítópult szerkesztése nélkül.</p>
     <figure><img alt="Négy jelenetcsempe, mindegyiken a jelenet által visszaállított beállítások listájával" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Minden csempe megmondja, mit állít vissza a jelenete</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">A két replace() hívás levágja az előtagot és a készülék nevét a barátságos névről.</p>
     <p class="lead">A második sor megér egy plusz percet. Egy csomó hangzatos nevű gomb este 11-kor semmit sem mond; egy sor arról, hogy mit állít vissza, megmondja, melyiket nyomd meg.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">9. lépés</div>
-      <h2>Add hozzá az előzményeket</h2>
+      <h2 id="add-history">Add hozzá az előzményeket</h2>
     </div>
     <p class="lead">A készülék médialejátszó entitását a Home Assistant úgy rögzíti, mint bármelyik másikat, így hallgatási előzményt kapsz ingyen. Minden alábbi ebből az egy entitásból származik: nincs extra szenzor, nincs segédelem, nincs mit előzetesen beállítani.</p>
     <figure><img alt="Öt előzménygrafikon: tápellátás és tevékenység, fő hangerő dB-ben, hangerő napok szerint, használt forrás és térhatású mód" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Öt grafikon, egy entitás, hét nap</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">10. lépés</div>
-      <h2>Vagy vidd az egészet</h2>
+      <h2 id="or-take-the-whole-thing">Vagy vidd az egészet</h2>
     </div>
     <p class="lead">A teljes nézet, minden szakasszal és kártyával, entitásazonosítók helyett helyőrzőkkel.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Töltsd le a nézet YAML-fájlját</a>.</li>
-      <li><b>2.</b> Nyisd meg bármilyen szövegszerkesztőben, és cserélj ki két szöveget mindenhol, ahol előfordulnak: a(z) <code>YOUR_RECEIVER</code> szöveget a médialejátszó entitásod nevére, a(z) <code>YOURMAC</code> szöveget pedig a készüléked tizenkét karakterére a 2. lépésből.</li>
+      <li><b>2.</b> Nyisd meg egy tetszőleges szövegszerkesztőben, és cserélj le két karakterláncot mindenhol, ahol előfordul: a <code>YOUR_RECEIVER</code> helyére a médialejátszó entitásod neve kerüljön, a <code>YOURMODEL</code> helyére pedig a 2. lépésben megkapott készüléktípus.</li>
       <li><b>3.</b> A Home Assistantban nyisd meg az irányítópultodat, ceruza ikon, hárompontos menü, <b>Raw configuration editor</b>, és illeszd be nézetként.</li>
     </ol>
     <div class="note"><b>A Jelenet-azonosítóid nem fognak egyezni.</b> A Jelenet-szkriptek neve a Jelenet létrehozásának idejét tükrözi, így a fájlban lévő négy nem létezik a te rendszereden: ezek a kártyák megjelennek, de nem csinálnak semmit. Cseréld le az entitásazonosítóikat a sajátjaidra a 2. lépésből, vagy töröld a Jelenetek szakaszt, és építsd újra a 8. lépéssel.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Ha egy csempe soha nem világít</h2>
+      <h2 id="if-a-tile-never-lights-up">Ha egy csempe soha nem világít</h2>
     </div>
     <p class="lead">Mielőtt azt hinnéd, hogy rosszul építetted: némelyik nem is tud világítani, és érdemes tudni, melyik.</p>
     <p class="lead">Egy csempe csak akkor mutathatja az állapotát, ha a Home Assistant el tudja olvasni, a készülékedet pedig két helyről olvassa. A Denon AVR integráció az alapokat a médialejátszó entitáson teszi közzé. A többit az AVR Maestro: létrehoz egy <b>Status Bridge</b> szenzort, <code>sensor.avr_maestro_your_receiver</code>, és a már birtokában lévő értékeket attribútumként ráírja.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Egyéb tudnivalók</h2>
+      <h2 id="other-things-worth-knowing">Egyéb tudnivalók</h2>
     </div>
     <ul class="plain">
       <li><b>A csempék a várt szélesség harmadára sikerülnek.</b> A 3 oszlopot átfogó szakaszban a belső rács <b>36</b> oszlopos, nem 12. Négy csempéhez egy sorba állítsd ezt: <code>grid_options: {columns: 9}</code>. Hat csempéhez 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Gyakori kérdések</div>
-      <h2>Az irányítópult, megválaszolva</h2>
+      <h2 id="the-dashboard-answered">Az irányítópult, megválaszolva</h2>
     </div>
     <details open><summary>Kellenek hozzá egyéni HACS kártyák?</summary><div class="body">A működéshez nem. Az oldalon minden vezérlő sima Home Assistant gombkártyáról fut. A Mushroom, a button-card, a card-mod és az apexcharts-card adja a képernyőképeken látható kinézetet, és minden szakasz megmondja, melyiket használja, és mit veszítesz nélküle.</div></details>
     <details><summary>Miért világít néhány gomb, mások meg nem?</summary><div class="body">Egy gomb akkor világít, ha a Home Assistant el tudja olvasni a hozzá tartozó állapotot a készülékedről. A forrás, a térhatású mód, a hangerő és a némítás a készülék saját médialejátszó entitásából érkezik, ezért ezek kiemelődnek. Az Audyssey görbét, a Dirac foglalatot, a fényerőszabályzót, az eco módot és a hangszóró-előbeállítást a Denon integráció nem teszi közzé, így a Home Assistant nem tudhatja, melyik az aktív, és a gombok addig nem világítanak, amíg meg nem koppintasz egyet.</div></details>
     <details><summary>Megjeleníthetem a valódi dB hangerőt százalék helyett?</summary><div class="body">Igen. A Home Assistant a volume_level értéket a készülék fő hangerejének századrészeként teszi közzé, a Denon és Marantz készülékeken pedig az MV 80 a 0 dB referencia. Tehát a dB egyenlő a volume_level szorozva 100-zal, mínusz 80. A 0.67-es volume_level fő hangerő 67, vagyis -13.0 dB.</div></details>
-    <details><summary>Megegyeznek majd az entitásazonosítóim az ebben az útmutatóban szereplőkkel?</summary><div class="body">A minta igen, a középső rész nem. Az AVR Maestro a szkriptjeit a készülék MAC-címéről nevezi el, így egy átnevezés ugyanazt a szkriptet frissíti, nem pedig másodpéldányt hoz létre. A tiéd így néz ki: script.avr_maestro_, majd a saját tizenkét karaktered, végül a vezérlő neve. Nyisd meg a Home Assistantban a Fejlesztői eszközök, majd az Állapotok oldalt, és szűrj az avr_maestro szóra, hogy lásd a saját listádat.</div></details>
+    <details><summary>Megegyeznek majd az entitásazonosítóim az ebben az útmutatóban szereplőkkel?</summary><div class="body">A minta marad, a közepe viszont nem. Az AVR Maestro a szkripteket a készüléked típusáról nevezi el, így az átnevezés ugyanazt a szkriptet frissíti, nem hoz létre másolatot. A tiéd így fog kinézni: script.avrm_, majd a típus kisbetűvel (egy Cinema 30 esetén cinema30), végül a vezérlő neve. Nyisd meg a Home Assistantban a Developer Tools, majd a States részt, és szűrj az avrm_ szövegre, hogy lásd a saját listádat.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Ha nem működik</p><ul><li>Nincs hang? Kezdd a <a href="/hu/guide/no-sound/">Nincs hang</a> résszel.</li><li>Nem tudsz csatlakozni? Menj végig újra az <a href="/hu/guide/getting-started/">Első lépések</a> részen.</li><li>Még mindig elakadtál? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Jelents egy problémát</a>, és írd meg, milyen vevőkészületed van.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Az útmutató további részei</div>
-      <h2>További AVR Maestro útmutatók</h2>
+      <h2 id="other-avr-maestro-guides">További AVR Maestro útmutatók</h2>
     </div>
     <p class="lead"><a href="/hu/guide/getting-started/">Első lépések</a> &middot; <a href="/hu/guide/receivers/">Készülékek kezelése</a> &middot; <a href="/hu/guide/navigation/">Navigálás az appban</a> &middot; <a href="/hu/guide/search/">Keresés</a> &middot; <a href="/hu/guide/home/">Kezdőképernyő</a> &middot; <a href="/hu/guide/volume/">Hangerő-vezérlők</a> &middot; <a href="/hu/guide/remote/">Távvezérlő</a> &middot; <a href="/hu/guide/multi-zone/">Zónák</a> &middot; <a href="/hu/guide/now-playing/">Most játszott média</a> &middot; <a href="/hu/guide/radio/">Rádió (FM/AM)</a> &middot; <a href="/hu/guide/scenes/">Jelenetek</a> &middot; <a href="/hu/guide/sound/">Hang</a> &middot; <a href="/hu/guide/graphic-eq/">Grafikus EQ</a> &middot; <a href="/hu/guide/speakers/">Hangszórók</a> &middot; <a href="/hu/guide/locked-controls/">Miért zárolt egy vezérlő</a> &middot; <a href="/hu/guide/settings/">Beállítások</a> &middot; <a href="/hu/guide/widgets/">Modulok</a> &middot; <a href="/hu/guide/custom-icons/">Egyéni ikonok</a> &middot; <a href="/hu/guide/on-screen-display/">Képernyőkijelzés (OSD)</a> &middot; <a href="/hu/guide/languages/">Nyelvek</a> &middot; <a href="/hu/guide/assistant/">Az asszisztens</a> &middot; <a href="/hu/guide/home-automation/">Otthon-automatizálás</a> &middot; <a href="/hu/guide/backup/">Mentés és visszaállítás</a> &middot; <a href="/hu/guide/glossary/">Szójegyzék</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Utolsó frissítés: <time datetime="2026-10-01">2026. október 1.</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Adatvédelmi irányelvek</a>
       <a href="https://www.miyarahub.com/terms.html">Felhasználási feltételek</a>
     </div>
-    <p class="legal">Az AVR Maestro a MiyaraHub Technologies LLC független alkalmazása, amely nem áll kapcsolatban a következő cégekkel, és azok nem támogatják: Denon, Marantz, Sound United, Masimo Corporation, illetve az oldalon megnevezett más cégek. A Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey és Nvidia Shield a megfelelő tulajdonosok védjegyei vagy projektjei, itt kizárólag azonosításra használjuk őket.</p>
+    <p class="legal">Az AVR Maestro a MiyaraHub Technologies LLC független alkalmazása, amely nem áll kapcsolatban a következő vállalatokkal, és tőlük nem kapott támogatást: Denon, Marantz, Sound United (a HARMAN vállalata), Samsung Electronics, valamint az ezen az oldalon említett bármely más vállalat. A Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey és Nvidia Shield a megfelelő tulajdonosok védjegyei vagy projektjei, és itt kizárólag azonosítás céljából szerepelnek.</p>
   </div>
 </footer>
 

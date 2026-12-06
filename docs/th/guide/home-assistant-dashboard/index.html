@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "th"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Entity ID ของฉันจะตรงกับในคู่มือนี้ไหม",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "รูปแบบจะตรงกัน แต่ส่วนตรงกลางจะไม่ตรง AVR Maestro ตั้งชื่อสคริปต์ตามที่อยู่ MAC ของเครื่องรับ เพื่อให้การเปลี่ยนชื่อไปอัปเดตสคริปต์เดิมแทนที่จะสร้างสคริปต์ใหม่ซ้ำ ของคุณจะเป็น script.avr_maestro_ ตามด้วยอักขระ 12 ตัวของคุณเอง แล้วจึงตามด้วยชื่อตัวควบคุม เปิด Developer Tools แล้วไปที่ States ใน Home Assistant และกรองด้วย avr_maestro เพื่อดูรายการของคุณเอง"
+        "text": "ส่วนรูปแบบจะเหมือนเดิม แต่ส่วนกลางจะต่างกัน แอป AVR Maestro ตั้งชื่อสคริปต์ตามรุ่นของเครื่องรับ ดังนั้นการเปลี่ยนชื่อจะอัปเดตสคริปต์เดิมแทนที่จะสร้างสคริปต์ซ้ำ ของคุณจะอ่านว่า script.avrm_ ตามด้วยรุ่นของคุณเป็นตัวพิมพ์เล็ก (Cinema 30 คือ cinema30) แล้วตามด้วยชื่อตัวควบคุม เปิด Developer Tools แล้วไปที่ States ใน Home Assistant และกรองด้วย avrm_ เพื่อดูรายการของคุณเอง"
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="ในหน้านี้"><p class="otp-title">ในหน้านี้</p><ol><li><a href="#before-you-start">ก่อนเริ่มต้น</a></li><li><a href="#install-four-cards-from-hacs">ติดตั้งการ์ดสี่ตัวจาก HACS</a></li><li><a href="#find-your-two-entity-ids">หา Entity ID สองตัวของคุณ</a></li><li><a href="#create-the-view">สร้างวิว</a></li><li><a href="#add-a-control">เพิ่มตัวควบคุม</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">ทำให้สว่างขึ้นเมื่อเป็นตัวที่ใช้งานอยู่</a></li><li><a href="#give-each-section-a-live-header">ใส่หัวข้อสดให้แต่ละส่วน</a></li><li><a href="#show-volume-in-db">แสดงระดับเสียงเป็น dB</a></li><li><a href="#add-your-scenes">เพิ่มฉากของคุณ</a></li><li><a href="#add-history">เพิ่มประวัติ</a></li><li><a href="#or-take-the-whole-thing">หรือเอาไปทั้งชุดเลย</a></li><li><a href="#if-a-tile-never-lights-up">ถ้าไทล์ไม่เคยสว่างขึ้น</a></li><li><a href="#other-things-worth-knowing">เรื่องอื่นๆ ที่ควรรู้</a></li><li><a href="#the-dashboard-answered">แดชบอร์ด ถามตอบ</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>ก่อนเริ่มต้น</h2>
+      <h2 id="before-you-start">ก่อนเริ่มต้น</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro เชื่อมต่อกับ Home Assistant และซิงก์เรียบร้อยแล้ว</b> <a href="/th/guide/home-automation/">คู่มือการตั้งค่า</a>อธิบายขั้นตอนนี้ไว้ คุณควรเห็นตัวควบคุมของคุณใน Home Assistant ก่อนจะสร้างสิ่งอื่นต่อยอดจากตัวควบคุมเหล่านั้น</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 1</div>
-      <h2>ติดตั้งการ์ดสี่ตัวจาก HACS</h2>
+      <h2 id="install-four-cards-from-hacs">ติดตั้งการ์ดสี่ตัวจาก HACS</h2>
     </div>
     <p class="lead">ทั้งสี่ตัวอยู่ในร้านค้าเริ่มต้นของ HACS ใน Home Assistant ให้ไปที่ <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b> ค้นหาชื่อ กด Download แล้วรีโหลดเบราว์เซอร์</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 2</div>
-      <h2>หา Entity ID สองตัวของคุณ</h2>
+      <h2 id="find-your-two-entity-ids">หา Entity ID สองตัวของคุณ</h2>
     </div>
     <p class="lead">ทุกโค้ดตัวอย่างในหน้านี้ใช้ตัวแทนสองตัว หาของคุณเพียงครั้งเดียว ที่เหลือก็แค่คัดลอกแล้ววาง</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; การตั้งค่า &rsaquo; อุปกรณ์ &amp; บริการ &rsaquo; เครื่องรับของคุณ &rsaquo; เอนทิตีเครื่องเล่นสื่อ ลักษณะประมาณ <code>media_player.marantz_cinema_30</code></li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; เครื่องมือสำหรับนักพัฒนา &rsaquo; สถานะ แล้วพิมพ์ <code>avr_maestro</code> ในช่องกรองเอนทิตี รายการตัวควบคุมทั้งหมดของคุณจะปรากฏขึ้น</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; เครื่องมือสำหรับนักพัฒนา &rsaquo; สถานะ แล้วพิมพ์ <code>avrm_</code> ในช่องกรองเอนทิตี รายการตัวควบคุมทั้งหมดของคุณจะปรากฏขึ้น</li>
     </ul>
-    <p class="lead">ส่วนกลางของ ID สคริปต์ทุกตัวคือที่อยู่ MAC ของเครื่องรับ เป็นอักษรตัวพิมพ์เล็ก 12 ตัว และเหมือนกันทุกตัว คัดลอกไว้ครั้งเดียว ทุกที่ที่หน้านี้เขียน <code>MAC</code> ให้ใส่ของคุณแทน</p>
-    <div class="note"><b>ไม่ต้องสนใจตัวที่ขึ้นว่า <code>unavailable</code></b> บิลด์เก่าตั้งชื่อสคริปต์ตามชื่อเครื่องรับ ไม่ใช่ MAC หากคุณเคยซิงค์ในตอนนั้น สคริปต์รุ่นเก่าเหล่านั้นจะยังค้างอยู่ในรายการและใช้งานไม่ได้แล้ว ตัวที่ใช้งานจริงคือตัวที่ตั้งชื่อตาม MAC</div>
+    <p class="lead">ส่วนกลางของรหัสสคริปต์ทุกตัวคือรุ่นของเครื่องรับเป็นตัวพิมพ์เล็ก ยาวไม่เกินสิบสองตัวอักษร (Cinema 30 คือ <code>cinema30</code>) และเหมือนกันทุกตัว คัดลอกไว้ครั้งเดียว ทุกที่ที่หน้านี้เขียน <code>MODEL</code> ให้ใส่ของคุณ</p>
+    <div class="note"><b>ไม่ต้องสนใจรายการที่ขึ้นว่า <code>unavailable</code></b> บิลด์รุ่นเก่าตั้งชื่อสคริปต์เป็น <code>avr_maestro_</code> ตามด้วยชื่อหรือ MAC ของเครื่องรับ หากคุณซิงค์ไว้ในช่วงนั้น รายการเก่าเหล่านั้นอาจยังแสดงอยู่ รายการที่ใช้งานจริงขึ้นต้นด้วย <code>avrm_</code></div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 3</div>
-      <h2>สร้างวิว</h2>
+      <h2 id="create-the-view">สร้างวิว</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch ตั้งชื่ออะไรก็ได้ตามต้องการ</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 4</div>
-      <h2>เพิ่มตัวควบคุม</h2>
+      <h2 id="add-a-control">เพิ่มตัวควบคุม</h2>
     </div>
     <p class="lead">เริ่มจากสิ่งที่ง่ายที่สุดบนบอร์ด เพื่อให้แน่ใจว่า Entity ID ของคุณถูกต้องก่อนสร้างอะไรที่ซับซ้อน เพิ่มส่วน เพิ่มการ์ด เลือก Edit in YAML แล้ววาง:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Home Assistant มาตรฐาน ไม่ต้องใช้ HACS</p>
     <p class="lead">แตะดู ถ้าเครื่องรับเปลี่ยนตาม แปลว่า ID ของคุณถูกต้อง และทุกอย่างด้านล่างจะใช้งานได้ ถ้าไม่มีอะไรเกิดขึ้น ให้กลับไปที่ขั้นตอนที่ 2</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 5</div>
-      <h2>ทำให้สว่างขึ้นเมื่อเป็นตัวที่ใช้งานอยู่</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">ทำให้สว่างขึ้นเมื่อเป็นตัวที่ใช้งานอยู่</h2>
     </div>
     <p class="lead">นี่คือรูปแบบที่ควรเรียนรู้ และทุกไทล์แหล่งสัญญาณและเซอร์ราวด์บนบอร์ดก็คือสำเนาของมัน การ์ดจะส่งสคริปต์ และเปลี่ยนสีตัวเองตามเอนทิตีของเครื่องรับ ดังนั้นอินพุตที่คุณใช้อยู่จะสว่าง ส่วนตัวอื่นจะมืด</p>
     <figure><img alt="ตารางแหล่งสัญญาณที่ Nvidia Shield สว่างเป็นสีส้ม และอินพุตอีกสิบสองตัวมืดอยู่" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>สว่างหนึ่งไทล์ มืดสิบสองไทล์</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 6</div>
-      <h2>ใส่หัวข้อสดให้แต่ละส่วน</h2>
+      <h2 id="give-each-section-a-live-header">ใส่หัวข้อสดให้แต่ละส่วน</h2>
     </div>
     <p class="lead">ชื่อธรรมดาคือพื้นที่เปล่าที่เสียเปล่า ใส่ค่าสดไว้ใต้ชื่อ แล้วหัวข้อ “Sources” จะกลายเป็น “Sources / Now on Nvidia Shield”</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 7</div>
-      <h2>แสดงระดับเสียงเป็น dB</h2>
+      <h2 id="show-volume-in-db">แสดงระดับเสียงเป็น dB</h2>
     </div>
     <p class="lead">Home Assistant รายงานระดับเสียงเป็นเศษส่วน ไม่มีใครตั้งเครื่องรับที่ “0.67” หรอก คณิตศาสตร์บรรทัดเดียวแก้ปัญหานี้ได้ และทั้งส่วนจะอ่านแล้วเหมือนเครื่องรับจริงๆ</p>
     <figure><img alt="ส่วนระดับเสียง: แถบเลื่อน เพิ่ม ลด ปิดเสียง และพรีเซ็ต dB สี่ตัว" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie และ Loud แต่ละตัวมีป้ายบอกค่า dB ที่ตั้งไว้</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 8</div>
-      <h2>เพิ่มฉากของคุณ</h2>
+      <h2 id="add-your-scenes">เพิ่มฉากของคุณ</h2>
     </div>
     <p class="lead">อ่านชื่อจากสคริปต์แทนการพิมพ์เอง แล้วเมื่อคุณเปลี่ยนชื่อฉากใน AVR Maestro ไทล์ก็เปลี่ยนชื่อตาม โดยไม่ต้องแก้แดชบอร์ด</p>
     <figure><img alt="ไทล์ฉากสี่ตัว แต่ละตัวแสดงรายการการตั้งค่าที่ฉากนั้นคืนค่า" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>แต่ละไทล์บอกว่าฉากของมันคืนค่าอะไรบ้างจริงๆ</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">การเรียก replace() สองครั้งตัดคำนำหน้าและชื่อเครื่องรับออกจากชื่อที่แสดง</p>
     <p class="lead">บรรทัดที่สองคุ้มกับเวลาที่เพิ่มอีกหนึ่งนาที ปุ่มชื่อเก๋ๆ เรียงเป็นแผงไม่ได้บอกอะไรเลยตอน 11 โมงคืน แต่บรรทัดที่บอกว่าแต่ละปุ่มคืนค่าอะไรจะบอกคุณว่าควรกดปุ่มไหน</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 9</div>
-      <h2>เพิ่มประวัติ</h2>
+      <h2 id="add-history">เพิ่มประวัติ</h2>
     </div>
     <p class="lead">Home Assistant บันทึกเอนทิตีเครื่องเล่นสื่อของเครื่องรับเหมือนเอนทิตีอื่นทั่วไป คุณจึงได้ประวัติการรับฟังฟรีๆ ทุกอย่างด้านล่างมาจากเอนทิตีเดียวนั้น ไม่ต้องมีเซนเซอร์เพิ่ม ไม่ต้องมี helper และไม่ต้องตั้งค่าอะไรก่อน</p>
     <figure><img alt="กราฟประวัติห้าแบบ: สถานะเปิดปิดและกิจกรรม ระดับเสียงหลักเป็น dB ระดับเสียงรายวัน แหล่งสัญญาณที่ใช้ และโหมดเซอร์ราวด์" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>ห้ากราฟ หนึ่งเอนทิตี เจ็ดวัน</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ขั้นตอนที่ 10</div>
-      <h2>หรือเอาไปทั้งชุดเลย</h2>
+      <h2 id="or-take-the-whole-thing">หรือเอาไปทั้งชุดเลย</h2>
     </div>
     <p class="lead">วิวสมบูรณ์ ทุกส่วนและทุกการ์ด โดยใช้ตัวแทนแทน Entity ID</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>ดาวน์โหลดไฟล์ YAML ของมุมมอง</a></li>
-      <li><b>2.</b> เปิดในโปรแกรมแก้ไขข้อความใดก็ได้ แล้วแทนที่สองสตริงทุกจุดที่ปรากฏ คือ <code>YOUR_RECEIVER</code> ด้วยชื่อเอนทิตีเครื่องเล่นสื่อของคุณ และ <code>YOURMAC</code> ด้วยอักขระ 12 ตัวของเครื่องรับที่ได้จากขั้นตอนที่ 2</li>
+      <li><b>2.</b> เปิดไฟล์ด้วยโปรแกรมแก้ไขข้อความใดก็ได้ แล้วแทนที่สองสตริงทุกตำแหน่งที่ปรากฏ: แทนที่ <code>YOUR_RECEIVER</code> ด้วยชื่อเอนทิตีมีเดียเพลเยอร์ของคุณ และแทนที่ <code>YOURMODEL</code> ด้วยรุ่นเครื่องรับของคุณจากขั้นตอนที่ 2</li>
       <li><b>3.</b> ใน Home Assistant เปิดแดชบอร์ดของคุณ แตะไอคอนดินสอ เมนูสามจุด แล้วเลือก <b>Raw configuration editor</b> จากนั้นวางเป็นวิว</li>
     </ol>
     <div class="note"><b>ID ของฉากของคุณจะไม่ตรงกัน</b> สคริปต์ฉากตั้งชื่อตามเวลาที่สร้างฉาก ดังนั้นสี่ตัวในไฟล์จึงไม่มีอยู่ในระบบของคุณ การ์ดเหล่านั้นจะแสดงผลแต่ไม่ทำอะไร ให้แทนที่ Entity ID ของมันด้วยของคุณเองจากขั้นตอนที่ 2 หรือลบส่วนฉากทิ้งแล้วสร้างใหม่ตามขั้นตอนที่ 8</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>ถ้าไทล์ไม่เคยสว่างขึ้น</h2>
+      <h2 id="if-a-tile-never-lights-up">ถ้าไทล์ไม่เคยสว่างขึ้น</h2>
     </div>
     <p class="lead">ก่อนจะคิดว่าสร้างผิด ต้องรู้ก่อนว่าบางตัวสว่างไม่ได้จริงๆ และควรรู้ด้วยว่าตัวไหน</p>
     <p class="lead">ไทล์แสดงสถานะได้ก็ต่อเมื่อ Home Assistant อ่านค่านั้นได้ และ Home Assistant อ่านเครื่องรับของคุณจากสองที่ อินทิเกรชัน Denon AVR เผยแพร่ข้อมูลพื้นฐานบนเอนทิตีเครื่องเล่นสื่อ ส่วน AVR Maestro เผยแพร่ส่วนที่เหลือ โดยสร้างเซนเซอร์ <b>Status Bridge</b> คือ <code>sensor.avr_maestro_your_receiver</code> แล้วเขียนค่าที่แอปมีอยู่แล้วลงไปเป็นแอตทริบิวต์</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>เรื่องอื่นๆ ที่ควรรู้</h2>
+      <h2 id="other-things-worth-knowing">เรื่องอื่นๆ ที่ควรรู้</h2>
     </div>
     <ul class="plain">
       <li><b>ไทล์ออกมากว้างแค่หนึ่งในสามของที่คาด</b> ในส่วนที่กินพื้นที่ 3 คอลัมน์ กริดภายในมี <b>36</b> คอลัมน์ ไม่ใช่ 12 หากต้องการให้เรียงสี่ไทล์ต่อแถว ให้ตั้ง <code>grid_options: {columns: 9}</code> หากต้องการหกไทล์ต่อแถว ใช้ 6</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">คำถามที่พบบ่อย</div>
-      <h2>แดชบอร์ด ถามตอบ</h2>
+      <h2 id="the-dashboard-answered">แดชบอร์ด ถามตอบ</h2>
     </div>
     <details open><summary>ต้องใช้การ์ดกำหนดเองจาก HACS เพื่อสร้างสิ่งนี้ไหม</summary><div class="body">ไม่จำเป็นเพื่อให้ใช้งานได้ ทุกตัวควบคุมในหน้านี้ทำงานได้จากการ์ดปุ่มธรรมดาของ Home Assistant ส่วน Mushroom, button-card, card-mod และ apexcharts-card คือสิ่งที่ทำให้หน้าตาออกมาเหมือนในภาพหน้าจอ และแต่ละส่วนด้านล่างจะบอกว่าใช้ตัวไหนและจะเสียอะไรไปหากไม่มี</div></details>
     <details><summary>ทำไมบางปุ่มจึงสว่างขึ้นแต่บางปุ่มไม่สว่าง</summary><div class="body">ปุ่มจะสว่างเมื่อ Home Assistant อ่านสถานะที่ตรงกันจากเครื่องรับของคุณได้ แหล่งสัญญาณ โหมดเซอร์ราวด์ ระดับเสียง และการปิดเสียงส่งกลับมาจากเอนทิตีเครื่องเล่นสื่อของเครื่องรับเอง จึงไฮไลต์ได้ ส่วนเส้นโค้ง Audyssey ช่อง Dirac ตัวหรี่ไฟ โหมดประหยัด และพรีเซ็ตลำโพง อินทิเกรชัน Denon ไม่ได้เผยแพร่ Home Assistant จึงไม่มีทางรู้ว่าตัวไหนใช้งานอยู่ ปุ่มเหล่านั้นจะไม่สว่างจนกว่าคุณจะแตะสักปุ่ม</div></details>
     <details><summary>แสดงระดับเสียง dB จริงแทนเปอร์เซ็นต์ได้ไหม</summary><div class="body">ได้ Home Assistant เผยแพร่ volume_level เป็นค่าระดับเสียงหลักของเครื่องรับหารด้วย 100 และบนเครื่องรับ Denon และ Marantz ค่า MV 80 คือจุดอ้างอิง 0 dB ดังนั้น dB เท่ากับ volume_level คูณ 100 แล้วลบ 80 ค่า volume_level ที่ 0.67 คือระดับเสียงหลัก 67 หรือ -13.0 dB</div></details>
-    <details><summary>Entity ID ของฉันจะตรงกับในคู่มือนี้ไหม</summary><div class="body">รูปแบบจะตรงกัน แต่ส่วนตรงกลางจะไม่ตรง AVR Maestro ตั้งชื่อสคริปต์ตามที่อยู่ MAC ของเครื่องรับ เพื่อให้การเปลี่ยนชื่อไปอัปเดตสคริปต์เดิมแทนที่จะสร้างสคริปต์ใหม่ซ้ำ ของคุณจะเป็น script.avr_maestro_ ตามด้วยอักขระ 12 ตัวของคุณเอง แล้วจึงตามด้วยชื่อตัวควบคุม เปิด Developer Tools แล้วไปที่ States ใน Home Assistant และกรองด้วย avr_maestro เพื่อดูรายการของคุณเอง</div></details>
+    <details><summary>Entity ID ของฉันจะตรงกับในคู่มือนี้ไหม</summary><div class="body">ส่วนรูปแบบจะเหมือนเดิม แต่ส่วนกลางจะต่างกัน แอป AVR Maestro ตั้งชื่อสคริปต์ตามรุ่นของเครื่องรับ ดังนั้นการเปลี่ยนชื่อจะอัปเดตสคริปต์เดิมแทนที่จะสร้างสคริปต์ซ้ำ ของคุณจะอ่านว่า script.avrm_ ตามด้วยรุ่นของคุณเป็นตัวพิมพ์เล็ก (Cinema 30 คือ cinema30) แล้วตามด้วยชื่อตัวควบคุม เปิด Developer Tools แล้วไปที่ States ใน Home Assistant และกรองด้วย avrm_ เพื่อดูรายการของคุณเอง</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">หากใช้งานไม่ได้</p><ul><li>ไม่มีเสียง? เริ่มจาก <a href="/th/guide/no-sound/">ไม่มีเสียง</a></li><li>เชื่อมต่อไม่ได้? ลองทำตาม <a href="/th/guide/getting-started/">เริ่มต้นใช้งาน</a> อีกครั้ง</li><li>ยังแก้ไม่ได้? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">รายงานปัญหา</a> และแจ้งว่าคุณใช้เครื่องรับรุ่นใด</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">เนื้อหาเพิ่มเติมของคู่มือ</div>
-      <h2>คู่มือ AVR Maestro เรื่องอื่น ๆ</h2>
+      <h2 id="other-avr-maestro-guides">คู่มือ AVR Maestro เรื่องอื่น ๆ</h2>
     </div>
     <p class="lead"><a href="/th/guide/getting-started/">เริ่มต้นใช้งาน</a> &middot; <a href="/th/guide/receivers/">จัดการเครื่องรับ</a> &middot; <a href="/th/guide/navigation/">การนำทางในแอป</a> &middot; <a href="/th/guide/search/">ค้นหา</a> &middot; <a href="/th/guide/home/">หน้าจอหลัก</a> &middot; <a href="/th/guide/volume/">การควบคุมระดับเสียง</a> &middot; <a href="/th/guide/remote/">รีโมท</a> &middot; <a href="/th/guide/multi-zone/">โซน</a> &middot; <a href="/th/guide/now-playing/">กำลังเล่นและ</a> &middot; <a href="/th/guide/radio/">วิทยุ (FM/AM)</a> &middot; <a href="/th/guide/scenes/">ฉาก</a> &middot; <a href="/th/guide/sound/">เสียง</a> &middot; <a href="/th/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/th/guide/speakers/">ลำโพง</a> &middot; <a href="/th/guide/locked-controls/">เหตุใดตัวควบคุมจึงถูกล็อก</a> &middot; <a href="/th/guide/settings/">การตั้งค่า</a> &middot; <a href="/th/guide/widgets/">วิดเจ็ต</a> &middot; <a href="/th/guide/custom-icons/">ไอคอนกำหนดเอง</a> &middot; <a href="/th/guide/on-screen-display/">การแสดงผลบนหน้าจอ</a> &middot; <a href="/th/guide/languages/">ภาษา</a> &middot; <a href="/th/guide/assistant/">ผู้ช่วย</a> &middot; <a href="/th/guide/home-automation/">ระบบบ้านอัตโนมัติ</a> &middot; <a href="/th/guide/backup/">สำรองและกู้คืนข้อมูล</a> &middot; <a href="/th/guide/glossary/">อภิธานศัพท์</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">อัปเดตล่าสุด <time datetime="2026-10-01">1 ตุลาคม 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">นโยบายความเป็นส่วนตัว</a>
       <a href="https://www.miyarahub.com/terms.html">ข้อกำหนดการใช้งาน</a>
     </div>
-    <p class="legal">AVR Maestro เป็นแอปอิสระโดย MiyaraHub Technologies LLC และไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Denon, Marantz, Sound United, Masimo Corporation หรือบริษัทอื่นใดที่ระบุในหน้านี้ Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey และ Nvidia Shield เป็นเครื่องหมายการค้าหรือโปรเจกต์ของเจ้าของที่เกี่ยวข้อง ใช้ในที่นี้เพื่อระบุผลิตภัณฑ์เท่านั้น</p>
+    <p class="legal">AVR Maestro เป็นแอปอิสระของ MiyaraHub Technologies LLC และไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Denon, Marantz, Sound United (บริษัทในเครือ HARMAN), Samsung Electronics หรือบริษัทอื่นใดที่ระบุไว้ในหน้านี้ Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey และ Nvidia Shield เป็นเครื่องหมายการค้าหรือโครงการของเจ้าของที่เกี่ยวข้อง ใช้ในที่นี้เพื่อระบุตัวตนเท่านั้น</p>
   </div>
 </footer>
 

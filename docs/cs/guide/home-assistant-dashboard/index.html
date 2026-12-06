@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "cs"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Budou moje ID entit odpovídat těm v tomto návodu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vzor ano, prostřední část ne. AVR Maestro pojmenovává své skripty podle MAC adresy přijímače, takže přejmenování aktualizuje stejný skript, místo aby vznikla jeho kopie. U vás to bude script.avr_maestro_, pak vašich dvanáct znaků a nakonec název ovládacího prvku. V Home Assistantu otevřete Nástroje pro vývojáře, pak Stavy, a vyfiltrujte avr_maestro, abyste viděli svůj vlastní seznam."
+        "text": "Vzor ano, střed ne. AVR Maestro pojmenovává své skripty podle modelu vašeho přijímače, takže přejmenování aktualizuje stejný skript, místo aby vznikl další. Váš bude vypadat takto: script.avrm_, pak váš model malými písmeny (Cinema 30 je cinema30), pak název ovládacího prvku. V Home Assistant otevřete Developer Tools, pak States, a filtrujte podle avrm_, abyste viděli svůj vlastní seznam."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Na této stránce"><p class="otp-title">Na této stránce</p><ol><li><a href="#before-you-start">Než začnete</a></li><li><a href="#install-four-cards-from-hacs">Nainstalujte čtyři karty z HACS</a></li><li><a href="#find-your-two-entity-ids">Najděte svá dvě ID entit</a></li><li><a href="#create-the-view">Vytvořte zobrazení</a></li><li><a href="#add-a-control">Přidejte ovládací prvek</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Ať se rozsvítí, když je právě aktivní</a></li><li><a href="#give-each-section-a-live-header">Dejte každé sekci živé záhlaví</a></li><li><a href="#show-volume-in-db">Zobrazte hlasitost v dB</a></li><li><a href="#add-your-scenes">Přidejte své Scény</a></li><li><a href="#add-history">Přidejte historii</a></li><li><a href="#or-take-the-whole-thing">Nebo si vezměte všechno</a></li><li><a href="#if-a-tile-never-lights-up">Pokud se dlaždice nikdy nerozsvítí</a></li><li><a href="#other-things-worth-knowing">Další věci, které stojí za to vědět</a></li><li><a href="#the-dashboard-answered">K dashboardu odpovědi</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Než začnete</h2>
+      <h2 id="before-you-start">Než začnete</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro je propojen s Home Assistant a synchronizace proběhla.</b> <a href="/cs/guide/home-automation/">Průvodce nastavením</a> to popisuje. Než na svých ovládacích prvcích začnete cokoli stavět, měli byste je v Home Assistant vidět.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 1</div>
-      <h2>Nainstalujte čtyři karty z HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Nainstalujte čtyři karty z HACS</h2>
     </div>
     <p class="lead">Všechny čtyři jsou ve výchozím obchodě HACS. V Home Assistantu: <b>HACS &rsaquo; Frontend &rsaquo; Prozkoumat &amp; stáhnout repozitáře</b>, vyhledejte název, klikněte na Stáhnout a poté znovu načtěte prohlížeč.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 2</div>
-      <h2>Najděte svá dvě ID entit</h2>
+      <h2 id="find-your-two-entity-ids">Najděte svá dvě ID entit</h2>
     </div>
     <p class="lead">Každý úryvek na této stránce používá dva zástupné symboly. Najděte ty své jednou a zbytek je jen kopírování a vkládání.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Nastavení &rsaquo; Zařízení &amp; služby &rsaquo; váš přijímač &rsaquo; entita přehrávače médií. Něco jako <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Nástroje pro vývojáře &rsaquo; Stavy a do filtru entit zadejte <code>avr_maestro</code>. Zobrazí se celý seznam vašich ovládacích prvků.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Nástroje pro vývojáře &rsaquo; Stavy a do filtru entit zadejte <code>avrm_</code>. Zobrazí se celý seznam vašich ovládacích prvků.</li>
     </ul>
-    <p class="lead">Prostřední část každého ID skriptu je MAC adresa vašeho přijímače, dvanáct malých písmen, u všech stejná. Zkopírujte si ji jednou. Všude, kde tato stránka píše <code>MAC</code>, dosaďte své.</p>
-    <div class="note"><b>Ignorujte všechny, které obsahují <code>unavailable</code>.</b> Starší verze pojmenovávaly skripty podle názvu přijímače, nikoli podle MAC adresy. Pokud jste synchronizovali tehdy, jsou tyto starší skripty stále v seznamu a jsou mrtvé. Živé jsou ty pojmenované podle MAC.</div>
+    <p class="lead">Střed každého ID skriptu je model vašeho přijímače malými písmeny, nejvýše dvanáct znaků (Cinema 30 je <code>cinema30</code>), u všech stejný. Zkopírujte si ho jednou. Všude, kde tato stránka uvádí <code>MODEL</code>, dosaďte svůj.</p>
+    <div class="note"><b>Ignorujte všechny, které uvádějí <code>unavailable</code>.</b> Starší verze pojmenovávaly skripty <code>avr_maestro_</code> následované názvem přijímače nebo MAC adresou. Pokud jste tehdy synchronizovali, mohou být tyto starší stále uvedeny. Aktuální začínají na <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 3</div>
-      <h2>Vytvořte zobrazení</h2>
+      <h2 id="create-the-view">Vytvořte zobrazení</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Nastavení &rsaquo; Dashboardy &rsaquo; Přidat dashboard &rsaquo; Nový dashboard od nuly. Pojmenujte ho, jak chcete.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 4</div>
-      <h2>Přidejte ovládací prvek</h2>
+      <h2 id="add-a-control">Přidejte ovládací prvek</h2>
     </div>
     <p class="lead">Začněte tím nejjednodušším, co na ploše je, abyste věděli, že jsou vaše ID entit správně, dřív než začnete stavět něco složitého. Přidejte sekci, přidejte kartu, Upravit v YAML, vložte:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Běžný Home Assistant. HACS není potřeba.</p>
     <p class="lead">Klepněte na něj. Pokud se přijímač změní, vaše ID jsou správná a vše níže bude fungovat. Pokud se nic nestane, vraťte se ke kroku 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 5</div>
-      <h2>Ať se rozsvítí, když je právě aktivní</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Ať se rozsvítí, když je právě aktivní</h2>
     </div>
     <p class="lead">Tohle je vzor, který stojí za to se naučit, a každá dlaždice zdroje a surroundu na ploše je jeho kopií. Karta odešle skript a barvu si bere z entity přijímače, takže vstup, na kterém skutečně jste, svítí a ostatní ne.</p>
     <figure><img alt="Mřížka zdrojů, kde Nvidia Shield svítí oranžově a ostatních dvanáct vstupů je tmavých" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Jedna rozsvícená dlaždice, dvanáct tmavých</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 6</div>
-      <h2>Dejte každé sekci živé záhlaví</h2>
+      <h2 id="give-each-section-a-live-header">Dejte každé sekci živé záhlaví</h2>
     </div>
     <p class="lead">Obyčejný nadpis je mrtvé místo. Dejte pod něj živou hodnotu a z „Zdroje“ se stane „Zdroje / Právě na Nvidia Shield“.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 7</div>
-      <h2>Zobrazte hlasitost v dB</h2>
+      <h2 id="show-volume-in-db">Zobrazte hlasitost v dB</h2>
     </div>
     <p class="lead">Home Assistant hlásí hlasitost jako zlomek. Nikdo nenastavuje přijímač na „0,67“. Jeden řádek matematiky to spraví a celá sekce začne vypadat jako přijímač.</p>
     <figure><img alt="Sekce hlasitosti: posuvník, nahoru, dolů, ztlumení a čtyři předvolby v dB" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Noc, Dialog, Film a Hlasitě, každá popsaná hodnotou dB, kterou nastavuje</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 8</div>
-      <h2>Přidejte své Scény</h2>
+      <h2 id="add-your-scenes">Přidejte své Scény</h2>
     </div>
     <p class="lead">Název čtěte ze skriptu, místo abyste ho psali ručně, a přejmenování Scény v AVR Maestro přejmenuje dlaždici bez jakékoli úpravy dashboardu.</p>
     <figure><img alt="Čtyři dlaždice scén, každá s výčtem nastavení, která scéna obnoví" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Každá dlaždice říká, co její scéna skutečně obnoví</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Dvě volání replace() ořezávají z popisného názvu předponu a název přijímače.</p>
     <p class="lead">Druhý řádek stojí za tu minutu navíc. Zeď efektně pojmenovaných tlačítek vám ve 11 večer nic neřekne; řádek s popisem, co každé obnoví, vám řekne, které zmáčknout.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 9</div>
-      <h2>Přidejte historii</h2>
+      <h2 id="add-history">Přidejte historii</h2>
     </div>
     <p class="lead">Entitu přehrávače médií přijímače zaznamenává Home Assistant jako každou jinou, takže historii poslechu máte zadarmo. Všechno níže pochází z té jediné entity: žádné další senzory, žádní pomocníci, nic, co by bylo třeba předem nastavovat.</p>
     <figure><img alt="Pět grafů historie: napájení a aktivita, hlavní hlasitost v dB, hlasitost podle dne, používaný zdroj a surroundový režim" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Pět grafů, jedna entita, sedm dní</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Krok 10</div>
-      <h2>Nebo si vezměte všechno</h2>
+      <h2 id="or-take-the-whole-thing">Nebo si vezměte všechno</h2>
     </div>
     <p class="lead">Kompletní zobrazení, každá sekce a každá karta, se zástupnými symboly místo ID entit.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Stáhněte si YAML zobrazení</a>.</li>
-      <li><b>2.</b> Otevřete ho v libovolném textovém editoru a nahraďte dva řetězce všude, kde se objevují: <code>YOUR_RECEIVER</code> názvem entity vašeho přehrávače médií a <code>YOURMAC</code> dvanácti znaky vašeho přijímače z kroku 2.</li>
+      <li><b>2.</b> Otevřete ho v libovolném textovém editoru a všude, kde se objeví, nahraďte dva řetězce: <code>YOUR_RECEIVER</code> názvem entity vašeho přehrávače médií a <code>YOURMODEL</code> modelem vašeho přijímače z kroku 2.</li>
       <li><b>3.</b> V Home Assistantu otevřete svůj dashboard, ikonu tužky, nabídku se třemi tečkami, <b>Editor surové konfigurace</b> a vložte to jako zobrazení.</li>
     </ol>
     <div class="note"><b>ID vašich Scén nebudou odpovídat.</b> Skripty scén se jmenují podle doby, kdy byla Scéna vytvořena, takže čtyři ve vašem souboru ve vašem systému neexistují: tyto karty se zobrazí a nic nedělají. Nahraďte jejich ID entit vlastními z kroku 2 nebo sekci Scén smažte a znovu ji postavte podle kroku 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Pokud se dlaždice nikdy nerozsvítí</h2>
+      <h2 id="if-a-tile-never-lights-up">Pokud se dlaždice nikdy nerozsvítí</h2>
     </div>
     <p class="lead">Než usoudíte, že jste to postavili špatně: některé se rozsvítit nemohou a stojí za to vědět které.</p>
     <p class="lead">Dlaždice může zobrazit svůj stav, jen když ho Home Assistant dokáže přečíst, a váš přijímač čte ze dvou míst. Integrace Denon AVR publikuje základní údaje na entitě přehrávače médií. AVR Maestro publikuje zbytek: vytvoří senzor <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, a zapisuje na něj jako atributy hodnoty, které už má.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Další věci, které stojí za to vědět</h2>
+      <h2 id="other-things-worth-knowing">Další věci, které stojí za to vědět</h2>
     </div>
     <ul class="plain">
       <li><b>Dlaždice vycházejí o třetinu užší, než čekáte.</b> V sekci přes 3 sloupce má vnitřní mřížka <b>36</b> sloupců, ne 12. Pro čtyři dlaždice vedle sebe nastavte <code>grid_options: {columns: 9}</code>. Pro šest vedle sebe 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Časté dotazy</div>
-      <h2>K dashboardu odpovědi</h2>
+      <h2 id="the-dashboard-answered">K dashboardu odpovědi</h2>
     </div>
     <details open><summary>Potřebuji k tomu vlastní karty z HACS?</summary><div class="body">K tomu, aby to fungovalo, ne. Každý ovládací prvek na této stránce běží z obyčejné tlačítkové karty Home Assistant. Mushroom, button-card, card-mod a apexcharts-card jsou to, co dává dashboardu vzhled ze snímků obrazovky, a každá sekce níže říká, kterou z nich používá a o co bez ní přijdete.</div></details>
     <details><summary>Proč se některá tlačítka rozsvěcují a jiná ne?</summary><div class="body">Tlačítko se rozsvítí, když Home Assistant dokáže z vašeho přijímače přečíst odpovídající stav. Zdroj, surroundový režim, hlasitost a ztlumení přicházejí z entity přehrávače médií přijímače, takže se zvýrazní. Křivku Audyssey, slot Dirac, stmívač, režim Eco a předvolbu reproduktorů integrace Denon nepublikuje, takže Home Assistant nemá jak zjistit, které je aktivní, a tlačítka zůstanou nerozsvícená, dokud na některé neklepnete.</div></details>
     <details><summary>Mohu zobrazit skutečnou hlasitost v dB místo procent?</summary><div class="body">Ano. Home Assistant publikuje volume_level jako hlavní hlasitost přijímače vydělenou 100 a u přijímačů Denon a Marantz je MV 80 referenční hodnotou 0 dB. Takže dB se rovná volume_level krát 100 minus 80. Hodnota volume_level 0,67 odpovídá hlavní hlasitosti 67, tedy -13,0 dB.</div></details>
-    <details><summary>Budou moje ID entit odpovídat těm v tomto návodu?</summary><div class="body">Vzor ano, prostřední část ne. AVR Maestro pojmenovává své skripty podle MAC adresy přijímače, takže přejmenování aktualizuje stejný skript, místo aby vznikla jeho kopie. U vás to bude script.avr_maestro_, pak vašich dvanáct znaků a nakonec název ovládacího prvku. V Home Assistantu otevřete Nástroje pro vývojáře, pak Stavy, a vyfiltrujte avr_maestro, abyste viděli svůj vlastní seznam.</div></details>
+    <details><summary>Budou moje ID entit odpovídat těm v tomto návodu?</summary><div class="body">Vzor ano, střed ne. AVR Maestro pojmenovává své skripty podle modelu vašeho přijímače, takže přejmenování aktualizuje stejný skript, místo aby vznikl další. Váš bude vypadat takto: script.avrm_, pak váš model malými písmeny (Cinema 30 je cinema30), pak název ovládacího prvku. V Home Assistant otevřete Developer Tools, pak States, a filtrujte podle avrm_, abyste viděli svůj vlastní seznam.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Když to nefunguje</p><ul><li>Bez zvuku? Začněte sekcí <a href="/cs/guide/no-sound/">Bez zvuku</a>.</li><li>Nelze se připojit? Projděte si znovu <a href="/cs/guide/getting-started/">Začínáme</a>.</li><li>Pořád to nejde? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Nahlaste problém</a> a uveďte, jaký máte přijímač.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Další z průvodce</div>
-      <h2>Další průvodce aplikací AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Další průvodce aplikací AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/cs/guide/getting-started/">Začínáme</a> &middot; <a href="/cs/guide/receivers/">Správa přijímačů</a> &middot; <a href="/cs/guide/navigation/">Navigace v aplikaci</a> &middot; <a href="/cs/guide/search/">Hledání</a> &middot; <a href="/cs/guide/home/">Domovská obrazovka</a> &middot; <a href="/cs/guide/volume/">Ovládání hlasitosti</a> &middot; <a href="/cs/guide/remote/">Dálkový ovladač</a> &middot; <a href="/cs/guide/multi-zone/">Zóny</a> &middot; <a href="/cs/guide/now-playing/">Právě hraje</a> &middot; <a href="/cs/guide/radio/">Rádio (FM/AM)</a> &middot; <a href="/cs/guide/scenes/">Scény</a> &middot; <a href="/cs/guide/sound/">Zvuk</a> &middot; <a href="/cs/guide/graphic-eq/">Grafický ekvalizér</a> &middot; <a href="/cs/guide/speakers/">Reproduktory</a> &middot; <a href="/cs/guide/locked-controls/">Proč je ovládací prvek uzamčen</a> &middot; <a href="/cs/guide/settings/">Nastavení</a> &middot; <a href="/cs/guide/widgets/">Widgety</a> &middot; <a href="/cs/guide/custom-icons/">Vlastní ikony</a> &middot; <a href="/cs/guide/on-screen-display/">Zobrazení na obrazovce</a> &middot; <a href="/cs/guide/languages/">Jazyky</a> &middot; <a href="/cs/guide/assistant/">Asistent</a> &middot; <a href="/cs/guide/home-automation/">Domácí automatizace</a> &middot; <a href="/cs/guide/backup/">Záloha a obnova</a> &middot; <a href="/cs/guide/glossary/">Slovníček</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Poslední aktualizace <time datetime="2026-10-01">1. října 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Zásady ochrany osobních údajů</a>
       <a href="https://www.miyarahub.com/terms.html">Podmínky použití</a>
     </div>
-    <p class="legal">AVR Maestro je nezávislá aplikace společnosti MiyaraHub Technologies LLC a není spojena se společnostmi Denon, Marantz, Sound United, Masimo Corporation ani žádnou jinou společností uvedenou na této stránce, ani jimi není schválena. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey a Nvidia Shield jsou ochranné známky nebo projekty svých příslušných vlastníků, zde použité pouze pro identifikaci.</p>
+    <p class="legal">AVR Maestro je nezávislá aplikace od společnosti MiyaraHub Technologies LLC a není přidružena k firmám Denon, Marantz, Sound United (společnost HARMAN) a Samsung Electronics ani k žádné jiné firmě uvedené na této stránce a tyto firmy ji neschvalují. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey a Nvidia Shield jsou ochranné známky nebo projekty svých příslušných vlastníků a jsou zde uvedeny pouze pro identifikaci.</p>
   </div>
 </footer>
 

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "ko"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "제 엔티티 ID가 이 가이드에 나온 것과 같을까요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "형식은 같지만 중간 부분은 다릅니다. AVR Maestro는 이름을 바꿔도 스크립트가 새로 갈라지지 않고 같은 스크립트가 업데이트되도록 리시버의 MAC 주소를 따라 스크립트 이름을 짓습니다. 내 스크립트는 script.avr_maestro_ 뒤에 내 리시버만의 12자, 그다음 제어 항목 이름이 이어지는 형태입니다. Home Assistant에서 개발자 도구, 상태 순으로 열고 avr_maestro로 필터링하면 내 목록을 볼 수 있습니다."
+        "text": "앞부분은 같고 중간 부분은 다릅니다. AVR Maestro는 스크립트 이름을 리시버의 모델명으로 짓기 때문에, 이름을 바꿔도 스크립트가 새로 만들어지지 않고 기존 스크립트가 갱신됩니다. 사용자의 스크립트는 script.avrm_ 다음에 소문자 모델명(Cinema 30은 cinema30), 그다음 제어 이름 순으로 표시됩니다. Home Assistant에서 개발자 도구, 상태를 차례로 열고 avrm_로 필터링하면 사용자의 목록을 볼 수 있습니다."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="이 페이지의 내용"><p class="otp-title">이 페이지의 내용</p><ol><li><a href="#before-you-start">시작하기 전에</a></li><li><a href="#install-four-cards-from-hacs">HACS에서 카드 네 개 설치하기</a></li><li><a href="#find-your-two-entity-ids">엔티티 ID 두 개 찾기</a></li><li><a href="#create-the-view">뷰 만들기</a></li><li><a href="#add-a-control">제어 항목 하나 추가하기</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">현재 선택된 항목에 불이 들어오게 하기</a></li><li><a href="#give-each-section-a-live-header">각 섹션에 실시간 헤더 달기</a></li><li><a href="#show-volume-in-db">볼륨을 dB로 표시하기</a></li><li><a href="#add-your-scenes">장면 추가하기</a></li><li><a href="#add-history">기록 추가하기</a></li><li><a href="#or-take-the-whole-thing">또는 통째로 가져가기</a></li><li><a href="#if-a-tile-never-lights-up">타일에 불이 들어오지 않는다면</a></li><li><a href="#other-things-worth-knowing">그 밖에 알아 둘 것</a></li><li><a href="#the-dashboard-answered">대시보드 궁금증 풀이</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>시작하기 전에</h2>
+      <h2 id="before-you-start">시작하기 전에</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro가 Home Assistant에 연결되어 동기화되었습니다.</b> 이 과정은 <a href="/ko/guide/home-automation/">설정 가이드</a>에서 안내합니다. 그 위에 무언가를 구축하기 전에 Home Assistant에서 컨트롤이 보이는지 확인하세요.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">1단계</div>
-      <h2>HACS에서 카드 네 개 설치하기</h2>
+      <h2 id="install-four-cards-from-hacs">HACS에서 카드 네 개 설치하기</h2>
     </div>
     <p class="lead">네 개 모두 기본 HACS 스토어에 있습니다. Home Assistant에서 <b>HACS &rsaquo; 프런트엔드 &rsaquo; 탐색 &amp; 저장소 다운로드</b>로 이동해 이름을 검색하고 다운로드한 다음 브라우저를 새로 고치세요.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">2단계</div>
-      <h2>엔티티 ID 두 개 찾기</h2>
+      <h2 id="find-your-two-entity-ids">엔티티 ID 두 개 찾기</h2>
     </div>
     <p class="lead">이 페이지의 모든 코드 조각에는 자리 표시자 두 개가 쓰입니다. 내 값을 한 번만 찾아 두면 나머지는 복사해서 붙여 넣기만 하면 됩니다.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; 설정 &rsaquo; 기기 &amp; 서비스 &rsaquo; 내 리시버 &rsaquo; 미디어 플레이어 엔티티. 예를 들면 <code>media_player.marantz_cinema_30</code> 같은 형태입니다.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; 개발자 도구 &rsaquo; 상태에서 엔티티 필터에 <code>avr_maestro</code>를 입력하세요. 전체 컨트롤 목록이 나타납니다.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; 개발자 도구 &rsaquo; 상태에서 엔티티 필터에 <code>avrm_</code>를 입력하세요. 전체 컨트롤 목록이 나타납니다.</li>
     </ul>
-    <p class="lead">모든 스크립트 ID의 가운데 부분은 리시버의 MAC 주소로, 영문 소문자 12자이며 모든 스크립트에서 같습니다. 한 번만 복사해 두세요. 이 페이지에서 <code>MAC</code>이라고 쓰인 모든 곳에 내 값을 넣으면 됩니다.</p>
-    <div class="note"><b><code>unavailable</code>가 들어간 항목은 무시하세요.</b> 예전 빌드는 MAC 주소 대신 리시버 이름을 따라 스크립트 이름을 지었습니다. 그 시절에 동기화했다면 예전 항목이 아직 목록에 남아 있지만 작동하지 않습니다. 실제로 쓰이는 것은 MAC 주소로 이름 지어진 항목입니다.</div>
+    <p class="lead">모든 스크립트 ID의 중간 부분은 소문자로 쓴 리시버의 모델명이며 최대 열두 글자입니다(Cinema 30은 <code>cinema30</code>). 모든 스크립트에서 같습니다. 한 번만 복사해 두세요. 이 페이지에 <code>MODEL</code>라고 적힌 모든 곳에 사용자의 값을 넣으면 됩니다.</p>
+    <div class="note"><b><code>unavailable</code>가 들어 있는 항목은 무시하세요.</b> 이전 빌드에서는 스크립트 이름을 <code>avr_maestro_</code> 다음에 리시버의 이름이나 MAC을 붙여 지었습니다. 그때 동기화했다면 이전 항목이 아직 목록에 남아 있을 수 있습니다. 현재 사용 중인 항목은 <code>avrm_</code>로 시작합니다.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">3단계</div>
-      <h2>뷰 만들기</h2>
+      <h2 id="create-the-view">뷰 만들기</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> 설정 &rsaquo; 대시보드 &rsaquo; 대시보드 추가 &rsaquo; 새 대시보드(처음부터 만들기). 이름은 원하는 대로 지으세요.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">4단계</div>
-      <h2>제어 항목 하나 추가하기</h2>
+      <h2 id="add-a-control">제어 항목 하나 추가하기</h2>
     </div>
     <p class="lead">복잡한 것을 만들기 전에 엔티티 ID가 맞는지 확인할 수 있도록 가장 단순한 것부터 시작합니다. 섹션을 추가하고 카드를 추가한 다음 YAML로 편집을 선택해 붙여 넣으세요.</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">기본 Home Assistant 기능입니다. HACS는 필요하지 않습니다.</p>
     <p class="lead">눌러 보세요. 리시버가 반응하면 ID가 맞는 것이고 아래 내용도 모두 작동합니다. 아무 일도 없다면 2단계로 돌아가세요.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">5단계</div>
-      <h2>현재 선택된 항목에 불이 들어오게 하기</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">현재 선택된 항목에 불이 들어오게 하기</h2>
     </div>
     <p class="lead">꼭 익혀 둘 만한 패턴이며, 보드 위의 모든 소스 타일과 서라운드 타일은 이 패턴의 복사본입니다. 카드는 스크립트를 보내고 리시버 엔티티의 값에 따라 스스로 색을 바꾸므로, 지금 선택된 입력에만 불이 들어오고 나머지는 꺼져 있습니다.</p>
     <figure><img alt="Nvidia Shield가 주황색으로 켜져 있고 나머지 입력 열두 개는 꺼져 있는 소스 그리드" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>켜진 타일 하나, 꺼진 타일 열두 개</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">6단계</div>
-      <h2>각 섹션에 실시간 헤더 달기</h2>
+      <h2 id="give-each-section-a-live-header">각 섹션에 실시간 헤더 달기</h2>
     </div>
     <p class="lead">평범한 제목은 낭비되는 공간입니다. 그 아래에 실시간 값을 넣으면 "소스"가 "소스 / 현재 Nvidia Shield"로 바뀝니다.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">7단계</div>
-      <h2>볼륨을 dB로 표시하기</h2>
+      <h2 id="show-volume-in-db">볼륨을 dB로 표시하기</h2>
     </div>
     <p class="lead">Home Assistant는 볼륨을 분수로 보고합니다. 리시버를 "0.67"로 맞추는 사람은 없습니다. 계산식 한 줄이면 해결되고, 섹션 전체가 리시버처럼 읽히기 시작합니다.</p>
     <figure><img alt="볼륨 섹션: 슬라이더, 올리기, 내리기, 음소거, 그리고 dB 프리셋 네 개" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>나이트, 다이얼로그, 무비, 라우드. 각각 설정되는 dB가 표시됩니다</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">8단계</div>
-      <h2>장면 추가하기</h2>
+      <h2 id="add-your-scenes">장면 추가하기</h2>
     </div>
     <p class="lead">이름을 직접 입력하지 말고 스크립트에서 읽어 오세요. 그러면 AVR Maestro에서 장면 이름을 바꿀 때 대시보드를 수정하지 않아도 타일 이름이 따라 바뀝니다.</p>
     <figure><img alt="장면 타일 네 개. 각각 해당 장면이 복원하는 설정을 나열합니다" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>각 타일에 그 장면이 실제로 무엇을 복원하는지 표시됩니다</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">replace() 호출 두 개는 표시 이름에서 접두사와 리시버 이름을 잘라 냅니다.</p>
     <p class="lead">두 번째 줄은 1분을 더 들일 가치가 있습니다. 거창한 이름의 버튼이 줄지어 있어도 밤 11시에는 아무 정보도 주지 못하지만, 각 버튼이 무엇을 복원하는지 적힌 한 줄이 있으면 무엇을 눌러야 할지 알 수 있습니다.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">9단계</div>
-      <h2>기록 추가하기</h2>
+      <h2 id="add-history">기록 추가하기</h2>
     </div>
     <p class="lead">리시버의 미디어 플레이어 엔티티는 다른 엔티티와 마찬가지로 Home Assistant에 기록되므로 청취 기록을 공짜로 얻을 수 있습니다. 아래 내용은 모두 이 엔티티 하나에서 나옵니다. 추가 센서도, 헬퍼도, 미리 설정할 것도 없습니다.</p>
     <figure><img alt="기록 그래프 다섯 개: 전원 및 활동, dB 단위 마스터 볼륨, 일별 볼륨, 사용한 소스, 서라운드 모드" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>그래프 다섯 개, 엔티티 하나, 7일</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">10단계</div>
-      <h2>또는 통째로 가져가기</h2>
+      <h2 id="or-take-the-whole-thing">또는 통째로 가져가기</h2>
     </div>
     <p class="lead">모든 섹션과 모든 카드를 담은 완성된 뷰입니다. 엔티티 ID 자리에는 자리 표시자가 들어 있습니다.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>뷰 YAML 다운로드</a></li>
-      <li><b>2.</b> 아무 텍스트 편집기에서 열어 나타나는 모든 곳의 문자열 두 개를 바꾸세요. <code>YOUR_RECEIVER</code>은 내 미디어 플레이어 엔티티 이름으로, <code>YOURMAC</code>은 2단계에서 확인한 내 리시버의 12자로 바꿉니다.</li>
+      <li><b>2.</b> 아무 텍스트 편집기로 열어 두 문자열을 나타나는 모든 곳에서 바꾸세요. <code>YOUR_RECEIVER</code>는 미디어 플레이어 엔티티의 이름으로, <code>YOURMODEL</code>은 2단계에서 확인한 리시버의 모델명으로 바꿉니다.</li>
       <li><b>3.</b> Home Assistant에서 대시보드를 열고 연필 아이콘, 점 세 개 메뉴, <b>원시 구성 편집기</b> 순으로 이동해 뷰로 붙여 넣으세요.</li>
     </ol>
     <div class="note"><b>장면 ID는 일치하지 않습니다.</b> 장면 스크립트는 장면이 만들어진 시점을 따라 이름이 지어지므로, 파일 속 네 개는 내 시스템에 존재하지 않습니다. 해당 카드는 표시되지만 아무 동작도 하지 않습니다. 2단계에서 확인한 내 엔티티 ID로 바꾸거나, 장면 섹션을 삭제하고 8단계로 다시 만드세요.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>타일에 불이 들어오지 않는다면</h2>
+      <h2 id="if-a-tile-never-lights-up">타일에 불이 들어오지 않는다면</h2>
     </div>
     <p class="lead">잘못 만들었다고 생각하기 전에 확인하세요. 일부는 원래 불이 들어올 수 없으며, 어떤 것이 그런지 알아 둘 가치가 있습니다.</p>
     <p class="lead">타일은 Home Assistant가 상태를 읽을 수 있어야만 그 상태를 표시할 수 있으며, Home Assistant는 두 곳에서 리시버를 읽습니다. Denon AVR 통합은 미디어 플레이어 엔티티에 기본 항목을 공개합니다. 나머지는 AVR Maestro가 공개합니다. <b>Status Bridge</b> 센서 <code>sensor.avr_maestro_your_receiver</code>를 만들고, 앱이 이미 가지고 있는 값을 속성으로 기록합니다.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>그 밖에 알아 둘 것</h2>
+      <h2 id="other-things-worth-knowing">그 밖에 알아 둘 것</h2>
     </div>
     <ul class="plain">
       <li><b>타일이 기대한 폭의 3분의 1로 나옵니다.</b> 3열에 걸친 섹션에서는 내부 그리드가 12열이 아니라 <b>36</b>열입니다. 네 개를 가로로 배치하려면 <code>grid_options: {columns: 9}</code>으로 설정하세요. 여섯 개라면 6입니다.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">자주 묻는 질문</div>
-      <h2>대시보드 궁금증 풀이</h2>
+      <h2 id="the-dashboard-answered">대시보드 궁금증 풀이</h2>
     </div>
     <details open><summary>이걸 만들려면 HACS의 사용자 지정 카드가 필요한가요?</summary><div class="body">작동시키는 데는 필요 없습니다. 이 페이지의 모든 컨트롤은 기본 Home Assistant 버튼 카드만으로 동작합니다. 스크린샷과 같은 모양을 만들어 주는 것은 Mushroom, button-card, card-mod, apexcharts-card이며, 아래 각 섹션에서 어떤 것을 쓰는지, 없으면 무엇을 잃는지 설명합니다.</div></details>
     <details><summary>왜 어떤 버튼은 켜지고 어떤 버튼은 켜지지 않나요?</summary><div class="body">Home Assistant가 리시버에서 해당 상태를 읽을 수 있으면 버튼에 불이 들어옵니다. 소스, 서라운드 모드, 볼륨, 음소거는 리시버 자체의 미디어 플레이어 엔티티에서 가져오므로 강조 표시됩니다. Audyssey 곡선, Dirac 슬롯, 디머, 절전 모드, 스피커 프리셋은 Denon 통합이 공개하지 않으므로 Home Assistant가 어느 것이 활성인지 알 방법이 없고, 버튼은 직접 누르기 전까지 꺼진 상태로 남습니다.</div></details>
     <details><summary>퍼센트 대신 실제 dB 볼륨을 표시할 수 있나요?</summary><div class="body">네. Home Assistant는 volume_level을 리시버의 마스터 볼륨을 100으로 나눈 값으로 공개하며, Denon과 Marantz 리시버에서는 MV 80이 0 dB 기준입니다. 따라서 dB는 volume_level에 100을 곱한 값에서 80을 뺀 값입니다. volume_level이 0.67이면 마스터 볼륨 67이고, 이는 -13.0 dB입니다.</div></details>
-    <details><summary>제 엔티티 ID가 이 가이드에 나온 것과 같을까요?</summary><div class="body">형식은 같지만 중간 부분은 다릅니다. AVR Maestro는 이름을 바꿔도 스크립트가 새로 갈라지지 않고 같은 스크립트가 업데이트되도록 리시버의 MAC 주소를 따라 스크립트 이름을 짓습니다. 내 스크립트는 script.avr_maestro_ 뒤에 내 리시버만의 12자, 그다음 제어 항목 이름이 이어지는 형태입니다. Home Assistant에서 개발자 도구, 상태 순으로 열고 avr_maestro로 필터링하면 내 목록을 볼 수 있습니다.</div></details>
+    <details><summary>제 엔티티 ID가 이 가이드에 나온 것과 같을까요?</summary><div class="body">앞부분은 같고 중간 부분은 다릅니다. AVR Maestro는 스크립트 이름을 리시버의 모델명으로 짓기 때문에, 이름을 바꿔도 스크립트가 새로 만들어지지 않고 기존 스크립트가 갱신됩니다. 사용자의 스크립트는 script.avrm_ 다음에 소문자 모델명(Cinema 30은 cinema30), 그다음 제어 이름 순으로 표시됩니다. Home Assistant에서 개발자 도구, 상태를 차례로 열고 avrm_로 필터링하면 사용자의 목록을 볼 수 있습니다.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">작동하지 않을 때</p><ul><li>소리가 나지 않나요? <a href="/ko/guide/no-sound/">소리 없음</a>부터 확인해 보세요.</li><li>연결되지 않나요? <a href="/ko/guide/getting-started/">시작하기</a>를 처음부터 다시 따라 해 보세요.</li><li>그래도 해결되지 않나요? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">문제 신고</a>를 눌러 사용 중인 리시버를 알려 주세요.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">가이드 더 보기</div>
-      <h2>다른 AVR Maestro 가이드</h2>
+      <h2 id="other-avr-maestro-guides">다른 AVR Maestro 가이드</h2>
     </div>
     <p class="lead"><a href="/ko/guide/getting-started/">시작하기</a> &middot; <a href="/ko/guide/receivers/">리시버 관리</a> &middot; <a href="/ko/guide/navigation/">앱 탐색</a> &middot; <a href="/ko/guide/search/">검색</a> &middot; <a href="/ko/guide/home/">홈 화면</a> &middot; <a href="/ko/guide/volume/">볼륨 제어</a> &middot; <a href="/ko/guide/remote/">리모컨</a> &middot; <a href="/ko/guide/multi-zone/">존</a> &middot; <a href="/ko/guide/now-playing/">재생 중</a> &middot; <a href="/ko/guide/radio/">라디오 (FM/AM)</a> &middot; <a href="/ko/guide/scenes/">장면</a> &middot; <a href="/ko/guide/sound/">사운드</a> &middot; <a href="/ko/guide/graphic-eq/">그래픽 EQ</a> &middot; <a href="/ko/guide/speakers/">스피커</a> &middot; <a href="/ko/guide/locked-controls/">컨트롤이 잠기는 이유</a> &middot; <a href="/ko/guide/settings/">설정</a> &middot; <a href="/ko/guide/widgets/">위젯</a> &middot; <a href="/ko/guide/custom-icons/">사용자 지정 아이콘</a> &middot; <a href="/ko/guide/on-screen-display/">온스크린 디스플레이</a> &middot; <a href="/ko/guide/languages/">언어</a> &middot; <a href="/ko/guide/assistant/">어시스턴트</a> &middot; <a href="/ko/guide/home-automation/">홈 오토메이션</a> &middot; <a href="/ko/guide/backup/">백업 및 복원</a> &middot; <a href="/ko/guide/glossary/">용어집</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">최종 업데이트: <time datetime="2026-10-01">2026년 10월 1일</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">개인정보 처리방침</a>
       <a href="https://www.miyarahub.com/terms.html">이용 약관</a>
     </div>
-    <p class="legal">AVR Maestro는 MiyaraHub Technologies LLC에서 만든 독립 앱이며, Denon, Marantz, Sound United, Masimo Corporation 및 이 페이지에 언급된 다른 어떤 회사와도 제휴 관계가 없고 이들의 보증을 받지 않았습니다. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey, Nvidia Shield는 각 소유자의 상표 또는 프로젝트이며 식별 목적으로만 사용되었습니다.</p>
+    <p class="legal">AVR Maestro 앱은 MiyaraHub Technologies LLC가 만든 독립 앱이며, Denon, Marantz, Sound United(HARMAN 계열사), Samsung Electronics 또는 이 페이지에 언급된 다른 어떤 회사와도 제휴 관계가 없고 승인을 받은 바도 없습니다. 다음은 각 소유자의 상표 또는 프로젝트이며 식별 목적으로만 사용되었습니다: Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey, Nvidia Shield.</p>
   </div>
 </footer>
 

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "nl"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Komen mijn entiteits-ID's overeen met die in deze handleiding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Het patroon wel, het middenstuk niet. AVR Maestro geeft zijn scripts een naam op basis van het MAC-adres van de receiver, zodat een hernoeming hetzelfde script bijwerkt in plaats van er een kopie van te maken. Bij jou staat er script.avr_maestro_, dan jouw eigen twaalf tekens en daarna de naam van de bediening. Open in Home Assistant Ontwikkelaarsgereedschap en dan Statussen, en filter op avr_maestro om je eigen lijst te zien."
+        "text": "Het patroon wel, het middelste deel niet. AVR Maestro geeft zijn scripts een naam naar het model van je receiver, zodat een hernoeming hetzelfde script bijwerkt in plaats van een nieuw te maken. Die van jou luiden script.avrm_ gevolgd door je model in kleine letters (een Cinema 30 is cinema30), en dan de naam van de bediening. Open in Home Assistant Developer Tools en dan States en filter op avrm_ om je eigen lijst te zien."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Op deze pagina"><p class="otp-title">Op deze pagina</p><ol><li><a href="#before-you-start">Voordat je begint</a></li><li><a href="#install-four-cards-from-hacs">Installeer vier kaarten vanuit HACS</a></li><li><a href="#find-your-two-entity-ids">Zoek je twee entiteits-ID's</a></li><li><a href="#create-the-view">Maak de weergave</a></li><li><a href="#add-a-control">Voeg een bediening toe</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Laat hem oplichten als hij de actieve is</a></li><li><a href="#give-each-section-a-live-header">Geef elke sectie een live kop</a></li><li><a href="#show-volume-in-db">Toon volume in dB</a></li><li><a href="#add-your-scenes">Voeg je Scènes toe</a></li><li><a href="#add-history">Voeg geschiedenis toe</a></li><li><a href="#or-take-the-whole-thing">Of neem het geheel</a></li><li><a href="#if-a-tile-never-lights-up">Als een tegel nooit oplicht</a></li><li><a href="#other-things-worth-knowing">Andere dingen die het weten waard zijn</a></li><li><a href="#the-dashboard-answered">Het dashboard, beantwoord</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Voordat je begint</h2>
+      <h2 id="before-you-start">Voordat je begint</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro is gekoppeld aan Home Assistant en heeft gesynchroniseerd.</b> <a href="/nl/guide/home-automation/">De installatiehandleiding</a> legt dat uit. Je zou je bediening in Home Assistant moeten kunnen zien voordat je er iets bovenop bouwt.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 1</div>
-      <h2>Installeer vier kaarten vanuit HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Installeer vier kaarten vanuit HACS</h2>
     </div>
     <p class="lead">Alle vier staan in de standaard HACS-winkel. In Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Verkennen &amp; repositories downloaden</b>, zoek de naam, kies Downloaden en laad daarna je browser opnieuw.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 2</div>
-      <h2>Zoek je twee entiteits-ID's</h2>
+      <h2 id="find-your-two-entity-ids">Zoek je twee entiteits-ID's</h2>
     </div>
     <p class="lead">Elk fragment op deze pagina gebruikt twee plaatshouders. Zoek de jouwe één keer op en de rest is kopiëren en plakken.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Instellingen &rsaquo; Apparaten &amp; services &rsaquo; je receiver &rsaquo; de mediaspeler-entiteit. Zoiets als <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Ontwikkelaarstools &rsaquo; Statussen, en typ <code>avr_maestro</code> in het entiteitsfilter. Je hele bedieningslijst verschijnt.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Ontwikkelaarstools &rsaquo; Statussen, en typ <code>avrm_</code> in het entiteitsfilter. Je hele bedieningslijst verschijnt.</li>
     </ul>
-    <p class="lead">Het middenstuk van elke script-ID is het MAC-adres van je receiver, twaalf kleine letters, bij alle scripts hetzelfde. Kopieer het één keer. Overal waar deze pagina <code>MAC</code> schrijft, vul je het jouwe in.</p>
-    <div class="note"><b>Negeer alles waar <code>unavailable</code> in staat.</b> Oudere builds gaven scripts een naam naar de naam van de receiver in plaats van het MAC-adres. Als je toen hebt gesynchroniseerd, staan die oudere nog in de lijst en zijn ze dood. De werkende zijn die met het MAC-adres in de naam.</div>
+    <p class="lead">Het middelste deel van elke script-ID is het model van je receiver in kleine letters, maximaal twaalf tekens (een Cinema 30 is <code>cinema30</code>), op alle scripts hetzelfde. Kopieer het één keer. Overal waar deze pagina <code>MODEL</code> schrijft, zet je het jouwe.</p>
+    <div class="note"><b>Negeer alle scripts met <code>unavailable</code>.</b> Oudere versies gaven scripts de naam <code>avr_maestro_</code> gevolgd door de naam of het MAC-adres van de receiver. Als je toen hebt gesynchroniseerd, staan die oudere misschien nog in de lijst. De actuele beginnen met <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 3</div>
-      <h2>Maak de weergave</h2>
+      <h2 id="create-the-view">Maak de weergave</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Instellingen &rsaquo; Dashboards &rsaquo; Dashboard toevoegen &rsaquo; Nieuw dashboard vanaf nul. Noem het wat je wilt.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 4</div>
-      <h2>Voeg een bediening toe</h2>
+      <h2 id="add-a-control">Voeg een bediening toe</h2>
     </div>
     <p class="lead">Begin met het eenvoudigste ding op het bord, zodat je weet dat je entiteits-ID's kloppen voordat je iets ingewikkelds bouwt. Voeg een sectie toe, voeg een kaart toe, kies Bewerken in YAML en plak:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Standaard Home Assistant. Geen HACS nodig.</p>
     <p class="lead">Tik erop. Als de receiver reageert, kloppen je ID's en werkt alles hieronder. Gebeurt er niets, ga dan terug naar stap 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 5</div>
-      <h2>Laat hem oplichten als hij de actieve is</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Laat hem oplichten als hij de actieve is</h2>
     </div>
     <p class="lead">Dit is het patroon dat het leren waard is, en elke bron- en surroundtegel op het bord is er een kopie van. De kaart verstuurt een script en kleurt zichzelf op basis van de receiver-entiteit, zodat de ingang waarop je echt zit oplicht en de andere niet.</p>
     <figure><img alt="Het bronnenraster met Nvidia Shield oranje verlicht en de andere twaalf ingangen donker" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Eén verlichte tegel, twaalf donkere</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 6</div>
-      <h2>Geef elke sectie een live kop</h2>
+      <h2 id="give-each-section-a-live-header">Geef elke sectie een live kop</h2>
     </div>
     <p class="lead">Een kale titel is verspilde ruimte. Zet de live waarde eronder en “Bronnen” wordt “Bronnen / Nu op Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 7</div>
-      <h2>Toon volume in dB</h2>
+      <h2 id="show-volume-in-db">Toon volume in dB</h2>
     </div>
     <p class="lead">Home Assistant meldt volume als een breuk. Niemand zet een receiver op “0.67”. Eén regel rekenwerk lost het op en de hele sectie begint als een receiver te lezen.</p>
     <figure><img alt="De volumesectie: een schuif, harder, zachter, dempen en vier dB-presets" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Nacht, Dialoog, Film en Luid, elk met het aantal dB dat het instelt</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 8</div>
-      <h2>Voeg je Scènes toe</h2>
+      <h2 id="add-your-scenes">Voeg je Scènes toe</h2>
     </div>
     <p class="lead">Lees de naam uit het script in plaats van hem te typen, en als je een Scène in AVR Maestro hernoemt, krijgt de tegel meteen die naam zonder dat je het dashboard hoeft aan te passen.</p>
     <figure><img alt="Vier scènetegels, elk met de instellingen die die scène herstelt" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Elke tegel zegt wat zijn scène echt herstelt</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">De twee replace()-aanroepen halen het voorvoegsel en de naam van de receiver uit de beschrijvende naam.</p>
     <p class="lead">Een tweede regel is die extra minuut waard. Een muur van fraai benoemde knoppen zegt je niets om 11 uur in de avond; een regel die zegt wat elke knop herstelt, vertelt je welke je moet indrukken.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 9</div>
-      <h2>Voeg geschiedenis toe</h2>
+      <h2 id="add-history">Voeg geschiedenis toe</h2>
     </div>
     <p class="lead">De mediaspeler-entiteit van de receiver wordt door Home Assistant vastgelegd zoals elke andere, dus je krijgt gratis een luistergeschiedenis. Alles hieronder komt van die ene entiteit: geen extra sensoren, geen hulpmiddelen, niets om eerst te configureren.</p>
     <figure><img alt="Vijf geschiedenisgrafieken: aan/uit en activiteit, hoofdvolume in dB, volume per dag, gebruikte bron en surroundmodus" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Vijf grafieken, één entiteit, zeven dagen</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Stap 10</div>
-      <h2>Of neem het geheel</h2>
+      <h2 id="or-take-the-whole-thing">Of neem het geheel</h2>
     </div>
     <p class="lead">De complete weergave, elke sectie en elke kaart, met plaatshouders in plaats van entiteits-ID's.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Download de view-YAML</a>.</li>
-      <li><b>2.</b> Open het in een willekeurige teksteditor en vervang twee teksten, overal waar ze voorkomen: <code>YOUR_RECEIVER</code> door de naam van je mediaspeler-entiteit, en <code>YOURMAC</code> door de twaalf tekens van je receiver uit stap 2.</li>
+      <li><b>2.</b> Open het in een willekeurige teksteditor en vervang twee tekenreeksen, overal waar ze voorkomen: <code>YOUR_RECEIVER</code> door de naam van de entiteit van je mediaspeler en <code>YOURMODEL</code> door het model van je receiver uit stap 2.</li>
       <li><b>3.</b> Open in Home Assistant je dashboard, het potloodpictogram, het menu met drie puntjes, <b>Ruwe configuratie-editor</b>, en plak het als weergave.</li>
     </ol>
     <div class="note"><b>Je Scène-ID's komen niet overeen.</b> Scènescripts zijn genoemd naar het moment waarop de Scène is gemaakt, dus de vier in het bestand bestaan niet op jouw systeem: die kaarten worden getoond maar doen niets. Vervang hun entiteits-ID's door je eigen ID's uit stap 2, of verwijder de Scènesectie en bouw hem opnieuw op met stap 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Als een tegel nooit oplicht</h2>
+      <h2 id="if-a-tile-never-lights-up">Als een tegel nooit oplicht</h2>
     </div>
     <p class="lead">Voordat je denkt dat je het verkeerd hebt gebouwd: sommige kunnen niet oplichten, en het is goed om te weten welke.</p>
     <p class="lead">Een tegel kan alleen zijn status tonen als Home Assistant die kan lezen, en je receiver wordt op twee plaatsen uitgelezen. De Denon AVR-integratie publiceert de basis op de mediaspeler-entiteit. AVR Maestro publiceert de rest: het maakt een <b>Status Bridge</b>-sensor, <code>sensor.avr_maestro_your_receiver</code>, en schrijft de metingen die het al heeft als attributen daarop weg.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Andere dingen die het weten waard zijn</h2>
+      <h2 id="other-things-worth-knowing">Andere dingen die het weten waard zijn</h2>
     </div>
     <ul class="plain">
       <li><b>Tegels zijn een derde van de verwachte breedte.</b> In een sectie die 3 kolommen beslaat, heeft het interne raster <b>36</b> kolommen, niet 12. Voor vier tegels naast elkaar stel je <code>grid_options: {columns: 9}</code> in. Voor zes naast elkaar 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Veelgestelde vragen</div>
-      <h2>Het dashboard, beantwoord</h2>
+      <h2 id="the-dashboard-answered">Het dashboard, beantwoord</h2>
     </div>
     <details open><summary>Heb ik aangepaste kaarten van HACS nodig om dit te bouwen?</summary><div class="body">Niet om het werkend te krijgen. Elke bediening op deze pagina draait op een gewone Home Assistant-knopkaart. Mushroom, button-card, card-mod en apexcharts-card zorgen ervoor dat het eruitziet zoals op de schermafbeeldingen, en bij elke sectie hieronder staat welke ervan wordt gebruikt en wat je zonder mist.</div></details>
     <details><summary>Waarom lichten sommige knoppen op en andere niet?</summary><div class="body">Een knop licht op wanneer Home Assistant de bijbehorende status van je receiver kan lezen. Bron, surroundmodus, volume en demping komen terug van de eigen mediaspeler-entiteit van de receiver, dus die lichten op. Audyssey-curve, Dirac-slot, dimmer, eco-modus en speaker preset worden niet door de Denon-integratie gepubliceerd, dus Home Assistant kan niet weten welke actief is en de knoppen blijven donker tot je er een aantikt.</div></details>
     <details><summary>Kan ik het echte dB-volume tonen in plaats van een percentage?</summary><div class="body">Ja. Home Assistant publiceert volume_level als het hoofdvolume van de receiver gedeeld door 100, en op Denon- en Marantz-receivers is MV 80 de referentie van 0 dB. Dus dB is gelijk aan volume_level maal 100, min 80. Een volume_level van 0.67 is hoofdvolume 67, en dat is -13.0 dB.</div></details>
-    <details><summary>Komen mijn entiteits-ID's overeen met die in deze handleiding?</summary><div class="body">Het patroon wel, het middenstuk niet. AVR Maestro geeft zijn scripts een naam op basis van het MAC-adres van de receiver, zodat een hernoeming hetzelfde script bijwerkt in plaats van er een kopie van te maken. Bij jou staat er script.avr_maestro_, dan jouw eigen twaalf tekens en daarna de naam van de bediening. Open in Home Assistant Ontwikkelaarsgereedschap en dan Statussen, en filter op avr_maestro om je eigen lijst te zien.</div></details>
+    <details><summary>Komen mijn entiteits-ID's overeen met die in deze handleiding?</summary><div class="body">Het patroon wel, het middelste deel niet. AVR Maestro geeft zijn scripts een naam naar het model van je receiver, zodat een hernoeming hetzelfde script bijwerkt in plaats van een nieuw te maken. Die van jou luiden script.avrm_ gevolgd door je model in kleine letters (een Cinema 30 is cinema30), en dan de naam van de bediening. Open in Home Assistant Developer Tools en dan States en filter op avrm_ om je eigen lijst te zien.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Als het niet werkt</p><ul><li>Geen geluid? Begin met <a href="/nl/guide/no-sound/">Geen geluid</a>.</li><li>Kun je geen verbinding maken? Loop <a href="/nl/guide/getting-started/">Aan de slag</a> nog eens door.</li><li>Kom je er nog steeds niet uit? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Meld een probleem</a> en geef erbij aan welke receiver je hebt.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Meer uit de handleiding</div>
-      <h2>Andere AVR Maestro-handleidingen</h2>
+      <h2 id="other-avr-maestro-guides">Andere AVR Maestro-handleidingen</h2>
     </div>
     <p class="lead"><a href="/nl/guide/getting-started/">Aan de slag</a> &middot; <a href="/nl/guide/receivers/">Receivers beheren</a> &middot; <a href="/nl/guide/navigation/">Navigeren in de app</a> &middot; <a href="/nl/guide/search/">Zoeken</a> &middot; <a href="/nl/guide/home/">Startscherm</a> &middot; <a href="/nl/guide/volume/">Volumebediening</a> &middot; <a href="/nl/guide/remote/">Afstandsbediening</a> &middot; <a href="/nl/guide/multi-zone/">Zones</a> &middot; <a href="/nl/guide/now-playing/">Nu aan het spelen</a> &middot; <a href="/nl/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/nl/guide/scenes/">Scènes</a> &middot; <a href="/nl/guide/sound/">Geluid</a> &middot; <a href="/nl/guide/graphic-eq/">Grafische EQ</a> &middot; <a href="/nl/guide/speakers/">Luidsprekers</a> &middot; <a href="/nl/guide/locked-controls/">Waarom een bediening vergrendeld is</a> &middot; <a href="/nl/guide/settings/">Instellingen</a> &middot; <a href="/nl/guide/widgets/">Widgets</a> &middot; <a href="/nl/guide/custom-icons/">Aangepaste pictogrammen</a> &middot; <a href="/nl/guide/on-screen-display/">Schermweergave</a> &middot; <a href="/nl/guide/languages/">Talen</a> &middot; <a href="/nl/guide/assistant/">De assistent</a> &middot; <a href="/nl/guide/home-automation/">Domotica</a> &middot; <a href="/nl/guide/backup/">Back-up &amp; herstel</a> &middot; <a href="/nl/guide/glossary/">Woordenlijst</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Laatst bijgewerkt op <time datetime="2026-10-01">1 oktober 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Privacybeleid</a>
       <a href="https://www.miyarahub.com/terms.html">Gebruiksvoorwaarden</a>
     </div>
-    <p class="legal">AVR Maestro is een onafhankelijke app van MiyaraHub Technologies LLC en is niet gelieerd aan, noch goedgekeurd door Denon, Marantz, Sound United, Masimo Corporation of enig ander bedrijf dat op deze pagina wordt genoemd. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey en Nvidia Shield zijn handelsmerken of projecten van hun respectieve eigenaren en worden hier uitsluitend ter identificatie gebruikt.</p>
+    <p class="legal">AVR Maestro is een onafhankelijke app van MiyaraHub Technologies LLC en is niet gelieerd aan of goedgekeurd door Denon, Marantz, Sound United (een bedrijf van HARMAN), Samsung Electronics of enig ander bedrijf dat op deze pagina wordt genoemd. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey en Nvidia Shield zijn handelsmerken of projecten van hun respectieve eigenaren en worden hier uitsluitend ter identificatie gebruikt.</p>
   </div>
 </footer>
 

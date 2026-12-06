@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "fr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "J'ai créé une nouvelle scène et elle n'apparaît pas dans Home Assistant.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Vérifiez que votre téléphone est sur le même réseau Wi-Fi local que votre serveur Home Assistant, car la synchronisation en arrière-plan échoue quand le téléphone ne peut pas l'atteindre. Ouvrez les Réglages et touchez Synchroniser les scènes pour voir l'erreur réseau exacte, s'il y en a une."
+        "text": "Vérifiez que votre téléphone est sur le même réseau Wi-Fi local que votre serveur Home Assistant, car la synchronisation en arrière-plan échoue quand le téléphone ne peut pas l'atteindre. Ouvrez Réglages et touchez Synchroniser avec HA pour voir l'erreur réseau exacte, le cas échéant."
       }
     },
     {
@@ -249,10 +284,12 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Sur cette page"><p class="otp-title">Sur cette page</p><ol><li><a href="#what-the-link-card-is-telling-you">Ce que vous dit la carte de liaison</a></li><li><a href="#a-script-does-nothing-or-says-entity-not-found">Un script ne fait rien ou affiche Entity Not Found</a></li><li><a href="#a-new-scene-is-missing-in-home-assistant">Une nouvelle scène est absente de Home Assistant</a></li><li><a href="#failed-login-in-your-home-assistant-log">Failed login dans votre journal Home Assistant</a></li><li><a href="#other-things-that-go-wrong">Autres problèmes possibles</a></li><li><a href="#home-assistant-problems-answered">Problèmes de Home Assistant, réponses</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Ce que vous dit la carte de liaison</h2>
+      <h2 id="what-the-link-card-is-telling-you">Ce que vous dit la carte de liaison</h2>
       <p class="lead">La carte au-dessus du bouton Synchroniser affiche l'état de la liaison, et le bouton s'y conforme.</p>
     </div>
     <ul class="plain">
@@ -269,7 +306,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Un script ne fait rien ou affiche Entity Not Found</h2>
+      <h2 id="a-script-does-nothing-or-says-entity-not-found">Un script ne fait rien ou affiche Entity Not Found</h2>
     </div>
     <ul class="plain">
       <li>Installez l'intégration officielle <b>Denon AVR</b> dans Home Assistant, sous Settings, Devices &amp; Services.</li>
@@ -282,12 +319,12 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Une nouvelle scène est absente de Home Assistant</h2>
+      <h2 id="a-new-scene-is-missing-in-home-assistant">Une nouvelle scène est absente de Home Assistant</h2>
     </div>
     <p class="lead">Les scènes se synchronisent en arrière-plan chaque fois que vous en ajoutez, modifiez ou supprimez une, inutile donc d'appuyer sur Synchroniser à chaque fois. Si l'une manque, le téléphone n'a pas pu joindre votre serveur.</p>
     <ul class="plain">
       <li>Connectez votre téléphone au même réseau Wi-Fi local que Home Assistant.</li>
-      <li>Ouvrez les Réglages et touchez <b>Synchroniser les scènes</b>. En cas d'échec, l'erreur réseau exacte s'affiche.</li>
+      <li>Ouvrez Réglages et touchez <b>Synchroniser avec HA</b>. En cas d'échec, l'erreur réseau exacte s'affiche.</li>
     </ul>
   </div>
 </section>
@@ -295,7 +332,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Failed login dans votre journal Home Assistant</h2>
+      <h2 id="failed-login-in-your-home-assistant-log">Failed login dans votre journal Home Assistant</h2>
     </div>
     <p class="lead">Plusieurs tentatives échouées, ou un navigateur qui a coupé la connexion avant la fin de la liaison, laissent un avertissement dans Home Assistant. C'est de l'historique, pas une panne en cours, et vous pouvez l'ignorer dès que la liaison fonctionne.</p>
   </div>
@@ -304,7 +341,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Autres problèmes possibles</h2>
+      <h2 id="other-things-that-go-wrong">Autres problèmes possibles</h2>
     </div>
     <ul class="plain">
       <li>Une tuile du tableau de bord ne s'allume jamais : consultez <a href="/fr/guide/home-assistant-dashboard/">le guide du tableau de bord Home Assistant</a>.</li>
@@ -318,11 +355,11 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Questions fréquentes</div>
-      <h2>Problèmes de Home Assistant, réponses</h2>
+      <h2 id="home-assistant-problems-answered">Problèmes de Home Assistant, réponses</h2>
     </div>
     <details open><summary>Mon script s'est exécuté mais affiche Entity Not Found, ou rien ne se passe.</summary><div class="body">Vérifiez que l'intégration officielle Denon AVR est installée dans Home Assistant. Contrôlez ensuite que le Receiver Media Player Entity ID dans les réglages d'AVR Maestro correspond exactement à l'ID d'entité dans Home Assistant, par exemple media_player.living_room_receiver.</div></details>
     <details><summary>Pourquoi le journal de Home Assistant affiche-t-il Failed login ?</summary><div class="body">Si vous avez eu plusieurs tentatives échouées pendant la liaison, ou si votre navigateur a coupé la connexion avant la fin, Home Assistant enregistre un avertissement. Une fois la liaison réussie, vous pouvez ignorer sans risque cet ancien avertissement.</div></details>
-    <details><summary>J'ai créé une nouvelle scène et elle n'apparaît pas dans Home Assistant.</summary><div class="body">Vérifiez que votre téléphone est sur le même réseau Wi-Fi local que votre serveur Home Assistant, car la synchronisation en arrière-plan échoue quand le téléphone ne peut pas l'atteindre. Ouvrez les Réglages et touchez Synchroniser les scènes pour voir l'erreur réseau exacte, s'il y en a une.</div></details>
+    <details><summary>J'ai créé une nouvelle scène et elle n'apparaît pas dans Home Assistant.</summary><div class="body">Vérifiez que votre téléphone est sur le même réseau Wi-Fi local que votre serveur Home Assistant, car la synchronisation en arrière-plan échoue quand le téléphone ne peut pas l'atteindre. Ouvrez Réglages et touchez Synchroniser avec HA pour voir l'erreur réseau exacte, le cas échéant.</div></details>
     <details><summary>L'application doit-elle être ouverte pour que mes scripts s'exécutent ?</summary><div class="body">Non. Les scripts résident dans Home Assistant, ils s'exécutent donc depuis votre tableau de bord, vos automatisations ou vos assistants vocaux pendant que le téléphone reste dans votre poche. L'application ne fait que les créer et les mettre à jour quand vous modifiez une scène.</div></details>
   </div>
 </section>
@@ -331,12 +368,17 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">La suite du guide</div>
-      <h2>Autres guides AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Autres guides AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/fr/guide/getting-started/">Premiers pas</a> &middot; <a href="/fr/guide/receivers/">Gérer les récepteurs</a> &middot; <a href="/fr/guide/navigation/">Naviguer dans l'application</a> &middot; <a href="/fr/guide/search/">Recherche</a> &middot; <a href="/fr/guide/home/">Écran d'accueil</a> &middot; <a href="/fr/guide/volume/">Contrôles de volume</a> &middot; <a href="/fr/guide/remote/">Télécommande</a> &middot; <a href="/fr/guide/multi-zone/">Zones</a> &middot; <a href="/fr/guide/now-playing/">Lecture en cours</a> &middot; <a href="/fr/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/fr/guide/scenes/">Scènes</a> &middot; <a href="/fr/guide/sound/">Son</a> &middot; <a href="/fr/guide/graphic-eq/">Égaliseur graphique</a> &middot; <a href="/fr/guide/speakers/">Enceintes</a> &middot; <a href="/fr/guide/locked-controls/">Pourquoi un contrôle est verrouillé</a> &middot; <a href="/fr/guide/settings/">Réglages</a> &middot; <a href="/fr/guide/widgets/">Widgets</a> &middot; <a href="/fr/guide/custom-icons/">Icônes personnalisées</a> &middot; <a href="/fr/guide/languages/">Langues</a> &middot; <a href="/fr/guide/assistant/">L'assistant</a> &middot; <a href="/fr/guide/home-automation/">Domotique</a> &middot; <a href="/fr/guide/home-assistant-dashboard/">Tableau de bord Home Assistant</a> &middot; <a href="/fr/guide/backup/">Sauvegarde et restauration</a> &middot; <a href="/fr/guide/glossary/">Glossaire</a></p>
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Dernière mise à jour <time datetime="2026-11-09">9 novembre 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -358,7 +400,7 @@
       <a href="https://www.miyarahub.com/privacy.html">Politique de confidentialité</a>
       <a href="https://www.miyarahub.com/terms.html">Conditions d'utilisation</a>
     </div>
-    <p class="legal">AVR Maestro est une application indépendante de MiyaraHub Technologies LLC, non affiliée à Denon, Marantz, Sound United, Masimo Corporation ni à aucune autre société citée sur cette page, et non approuvée par elles. Denon, Marantz et Audyssey sont des marques de leurs détenteurs respectifs, utilisées ici à des seules fins d'identification.</p>
+    <p class="legal">AVR Maestro est une application indépendante de MiyaraHub Technologies LLC et n'est ni affiliée à ni approuvée par Denon, Marantz, Sound United (une société HARMAN), Samsung Electronics ou toute autre société citée sur cette page. Denon, Marantz et Audyssey sont des marques de leurs propriétaires respectifs, citées ici uniquement pour identification.</p>
   </div>
 </footer>
 

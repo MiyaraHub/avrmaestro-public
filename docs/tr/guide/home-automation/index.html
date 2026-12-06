@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "tr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Yapay zeka asistanı ücretli kilidin parçası mı?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hayır. Cihaz üzerindeki yapay zekâ asistanı ücretsizdir. Ev Otomasyonu - Home Assistant, Hubitat, giden webhook'lar ve Multi AVR Scenes - AVR Maestro içindeki tek ücretli kilit açmadır."
+        "text": "Hayır. Cihaz üzerindeki yapay zekâ asistanı ücretsizdir. Ev Otomasyonu - Home Assistant, Hubitat, giden webhook'lar ve Birden çok AVR için sahnes - AVR Maestro içindeki tek ücretli kilit açmadır."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">Uygulamada: Ayarlar, ardından Ev Otomasyonu</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Bu sayfada"><p class="otp-title">Bu sayfada</p><ol><li><a href="#why-it-runs-without-the-app">Neden uygulama olmadan çalışıyor</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant, baştan sona</a></li><li><a href="#build-a-dashboard-worth-looking-at">Bakmaya değer bir gösterge paneli kurun</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Hoparlör Ön Ayarları, Dirac ve Audyssey de</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant neyin etkin olduğunu görebilir</a></li><li><a href="#export-sound-modes-rest">Ses Modlarını Dışa Aktar (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">Diğer bölgeleriniz, aynı gösterge panelinden</a></li><li><a href="#names-that-survive-a-rename">Yeniden adlandırmadan etkilenmeyen adlar</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhook'lar</a></li><li><a href="#setting-one-up-step-by-step">Adım adım bir tane kurmak</a></li><li><a href="#what-actually-gets-sent">Gerçekte ne gönderilir</a></li><li><a href="#when-a-webhook-does-not-arrive">Bir webhook ulaşmadığında</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Ev Otomasyonu tek kilittir. Yapay zeka asistanı ücretsizdir.</a></li><li><a href="#home-automation-answered">Ev Otomasyonu, yanıtlandı</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Neden uygulama olmadan çalışıyor</h2>
+      <h2 id="why-it-runs-without-the-app">Neden uygulama olmadan çalışıyor</h2>
     </div>
     <p class="lead">Çoğu entegrasyon telefonunuzu aracı yapar: komutu telefon duyar, telefon gönderir ve otomasyon yalnızca telefon uyanık ve ağdayken çalışır.</p>
     <p class="lead">AVR Maestro bunu yapmaz. Sahnelerinizi hub'ınızda duran betiklere <b>derler</b> ve hub komutları alıcınızın yerel IP adresine gönderir. Eşitleme bittiğinde uygulamanın işi biter.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant, baştan sona</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant, baştan sona</h2>
     </div>
     <ul class="plain">
       <li><b>1. Önce alıcınızı Home Assistant'a ekleyin.</b> Ayarlar &rsaquo; Cihazlar &amp; Hizmetler &rsaquo; Entegrasyon Ekle &rsaquo; <b>Denon AVR</b> (veya <b>HEOS</b>), ardından alıcınızın yerel IP adresi. Home Assistant bunun için bir medya oynatıcı varlığı oluşturur.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Eşitlendikten sonra</div>
-        <h2>Bakmaya değer bir gösterge paneli kurun</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Bakmaya değer bir gösterge paneli kurun</h2>
         <p>Home Assistant artık alıcınıza söylenebilecek her şey için bir kontrole sahip ve bunları nasıl düzenleyeceğiniz konusunda hiçbir fikri yok. <a href="/tr/guide/home-assistant-dashboard/">Gösterge paneli örneği</a> tam YAML ile bir düzenleme: yanan karoyla gösterilen kaynak ve surround, gerçek dB cinsinden ses, kendi adlarını okuyan Sahneleriniz ve Home Assistant'ın neyi görüp neyi göremediğinin dürüst bir haritası.</p>
       </div>
       <img alt="AVR Maestro ile eşitlenen kontrollerle kurulmuş bir Home Assistant gösterge paneli" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Yalnızca sahneler değil</div>
-        <h2>Hoparlör Ön Ayarları, Dirac ve Audyssey de</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Hoparlör Ön Ayarları, Dirac ve Audyssey de</h2>
         <p><b>Gelişmiş Kontrolleri Senkronize Et</b> seçeneğini açın; uygulama yalnızca sahneleriniz için değil, çok daha fazlası için betik yayınlar: her Hoparlör Ön Ayarı, her Dirac Live filtre yuvası, her Audyssey eğrisi. Bir Cinema 30 üzerinde tam eşitleme yetmişin üzerinde betik getirir; böylece bir gösterge paneli düğmesi ya da bir sesli komut, bir sahneyi çağırır gibi bir Dirac filtresi yükleyebilir veya oda eğrisini değiştirebilir.</p>
       </div>
       <img alt="Gelişmiş Kontrolleri Senkronize Et seçeneği açık olan AVR Maestro Home Assistant ekranı" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Yalnızca yazmaz, okur da</div>
-        <h2>Home Assistant neyin etkin olduğunu görebilir</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant neyin etkin olduğunu görebilir</h2>
         <p>Bir betik çalıştırılabilir ama okunamaz; bu yüzden ilk gösterge panelleri Audyssey eğrisini ya da Dirac yuvasını değiştirebiliyor, ama hangisinin açık olduğunu gösteremiyordu. Uygulamanın zaten elinde olan okumalar - canlı surround modu, etkin Dirac filtresi, hoparlör ön ayarı, kararma ve düzinelercesi - artık alıcının durum sensöründe öznitelik olarak yayınlanıyor; böylece bir karo gerçekten çalışan ayar için yanabiliyor.</p>
       </div>
       <img alt="Home Assistant'a Hoparlör Ön Ayarı, Dirac Live ve Audyssey kontrol betikleri yayınlayan AVR Maestro" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Betik olarak ses modları</div>
-        <h2>Ses Modlarını Dışa Aktar (REST)</h2>
+        <h2 id="export-sound-modes-rest">Ses Modlarını Dışa Aktar (REST)</h2>
         <p>Home Assistant bölümünde <b>Ses Modlarını Dışa Aktar (REST)</b>, <b>Gelişmiş Betik (REST)</b>'i açar: alıcınızın listelediği her ses modu için bir Home Assistant betiği; böylece bir pano düğmesi veya bir otomasyon doğrudan bir surround modu seçebilir. Uygulama bu listeyi alıcıdan okur, bu yüzden önce alıcıyı açın ve <a href="/tr/guide/sound/">Ses sekmesini</a> bir kez açın; o zamana kadar boş bir liste dışa aktarmak yerine sizden bunu ister.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Her oda</div>
-        <h2>Diğer bölgeleriniz, aynı gösterge panelinden</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">Diğer bölgeleriniz, aynı gösterge panelinden</h2>
         <p>Bölge 2 ve Bölge 3 için güç, ses ve sessize alma kendi betikleri olarak yayınlanır; böylece bir veranda ya da ikinci bir oda, ana bölgenin hep yaptığı gibi bir gösterge paneline ya da sesli asistana yanıt verir. Yalnızca alıcınızın gerçekten bildirdiği bölgeler düğme alır; iki bölgeli bir alıcıda hiçbir zaman Bölge 3 türemez.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Betik ve varlık kimlikleri</div>
-        <h2>Yeniden adlandırmadan etkilenmeyen adlar</h2>
+        <h2 id="names-that-survive-a-rename">Yeniden adlandırmadan etkilenmeyen adlar</h2>
         <p>Betikler sahnenin adına ve alıcının MAC adresine göre adlandırılır; bu yüzden sahneyi veya alıcıyı yeniden adlandırmak ikinci bir betik oluşturmak yerine aynı betiği günceller.</p>
         <p>Bir pano düğmesi, bir otomasyon veya bir sesli takma ad, yalnızca sahnenin ve alıcının adıyla adlandırılmış bir betiği çağırıyorsa, sonraki eşitleme o betiği MAC adresine göre adlandırılmış betikle değiştirir. <b>Bir kez yeniden yönlendirin</b>: betiği Home Assistant içinde açıp güncel entity ID'sini bulun ve onu kullanın.</p>
         <p>Alıcıdan okunan varlıklar - otuz iki karakterlik makine kimliği yerine <code>cinema30</code> - böylece liste okunaklı olur ve otomatik tamamlama onları bulur. Otomasyonlarınızın zaten kullandığı entity ID'ler çalışmaya devam eder.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhook'lar</h2>
+      <h2 id="webhooks">Webhook'lar</h2>
     </div>
     <p class="lead">Home Assistant ve Hubitat komutları alıcıya <em>gönderir</em>. Webhook'lar ters yöne gider: alıcı bir şey yaptığında bunu başka her şeye bildirin. Alıcıyı açın, AVR Maestro seçtiğiniz bir adrese küçük bir mesaj gönderir - o mesaj webhook'tur.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="Otomasyon Tetikleyicisi Ekle sayfası: tetikleme olayı, nereye gönderileceği ve bir webhook kimliği" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>Bir olay, bir hedef, bir kimlik</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">Dört tetik</h3>
+    <h3 style="margin-top:34px">On üç tetikleyici</h3>
+    <p class="lead">Bölge 2 ve Bölge 3 tetikleyicileri yalnızca alıcınızda o bölge varsa sunulur. Bir format göründüğünde bir kez tetiklenir ve formatlar, alıcı bunları bildirdikten sonra listede görünür.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Tetikleme Olayı</th><th>Ne zaman ateşlenir</th><th>Daraltılabilir</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Alıcı Gücü KAPALI</td><td>Alıcı beklemeye geçer</td><td>-</td></tr>
         <tr><td>Etkin Giriş Değişti</td><td>Seçili kaynak değişir</td><td>Tek bir giriş, <em>Yalnızca giriş kaynağı için tetikle</em> altında</td></tr>
         <tr><td>Sahne Çağrıldı</td><td>Bir Sahne uygulanır</td><td>Tek bir sahne, <em>Sahne Seç</em> altında</td></tr>
+        <tr><td>Bölge 2 açıldı</td><td>Bölge 2 açılır</td><td>-</td></tr>
+        <tr><td>Bölge 2 kapandı</td><td>Bölge 2 kapanır</td><td>-</td></tr>
+        <tr><td>Bölge 3 açıldı</td><td>Bölge 3 açılır</td><td>-</td></tr>
+        <tr><td>Bölge 3 kapandı</td><td>Bölge 3 kapanır</td><td>-</td></tr>
+        <tr><td>HDMI sinyali göründü</td><td>HDMI girişine bir görüntü sinyali gelir</td><td>-</td></tr>
+        <tr><td>HDMI sinyali kayboldu</td><td>Görüntü sinyali kesilir</td><td>-</td></tr>
+        <tr><td>Sinyal formatı değişti</td><td>Gelen format değişir</td><td>Tek bir format (Dolby Atmos, DTS:X, Dolby Vision, HDR veya 4K), <em>Yalnızca bu format için tetikle</em> altında</td></tr>
+        <tr><td>Alıcı sessize alındı</td><td>Alıcı sessize alınır</td><td>-</td></tr>
+        <tr><td>Alıcının sesi açıldı</td><td>Alıcının sesi açılır</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">Giriş listesi kendi alıcınızın bildirdiği listedir; yani yeniden adlandırdığınız ya da gizlediğiniz her kaynağı zaten yansıtır. Sahne listesi sizin kendi sahnelerinizdir.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Adım adım bir tane kurmak</h2>
+      <h2 id="setting-one-up-step-by-step">Adım adım bir tane kurmak</h2>
     </div>
     <p class="lead">Bu, çoğu kişinin istediği Home Assistant yoludur. Önce Home Assistant tarafını yapın - uygulamanın işaret edecek bir şeye ihtiyacı var.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead"><b>Nereye gönderileceği</b> seçeneğini <b>Diğer</b> yapın ve <b>Webhook URL'si</b> alanına tam bir URL yapıştırın. POST kabul eden her şey çalışır - bir Node-RED akışı, bir IFTTT uygulaması, bir NAS üzerindeki betik, bir Hubitat Maker API uç noktası. Bu yol adresi tam yazdığınız gibi saklar; hedef taşınırsa tetiği düzenlersiniz.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Gerçekte ne gönderilir</h2>
+      <h2 id="what-actually-gets-sent">Gerçekte ne gönderilir</h2>
     </div>
     <p class="lead">Küçük bir JSON gövdesi. Aynı ekrandaki <b>Ne gönderdiği</b> kartı, seçtiğiniz tetik için bunu düz bir dille söyler; böylece tahmin yürütmeniz gerekmez - otomasyonunuzun okuduğu alan adları şunlardır:</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Bir webhook ulaşmadığında</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Bir webhook ulaşmadığında</h2>
     </div>
     <p class="lead">Kontrol etmeye değer sırayla, çünkü ilk ikisi neredeyse her zaman sebeptir:</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Neyin ücretli, neyin ücretsiz olduğu</div>
-        <h2>Ev Otomasyonu tek kilittir. Yapay zeka asistanı ücretsizdir.</h2>
-        <p><b>Ev Otomasyonu (Pro)</b> - Home Assistant, Hubitat, giden webhook'lar ve Multi AVR Scenes - tek seferlik bir kilit açmadır. AVR Maestro içindeki diğer her şey, cihaz üzerindeki yapay zekâ asistanı dahil, uygulamaya dahildir.</p>
-        <p><a href="/tr/guide/scenes/#multi-avr">Multi AVR Scene</a> özelliği, her biri kendi Sahnesiyle iki veya daha fazla alıcıyı tek dokunuşla ayarlar. Tek bir alıcı için Sahneler ücretsiz kalır.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Ev Otomasyonu tek kilittir. Yapay zeka asistanı ücretsizdir.</h2>
+        <p><b>Ev Otomasyonu (Pro)</b> - Home Assistant, Hubitat, giden webhook'lar ve Birden çok AVR için sahnes - tek seferlik bir kilit açmadır. AVR Maestro içindeki diğer her şey, cihaz üzerindeki yapay zekâ asistanı dahil, uygulamaya dahildir.</p>
+        <p><a href="/tr/guide/scenes/#multi-avr">Birden çok AVR için sahne</a> özelliği, her biri kendi Sahnesiyle iki veya daha fazla alıcıyı tek dokunuşla ayarlar. Tek bir alıcı için Sahneler ücretsiz kalır.</p>
         <p>Zaten mi satın aldınız, bu cihazda ya da aynı mağaza hesabına sahip başka bir cihazda? Kilit açma düğmesinin altındaki <b>Satın Alımları Geri Yükle</b>'ye dokunun.</p>
         <p>Sesli kontrol alıcınıza hub'ınız aracılığıyla, Ev Otomasyonu <em>üzerinden</em> ulaşır. AVR Maestro kendi ses tanımasını çalıştırmaz.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Sık sorulan sorular</div>
-      <h2>Ev Otomasyonu, yanıtlandı</h2>
+      <h2 id="home-automation-answered">Ev Otomasyonu, yanıtlandı</h2>
     </div>
     <details open><summary>Sesli kontrolün çalışması için telefonumun açık olması gerekir mi?</summary><div class="body">Hayır. AVR Maestro sahnelerinizi yerel Home Assistant betiklerine derler. Home Assistant alıcıyla yerel ağınızda doğrudan konuşur; telefonunuz kapalı, uykuda ya da başka bir ülkede olabilir.</div></details>
     <details><summary>Alıcımı hangi sesli asistanlar kontrol edebilir?</summary><div class="body">Zaten hangisini kullanıyorsanız. AVR Maestro kendi ses katmanını eklemez - betikleri Home Assistant veya Hubitat'a yayınlar, bunlar da güvendiğiniz hub tarafından Alexa, Google Assistant veya Siri Kestirmelerine sunulur.</div></details>
-    <details><summary>Yapay zeka asistanı ücretli kilidin parçası mı?</summary><div class="body">Hayır. Cihaz üzerindeki yapay zekâ asistanı ücretsizdir. Ev Otomasyonu - Home Assistant, Hubitat, giden webhook'lar ve Multi AVR Scenes - AVR Maestro içindeki tek ücretli kilit açmadır.</div></details>
+    <details><summary>Yapay zeka asistanı ücretli kilidin parçası mı?</summary><div class="body">Hayır. Cihaz üzerindeki yapay zekâ asistanı ücretsizdir. Ev Otomasyonu - Home Assistant, Hubitat, giden webhook'lar ve Birden çok AVR için sahnes - AVR Maestro içindeki tek ücretli kilit açmadır.</div></details>
     <details><summary>Ev ağımdan dışarı bir şey çıkıyor mu?</summary><div class="body">Kontrol için hayır. Uygulama alıcınızla ve hub'ınızla kendi ağınız üzerinden konuşur. Hiçbir şey bir MiyaraHub sunucusu üzerinden geçmez. Bir webhook, işaret ettiğiniz yere gider; bu sizin tercihinizdir.</div></details>
     <details><summary>Ev Otomasyonu'nu başka bir cihazda mı satın aldınız ya da yeniden mi yüklediniz?</summary><div class="body"><i>Ayarlar &rsaquo; Ev Otomasyonu (Pro)</i>'yu açın ve kilit açma düğmesinin altındaki <b>Satın Alımları Geri Yükle</b>'ye dokunun. Kilidi daha önce aynı mağaza hesabıyla satın aldıysanız yeniden ödeme yapmadan geri gelir.</div></details>
     <details><summary>Home Assistant ve Hubitat belirteçlerim nerede saklanıyor?</summary><div class="body">Cihazınızın güvenli depolamasında: Android'de Keystore, iPhone, iPad ve Mac'te Keychain; uygulamanın sıradan ayarlarında değil. Uygulama Verilerini Sıfırla bunları da siler ve Android, uygulamanın verilerini Google Drive yedeğine kopyalamaz. İnternet üzerinde olan ve http:// ile başlayan bir hub veya webhook adresi yazarsanız, uygulama belirtecinizin ve verilerinizin internet üzerinden şifrelenmeden geçeceği konusunda uyarır ve https:// önerir. Kendi ağınızdaki adresler uyarıyı hiç göstermez.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Çalışmazsa</p><ul><li>Ses yok mu? <a href="/tr/guide/no-sound/">Ses yok</a> bölümüyle başlayın.</li><li>Bağlanamıyor musunuz? <a href="/tr/guide/getting-started/">Başlarken</a> bölümünü baştan gözden geçirin.</li><li>Hâlâ çözemediniz mi? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Sorun bildirin</a> ve hangi alıcıya sahip olduğunuzu belirtin.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Rehberin devamı</div>
-      <h2>Diğer AVR Maestro rehberleri</h2>
+      <h2 id="other-avr-maestro-guides">Diğer AVR Maestro rehberleri</h2>
     </div>
     <p class="lead"><a href="/tr/guide/getting-started/">Başlarken</a> &middot; <a href="/tr/guide/receivers/">Alıcıları yönet</a> &middot; <a href="/tr/guide/navigation/">Uygulamada gezinme</a> &middot; <a href="/tr/guide/search/">Arama</a> &middot; <a href="/tr/guide/home/">Ana Ekran</a> &middot; <a href="/tr/guide/volume/">Ses Kontrolleri</a> &middot; <a href="/tr/guide/remote/">Uzaktan Kumanda</a> &middot; <a href="/tr/guide/multi-zone/">Bölgeler</a> &middot; <a href="/tr/guide/now-playing/">Şu An Çalıyor</a> &middot; <a href="/tr/guide/radio/">Radyo (FM/AM)</a> &middot; <a href="/tr/guide/scenes/">Sahneler</a> &middot; <a href="/tr/guide/sound/">Ses</a> &middot; <a href="/tr/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/tr/guide/speakers/">Hoparlörler</a> &middot; <a href="/tr/guide/locked-controls/">Bir kontrol neden kilitli</a> &middot; <a href="/tr/guide/settings/">Ayarlar</a> &middot; <a href="/tr/guide/widgets/">Widget'lar</a> &middot; <a href="/tr/guide/custom-icons/">Özel Simgeler</a> &middot; <a href="/tr/guide/on-screen-display/">Ekran Menüsü</a> &middot; <a href="/tr/guide/languages/">Diller</a> &middot; <a href="/tr/guide/assistant/">Asistan</a> &middot; <a href="/tr/guide/home-assistant-dashboard/">Home Assistant panosu</a> &middot; <a href="/tr/guide/backup/">Yedekleme ve Geri Yükleme</a> &middot; <a href="/tr/guide/glossary/">Sözlük</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Son güncelleme: <time datetime="2026-11-16">16 Kasım 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/tr/">Ana Sayfa</a> <a href="/tr/guide/">Kullanım Kılavuzu</a> <a href="/tr/guide/home-assistant-troubleshooting/">Home Assistant sorun giderme</a> &middot; <a href="/tr/guide/getting-started/">Başlarken</a> <a href="/tr/receivers/">Alıcılar</a> <a href="/tr/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/tr/audyssey-vs-dirac/">Audyssey ve Dirac</a> <a href="/tr/best-denon-marantz-app/">Neden geçmelisiniz</a> <a href="/tr/help/">Yardım</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Gizlilik politikası</a> <a href="https://www.miyarahub.com/terms.html">Kullanım koşulları</a>
     </div>
-    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC tarafından geliştirilen bağımsız bir uygulamadır; Denon, Marantz, Sound United, Masimo Corporation veya bu sayfada adı geçen başka hiçbir şirketle bağlantılı değildir ve bunlar tarafından onaylanmamıştır. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant ve Siri, ilgili sahiplerinin ticari markalarıdır ve burada yalnızca tanımlama amacıyla kullanılmıştır.</p>
+    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC tarafından geliştirilen bağımsız bir uygulamadır ve Denon, Marantz, Sound United (bir HARMAN şirketi), Samsung Electronics veya bu sayfada adı geçen başka herhangi bir şirket ile bağlantılı değildir ve bunlar tarafından onaylanmamıştır. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant ve Siri, ilgili sahiplerinin ticari markalarıdır ve burada yalnızca tanımlama amacıyla kullanılmıştır.</p>
   </div>
 </footer>
 

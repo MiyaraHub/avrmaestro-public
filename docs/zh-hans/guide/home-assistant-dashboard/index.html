@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "zh-Hans"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "我的实体 ID 会和本指南中的一致吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "格式一致，中间部分不同。AVR Maestro 以接收机的 MAC 地址为脚本命名，这样重命名时会更新原有脚本，而不是另建一个。你的脚本会是 script.avr_maestro_ 加上你自己的十二个字符，再加上控制项名称。在 Home Assistant 中打开开发者工具，进入状态页，并用 avr_maestro 筛选，即可看到你自己的列表。"
+        "text": "前缀和末尾是固定的，中间部分则因机而异。AVR Maestro 按接收机的型号为脚本命名，因此重命名时会更新同一个脚本，而不会产生分叉。您的脚本名称格式为 script.avrm_，后接小写的型号（Cinema 30 对应 cinema30），再接控制项名称。在 Home Assistant 中打开开发者工具，进入状态页，筛选 avrm_ 即可看到您自己的列表。"
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="本页内容"><p class="otp-title">本页内容</p><ol><li><a href="#before-you-start">开始之前</a></li><li><a href="#install-four-cards-from-hacs">从 HACS 安装四张卡片</a></li><li><a href="#find-your-two-entity-ids">找到你的两个实体 ID</a></li><li><a href="#create-the-view">创建视图</a></li><li><a href="#add-a-control">添加一个控制项</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">让当前生效的项自动点亮</a></li><li><a href="#give-each-section-a-live-header">为每个分区加上实时标题</a></li><li><a href="#show-volume-in-db">以 dB 显示音量</a></li><li><a href="#add-your-scenes">添加你的场景</a></li><li><a href="#add-history">添加历史记录</a></li><li><a href="#or-take-the-whole-thing">或者直接拿走全部</a></li><li><a href="#if-a-tile-never-lights-up">如果某个磁贴一直不亮</a></li><li><a href="#other-things-worth-knowing">其他值得了解的事</a></li><li><a href="#the-dashboard-answered">仪表盘常见问题解答</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>开始之前</h2>
+      <h2 id="before-you-start">开始之前</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro 已关联 Home Assistant 并完成同步。</b> <a href="/zh-hans/guide/home-automation/">设置指南</a>对此有详细说明。在其上构建任何内容之前，您应该先在 Home Assistant 中看到您的各项控制。</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 1 步</div>
-      <h2>从 HACS 安装四张卡片</h2>
+      <h2 id="install-four-cards-from-hacs">从 HACS 安装四张卡片</h2>
     </div>
     <p class="lead">这四个都在 HACS 默认商店中。在 Home Assistant 中：<b>HACS &rsaquo; 前端 &rsaquo; 探索 &amp; 下载存储库</b>，搜索名称，点击下载，然后刷新浏览器。</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 2 步</div>
-      <h2>找到你的两个实体 ID</h2>
+      <h2 id="find-your-two-entity-ids">找到你的两个实体 ID</h2>
     </div>
     <p class="lead">本页的每段代码都用到两个占位符。先把你的找出来，剩下的就是复制粘贴。</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; 设置 &rsaquo; 设备 &amp; 服务 &rsaquo; 您的接收机 &rsaquo; 媒体播放器实体。类似 <code>media_player.marantz_cinema_30</code>。</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; 开发者工具 &rsaquo; 状态，然后在实体筛选框中输入 <code>avr_maestro</code>。您的全部控制列表就会显示出来。</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; 开发者工具 &rsaquo; 状态，然后在实体筛选框中输入 <code>avrm_</code>。您的全部控制列表就会显示出来。</li>
     </ul>
-    <p class="lead">每个脚本 ID 的中间部分都是接收机的 MAC 地址，十二个小写字符，所有脚本都相同。复制一次即可。本页中凡是写着 <code>MAC</code> 的地方，都换成你自己的。</p>
-    <div class="note"><b>忽略所有带有 <code>unavailable</code> 的项。</b>旧版本是按接收机名称而不是 MAC 来命名脚本的。如果你当时同步过，这些旧脚本仍会列出，但已经失效。有效的是以 MAC 命名的那些。</div>
+    <p class="lead">每个脚本 ID 的中间部分都是小写的接收机型号，最多十二个字符（Cinema 30 对应 <code>cinema30</code>），所有脚本都相同。请复制一次。本页写有 <code>MODEL</code> 的地方，都换成您自己的。</p>
+    <div class="note"><b>忽略所有带有 <code>unavailable</code> 的项目。</b>旧版本曾用 <code>avr_maestro_</code> 加接收机名称或 MAC 为脚本命名。如果您当时同步过，这些旧脚本可能仍在列表中。有效的脚本以 <code>avrm_</code> 开头。</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 3 步</div>
-      <h2>创建视图</h2>
+      <h2 id="create-the-view">创建视图</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> 设置 &rsaquo; 仪表盘 &rsaquo; 添加仪表盘 &rsaquo; 从头开始新建仪表盘。名称随你喜欢。</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 4 步</div>
-      <h2>添加一个控制项</h2>
+      <h2 id="add-a-control">添加一个控制项</h2>
     </div>
     <p class="lead">先从面板上最简单的东西开始，这样在搭建任何复杂内容之前，你就能确认实体 ID 是否正确。添加一个分区，添加一张卡片，选择在 YAML 中编辑，然后粘贴：</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">原生 Home Assistant，无需 HACS。</p>
     <p class="lead">点一下它。如果接收机有反应，说明你的 ID 正确，下面的一切都能正常工作。如果没有反应，请回到第 2 步。</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 5 步</div>
-      <h2>让当前生效的项自动点亮</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">让当前生效的项自动点亮</h2>
     </div>
     <p class="lead">这是最值得学会的模式，面板上每个输入源和环绕声磁贴都是它的副本。卡片负责发送脚本，并根据接收机实体给自己上色，这样你当前所在的输入源会亮起，其他的则保持暗色。</p>
     <figure><img alt="输入源网格：Nvidia Shield 以橙色点亮，其余十二个输入源为暗色" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>一个亮着的磁贴，十二个暗着的</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 6 步</div>
-      <h2>为每个分区加上实时标题</h2>
+      <h2 id="give-each-section-a-live-header">为每个分区加上实时标题</h2>
     </div>
     <p class="lead">单纯的标题是浪费空间。把实时数值放在标题下面，“输入源”就变成了“输入源 / 当前为 Nvidia Shield”。</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 7 步</div>
-      <h2>以 dB 显示音量</h2>
+      <h2 id="show-volume-in-db">以 dB 显示音量</h2>
     </div>
     <p class="lead">Home Assistant 把音量报告为一个小数。没有人会把接收机设为“0.67”。一行数学运算就能解决，整个音量分区读起来就像一台真正的接收机。</p>
     <figure><img alt="音量分区：一个滑块、调高、调低、静音和四个 dB 预设" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>夜间、对白、电影和高音量，每个都标有它所设定的 dB 值</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 8 步</div>
-      <h2>添加你的场景</h2>
+      <h2 id="add-your-scenes">添加你的场景</h2>
     </div>
     <p class="lead">从脚本中读取名称，而不是手动输入。这样在 AVR Maestro 中重命名场景时，磁贴也会随之更名，无需编辑仪表盘。</p>
     <figure><img alt="四个场景磁贴，每个都列出该场景所恢复的设置" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>每个磁贴都说明它的场景实际会恢复什么</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">两处 replace() 调用会从友好名称中去掉前缀和接收机名称。</p>
     <p class="lead">多花一分钟加上第二行是值得的。一堵名字很有文艺范儿的按钮墙，在晚上11点什么也告诉不了你；而一行说明各按钮会恢复什么，就能让你知道该按哪一个。</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 9 步</div>
-      <h2>添加历史记录</h2>
+      <h2 id="add-history">添加历史记录</h2>
     </div>
     <p class="lead">Home Assistant 会像记录其他实体一样记录接收机的媒体播放器实体，因此你可以免费获得收听历史。下面的一切都来自这一个实体：无需额外传感器，无需辅助实体，也无需先做任何配置。</p>
     <figure><img alt="五张历史图表：电源与活动、以 dB 计的主音量、按日统计的音量、使用的输入源和环绕声模式" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>五张图表，一个实体，七天</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">第 10 步</div>
-      <h2>或者直接拿走全部</h2>
+      <h2 id="or-take-the-whole-thing">或者直接拿走全部</h2>
     </div>
     <p class="lead">完整视图，包含所有分区和所有卡片，其中的实体 ID 均为占位符。</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>下载视图 YAML</a>。</li>
-      <li><b>2.</b> 用任意文本编辑器打开，并在所有出现的位置替换两个字符串：把 <code>YOUR_RECEIVER</code> 换成你的媒体播放器实体名称，把 <code>YOURMAC</code> 换成第 2 步中你接收机的十二个字符。</li>
+      <li><b>2.</b> 用任意文本编辑器打开它，并替换两处字符串（所有出现的位置都要替换）：把 <code>YOUR_RECEIVER</code> 替换为您的媒体播放器实体名称，把 <code>YOURMODEL</code> 替换为第 2 步中您的接收机型号。</li>
       <li><b>3.</b> 在 Home Assistant 中打开你的仪表盘，点击铅笔图标和三点菜单，选择<b>原始配置编辑器</b>，并将其作为视图粘贴进去。</li>
     </ol>
     <div class="note"><b>你的场景 ID 不会匹配。</b>场景脚本以场景创建的时间命名，所以文件中的这四个在你的系统上并不存在：这些卡片会显示，但点了没有任何反应。请把它们的实体 ID 换成你在第 2 步中找到的，或者删除场景分区，用第 8 步重新搭建。</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>如果某个磁贴一直不亮</h2>
+      <h2 id="if-a-tile-never-lights-up">如果某个磁贴一直不亮</h2>
     </div>
     <p class="lead">先别急着认为是自己搭错了：有些磁贴本来就无法点亮，了解是哪些很有必要。</p>
     <p class="lead">磁贴只有在 Home Assistant 能读取状态时才能显示状态，而它从两个地方读取你的接收机。Denon AVR 集成在媒体播放器实体上发布基础信息。其余的由 AVR Maestro 发布：它会创建一个<b>状态桥</b>传感器 <code>sensor.avr_maestro_your_receiver</code>，并把它已掌握的读数作为属性写入其中。</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>其他值得了解的事</h2>
+      <h2 id="other-things-worth-knowing">其他值得了解的事</h2>
     </div>
     <ul class="plain">
       <li><b>磁贴宽度只有你预期的三分之一。</b>在跨 3 列的分区里，内部网格是 <b>36</b> 列，而不是 12 列。要一行四个，请设置 <code>grid_options: {columns: 9}</code>。一行六个则设为 6。</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">常见问题</div>
-      <h2>仪表盘常见问题解答</h2>
+      <h2 id="the-dashboard-answered">仪表盘常见问题解答</h2>
     </div>
     <details open><summary>搭建它需要 HACS 的自定义卡片吗？</summary><div class="body">要让它运行并不需要。本页上的每个控件都由普通的 Home Assistant 按钮卡片驱动。Mushroom、button-card、card-mod 和 apexcharts-card 只是让它呈现出截图中的外观，下面每个部分都会说明用到了哪一个，以及没有它会损失什么。</div></details>
     <details><summary>为什么有些按钮会亮起，有些不会？</summary><div class="body">当 Home Assistant 能从你的接收机读取到对应状态时，按钮就会亮起。输入源、环绕声模式、音量和静音都来自接收机自身的媒体播放器实体，所以这些会高亮。Audyssey 曲线、Dirac 插槽、调光、节能模式和扬声器预设并不由 Denon 集成发布，因此 Home Assistant 无从得知哪一个处于激活状态，这些按钮会保持不亮，直到你点按其中一个。</div></details>
     <details><summary>我可以显示真实的 dB 音量，而不是百分比吗？</summary><div class="body">是的。Home Assistant 发布的 volume_level 等于接收机主音量除以 100，而在 Denon 和 Marantz 接收机上，MV 80 就是 0 dB 参考电平。因此 dB 等于 volume_level 乘以 100 再减去 80。volume_level 为 0.67 即主音量 67，也就是 -13.0 dB。</div></details>
-    <details><summary>我的实体 ID 会和本指南中的一致吗？</summary><div class="body">格式一致，中间部分不同。AVR Maestro 以接收机的 MAC 地址为脚本命名，这样重命名时会更新原有脚本，而不是另建一个。你的脚本会是 script.avr_maestro_ 加上你自己的十二个字符，再加上控制项名称。在 Home Assistant 中打开开发者工具，进入状态页，并用 avr_maestro 筛选，即可看到你自己的列表。</div></details>
+    <details><summary>我的实体 ID 会和本指南中的一致吗？</summary><div class="body">前缀和末尾是固定的，中间部分则因机而异。AVR Maestro 按接收机的型号为脚本命名，因此重命名时会更新同一个脚本，而不会产生分叉。您的脚本名称格式为 script.avrm_，后接小写的型号（Cinema 30 对应 cinema30），再接控制项名称。在 Home Assistant 中打开开发者工具，进入状态页，筛选 avrm_ 即可看到您自己的列表。</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">如果无法正常使用</p><ul><li>没有声音？请先查看<a href="/zh-hans/guide/no-sound/">没有声音</a>。</li><li>无法连接？请重新阅读<a href="/zh-hans/guide/getting-started/">快速入门</a>。</li><li>仍然无法解决？请<a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">报告问题</a>，并说明您使用的接收机型号。</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">指南的更多内容</div>
-      <h2>其他 AVR Maestro 指南</h2>
+      <h2 id="other-avr-maestro-guides">其他 AVR Maestro 指南</h2>
     </div>
     <p class="lead"><a href="/zh-hans/guide/getting-started/">入门指南</a> &middot; <a href="/zh-hans/guide/receivers/">管理接收机</a> &middot; <a href="/zh-hans/guide/navigation/">应用导航</a> &middot; <a href="/zh-hans/guide/search/">搜索</a> &middot; <a href="/zh-hans/guide/home/">主屏幕</a> &middot; <a href="/zh-hans/guide/volume/">音量控制</a> &middot; <a href="/zh-hans/guide/remote/">遥控</a> &middot; <a href="/zh-hans/guide/multi-zone/">分区</a> &middot; <a href="/zh-hans/guide/now-playing/">正在播放</a> &middot; <a href="/zh-hans/guide/radio/">收音机（FM/AM）</a> &middot; <a href="/zh-hans/guide/scenes/">场景</a> &middot; <a href="/zh-hans/guide/sound/">声音</a> &middot; <a href="/zh-hans/guide/graphic-eq/">图形均衡器</a> &middot; <a href="/zh-hans/guide/speakers/">扬声器</a> &middot; <a href="/zh-hans/guide/locked-controls/">控件为何被锁定</a> &middot; <a href="/zh-hans/guide/settings/">设置</a> &middot; <a href="/zh-hans/guide/widgets/">小组件</a> &middot; <a href="/zh-hans/guide/custom-icons/">自定义图标</a> &middot; <a href="/zh-hans/guide/on-screen-display/">屏幕显示</a> &middot; <a href="/zh-hans/guide/languages/">语言</a> &middot; <a href="/zh-hans/guide/assistant/">助手</a> &middot; <a href="/zh-hans/guide/home-automation/">家庭自动化</a> &middot; <a href="/zh-hans/guide/backup/">备份与恢复</a> &middot; <a href="/zh-hans/guide/glossary/">术语表</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">最后更新：<time datetime="2026-10-01">2026年10月1日</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">隐私政策</a>
       <a href="https://www.miyarahub.com/terms.html">使用条款</a>
     </div>
-    <p class="legal">AVR Maestro 是 MiyaraHub Technologies LLC 开发的独立应用，与 Denon、Marantz、Sound United、Masimo Corporation 或本页提到的任何其他公司没有关联，也未获得其认可。Denon、Marantz、HEOS、Home Assistant、Mushroom、HACS、Audyssey 和 Nvidia Shield 是其各自所有者的商标或项目，在此仅用于识别。</p>
+    <p class="legal">AVR Maestro 是 MiyaraHub Technologies LLC 开发的独立应用，与Denon、Marantz、Sound United（HARMAN 旗下公司）、Samsung Electronics或本页提及的任何其他公司均无关联，也未获其认可。Denon、Marantz、HEOS、Home Assistant、Mushroom、HACS、Audyssey和Nvidia Shield分别是其各自所有者或项目方的商标或项目，在此仅用于标识。</p>
   </div>
 </footer>
 

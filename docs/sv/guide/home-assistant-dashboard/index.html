@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "sv"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Stämmer mina entitets-ID:n med dem i den här guiden?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mönstret stämmer, mittendelen gör det inte. AVR Maestro döper sina skript efter mottagarens MAC-adress, så att ett namnbyte uppdaterar samma skript i stället för att skapa en kopia. Ditt ID ser ut som script.avr_maestro_ följt av dina egna tolv tecken och sedan kontrollens namn. Öppna Developer Tools och sedan States i Home Assistant och filtrera på avr_maestro för att se din egen lista."
+        "text": "Mönstret gör det, mitten gör det inte. AVR Maestro döper sina skript efter din mottagares modell, så ett namnbyte uppdaterar samma skript i stället för att skapa en kopia. Dina kommer att se ut som script.avrm_ följt av din modell med små bokstäver (en Cinema 30 blir cinema30), sedan kontrollens namn. Öppna Developer Tools och sedan States i Home Assistant och filtrera på avrm_ för att se din egen lista."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="På den här sidan"><p class="otp-title">På den här sidan</p><ol><li><a href="#before-you-start">Innan du börjar</a></li><li><a href="#install-four-cards-from-hacs">Installera fyra kort från HACS</a></li><li><a href="#find-your-two-entity-ids">Hitta dina två entitets-ID:n</a></li><li><a href="#create-the-view">Skapa vyn</a></li><li><a href="#add-a-control">Lägg till en kontroll</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Få den att lysa när den är den aktiva</a></li><li><a href="#give-each-section-a-live-header">Ge varje sektion en live-rubrik</a></li><li><a href="#show-volume-in-db">Visa volymen i dB</a></li><li><a href="#add-your-scenes">Lägg till dina scener</a></li><li><a href="#add-history">Lägg till historik</a></li><li><a href="#or-take-the-whole-thing">Eller ta hela paketet</a></li><li><a href="#if-a-tile-never-lights-up">Om en bricka aldrig lyser</a></li><li><a href="#other-things-worth-knowing">Annat värt att veta</a></li><li><a href="#the-dashboard-answered">Dashboarden, besvarad</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Innan du börjar</h2>
+      <h2 id="before-you-start">Innan du börjar</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro är länkad till Home Assistant och har synkroniserats.</b> <a href="/sv/guide/home-automation/">Installationsguiden</a> går igenom det. Du bör kunna se dina kontroller i Home Assistant innan du bygger något ovanpå dem.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 1</div>
-      <h2>Installera fyra kort från HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Installera fyra kort från HACS</h2>
     </div>
     <p class="lead">Alla fyra finns i HACS standardbutik. I Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, sök på namnet, välj Download och ladda sedan om webbläsaren.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 2</div>
-      <h2>Hitta dina två entitets-ID:n</h2>
+      <h2 id="find-your-two-entity-ids">Hitta dina två entitets-ID:n</h2>
     </div>
     <p class="lead">Varje kodavsnitt på den här sidan använder två platshållare. Hitta dina en gång, så är resten bara kopiera och klistra in.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Inställningar &rsaquo; Enheter och tjänster &rsaquo; din mottagare &rsaquo; mediespelarentiteten. Något i stil med <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Utvecklarverktyg &rsaquo; Tillstånd, och skriv <code>avr_maestro</code> i entitetsfiltret. Hela din kontrollista visas.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Utvecklarverktyg &rsaquo; Tillstånd, och skriv <code>avrm_</code> i entitetsfiltret. Hela din kontrollista visas.</li>
     </ul>
-    <p class="lead">Mitten av varje skript-ID är mottagarens MAC-adress, tolv gemena tecken, likadana på alla. Kopiera den en gång. Överallt där den här sidan skriver <code>MAC</code>, sätt in din egen.</p>
-    <div class="note"><b>Ignorera alla som säger <code>unavailable</code>.</b> Äldre versioner döpte skripten efter mottagarens namn i stället för dess MAC-adress. Om du synkade då finns de äldre fortfarande kvar i listan och är döda. De som gäller är de MAC-namngivna.</div>
+    <p class="lead">Mitten av varje skript-ID är din mottagares modell med små bokstäver, högst tolv tecken (en Cinema 30 blir <code>cinema30</code>), densamma på alla. Kopiera den en gång. Överallt där den här sidan skriver <code>MODEL</code>, sätt in din egen.</p>
+    <div class="note"><b>Ignorera alla som säger <code>unavailable</code>.</b> Äldre versioner döpte skript till <code>avr_maestro_</code> följt av mottagarens namn eller MAC. Om du synkade då kan de äldre fortfarande finnas i listan. De aktuella börjar med <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 3</div>
-      <h2>Skapa vyn</h2>
+      <h2 id="create-the-view">Skapa vyn</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Inställningar &rsaquo; Dashboards &rsaquo; Lägg till dashboard &rsaquo; Ny dashboard från grunden. Döp den till vad du vill.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 4</div>
-      <h2>Lägg till en kontroll</h2>
+      <h2 id="add-a-control">Lägg till en kontroll</h2>
     </div>
     <p class="lead">Börja med det enklaste på tavlan, så att du vet att dina entitets-ID:n stämmer innan du bygger något krångligt. Lägg till en sektion, lägg till ett kort, Edit in YAML och klistra in:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Vanliga Home Assistant. Ingen HACS behövs.</p>
     <p class="lead">Tryck på den. Om mottagaren reagerar stämmer dina ID:n och allt nedan kommer att fungera. Om ingenting händer, gå tillbaka till steg 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 5</div>
-      <h2>Få den att lysa när den är den aktiva</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Få den att lysa när den är den aktiva</h2>
     </div>
     <p class="lead">Det här är mönstret värt att lära sig, och varje käll- och surroundbricka på tavlan är en kopia av det. Kortet skickar ett skript och färgar sig själv utifrån mottagarentiteten, så att ingången du faktiskt står på lyser och de andra inte gör det.</p>
     <figure><img alt="Källrutnätet med Nvidia Shield tänd i orange och de andra tolv ingångarna mörka" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>En tänd bricka, tolv mörka</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 6</div>
-      <h2>Ge varje sektion en live-rubrik</h2>
+      <h2 id="give-each-section-a-live-header">Ge varje sektion en live-rubrik</h2>
     </div>
     <p class="lead">En vanlig rubrik är bortkastad yta. Sätt det aktuella värdet under den så blir ”Källor” till ”Källor / Nu på Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 7</div>
-      <h2>Visa volymen i dB</h2>
+      <h2 id="show-volume-in-db">Visa volymen i dB</h2>
     </div>
     <p class="lead">Home Assistant rapporterar volymen som ett bråktal. Ingen ställer in en mottagare på ”0.67”. En rad matematik fixar det, och hela sektionen börjar kännas som en mottagare.</p>
     <figure><img alt="Volymsektionen: ett reglage, upp, ner, ljud av och fyra dB-förval" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Natt, Dialog, Film och Högt, vart och ett märkt med de dB det ställer in</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 8</div>
-      <h2>Lägg till dina scener</h2>
+      <h2 id="add-your-scenes">Lägg till dina scener</h2>
     </div>
     <p class="lead">Läs namnet från skriptet i stället för att skriva det, så byter brickan namn utan någon dashboardändring när du byter namn på en scen i AVR Maestro.</p>
     <figure><img alt="Fyra scenbrickor, var och en med en lista över de inställningar scenen återställer" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Varje bricka säger vad dess scen faktiskt återställer</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">De två replace()-anropen klipper bort prefixet och mottagarens namn från det visningsnamnet.</p>
     <p class="lead">En andra rad är värd den extra minuten. En vägg av knappar med fantasifulla namn säger ingenting klockan 11 på kvällen; en rad som beskriver vad var och en återställer visar vilken du ska trycka på.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 9</div>
-      <h2>Lägg till historik</h2>
+      <h2 id="add-history">Lägg till historik</h2>
     </div>
     <p class="lead">Mottagarens mediaspelarentitet registreras av Home Assistant som vilken annan som helst, så du får en lyssningshistorik på köpet. Allt nedan kommer från den enda entiteten: inga extra sensorer, inga hjälpare, ingenting att konfigurera först.</p>
     <figure><img alt="Fem historikgrafer: ström och aktivitet, huvudvolym i dB, volym per dag, använd källa och surroundläge" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Fem grafer, en entitet, sju dagar</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Steg 10</div>
-      <h2>Eller ta hela paketet</h2>
+      <h2 id="or-take-the-whole-thing">Eller ta hela paketet</h2>
     </div>
     <p class="lead">Den kompletta vyn, varje sektion och varje kort, med platshållare i stället för entitets-ID:n.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Ladda ner vyns YAML</a>.</li>
-      <li><b>2.</b> Öppna den i valfri textredigerare och byt ut två strängar överallt där de förekommer: <code>YOUR_RECEIVER</code> mot namnet på din mediaspelarentitet och <code>YOURMAC</code> mot mottagarens tolv tecken från steg 2.</li>
+      <li><b>2.</b> Öppna den i valfri textredigerare och ersätt två strängar överallt där de förekommer: <code>YOUR_RECEIVER</code> med namnet på din mediaspelarentitet och <code>YOURMODEL</code> med din mottagares modell från steg 2.</li>
       <li><b>3.</b> Öppna din dashboard i Home Assistant, välj pennikonen, trepricksmenyn, <b>Raw configuration editor</b> och klistra in den som en vy.</li>
     </ol>
     <div class="note"><b>Dina scen-ID:n kommer inte att stämma.</b> Scenskript döps efter när scenen skapades, så de fyra i filen finns inte i ditt system: de korten visas men gör ingenting. Byt ut deras entitets-ID:n mot dina egna från steg 2, eller ta bort scensektionen och bygg om den med steg 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Om en bricka aldrig lyser</h2>
+      <h2 id="if-a-tile-never-lights-up">Om en bricka aldrig lyser</h2>
     </div>
     <p class="lead">Innan du tror att du byggde fel: en del av dem kan inte lysa, och det är bra att veta vilka.</p>
     <p class="lead">En bricka kan bara visa sitt läge om Home Assistant kan läsa det, och den läser din mottagare från två ställen. Denon AVR-integrationen publicerar grunderna på mediaspelarentiteten. AVR Maestro publicerar resten: den skapar en <b>Status Bridge</b>-sensor, <code>sensor.avr_maestro_your_receiver</code>, och skriver de avläsningar den redan har dit som attribut.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Annat värt att veta</h2>
+      <h2 id="other-things-worth-knowing">Annat värt att veta</h2>
     </div>
     <ul class="plain">
       <li><b>Brickorna blir en tredjedel av den bredd du väntar dig.</b> I en sektion som sträcker sig över 3 kolumner har det interna rutnätet <b>36</b> kolumner, inte 12. För fyra brickor på bredden, ställ in <code>grid_options: {columns: 9}</code>. För sex på bredden, 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vanliga frågor</div>
-      <h2>Dashboarden, besvarad</h2>
+      <h2 id="the-dashboard-answered">Dashboarden, besvarad</h2>
     </div>
     <details open><summary>Behöver jag anpassade kort från HACS för att bygga det här?</summary><div class="body">Inte för att få det att fungera. Varje kontroll på den här sidan körs från ett vanligt knappkort i Home Assistant. Mushroom, button-card, card-mod och apexcharts-card är det som får det att se ut som på skärmbilderna, och varje avsnitt nedan säger vilket det använder och vad du går miste om utan det.</div></details>
     <details><summary>Varför lyser vissa knappar och andra inte?</summary><div class="body">En knapp lyser när Home Assistant kan läsa motsvarande status från din mottagare. Källa, surroundläge, volym och ljud av kommer tillbaka från mottagarens egen mediaspelarentitet, så de markeras. Audyssey-kurva, Dirac-plats, dimmer, eco-läge och högtalarförval publiceras inte av Denon-integrationen, så Home Assistant har inget sätt att veta vilket som är aktivt och knapparna förblir släckta tills du trycker på en.</div></details>
     <details><summary>Kan jag visa den riktiga dB-volymen i stället för en procentsats?</summary><div class="body">Ja. Home Assistant publicerar volume_level som mottagarens huvudvolym delat med 100, och på Denon- och Marantz-mottagare är MV 80 referensen för 0 dB. Alltså är dB lika med volume_level gånger 100, minus 80. Ett volume_level på 0.67 motsvarar huvudvolym 67, vilket är -13.0 dB.</div></details>
-    <details><summary>Stämmer mina entitets-ID:n med dem i den här guiden?</summary><div class="body">Mönstret stämmer, mittendelen gör det inte. AVR Maestro döper sina skript efter mottagarens MAC-adress, så att ett namnbyte uppdaterar samma skript i stället för att skapa en kopia. Ditt ID ser ut som script.avr_maestro_ följt av dina egna tolv tecken och sedan kontrollens namn. Öppna Developer Tools och sedan States i Home Assistant och filtrera på avr_maestro för att se din egen lista.</div></details>
+    <details><summary>Stämmer mina entitets-ID:n med dem i den här guiden?</summary><div class="body">Mönstret gör det, mitten gör det inte. AVR Maestro döper sina skript efter din mottagares modell, så ett namnbyte uppdaterar samma skript i stället för att skapa en kopia. Dina kommer att se ut som script.avrm_ följt av din modell med små bokstäver (en Cinema 30 blir cinema30), sedan kontrollens namn. Öppna Developer Tools och sedan States i Home Assistant och filtrera på avrm_ för att se din egen lista.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Om det inte fungerar</p><ul><li>Inget ljud? Börja med <a href="/sv/guide/no-sound/">Inget ljud</a>.</li><li>Går det inte att ansluta? Gå igenom <a href="/sv/guide/getting-started/">Kom igång</a> en gång till.</li><li>Sitter du fortfarande fast? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Rapportera ett problem</a> och ange vilken mottagare du har.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Mer av guiden</div>
-      <h2>Andra guider för AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Andra guider för AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/sv/guide/getting-started/">Kom igång</a> &middot; <a href="/sv/guide/receivers/">Hantera mottagare</a> &middot; <a href="/sv/guide/navigation/">Navigera i appen</a> &middot; <a href="/sv/guide/search/">Sök</a> &middot; <a href="/sv/guide/home/">Hemskärm</a> &middot; <a href="/sv/guide/volume/">Volymkontroller</a> &middot; <a href="/sv/guide/remote/">Fjärrkontroll</a> &middot; <a href="/sv/guide/multi-zone/">Zoner</a> &middot; <a href="/sv/guide/now-playing/">Spelas nu</a> &middot; <a href="/sv/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/sv/guide/scenes/">Scener</a> &middot; <a href="/sv/guide/sound/">Ljud</a> &middot; <a href="/sv/guide/graphic-eq/">Grafisk EQ</a> &middot; <a href="/sv/guide/speakers/">Högtalare</a> &middot; <a href="/sv/guide/locked-controls/">Varför ett reglage är låst</a> &middot; <a href="/sv/guide/settings/">Inställningar</a> &middot; <a href="/sv/guide/widgets/">Widgetar</a> &middot; <a href="/sv/guide/custom-icons/">Anpassade ikoner</a> &middot; <a href="/sv/guide/on-screen-display/">Skärmvisning</a> &middot; <a href="/sv/guide/languages/">Språk</a> &middot; <a href="/sv/guide/assistant/">Assistenten</a> &middot; <a href="/sv/guide/home-automation/">Hemautomation</a> &middot; <a href="/sv/guide/backup/">Säkerhetskopiering och återställning</a> &middot; <a href="/sv/guide/glossary/">Ordlista</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Senast uppdaterad <time datetime="2026-10-01">1 oktober 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Integritetspolicy</a>
       <a href="https://www.miyarahub.com/terms.html">Användarvillkor</a>
     </div>
-    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och har ingen koppling till och stöds inte av Denon, Marantz, Sound United, Masimo Corporation eller något annat företag som nämns på den här sidan. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey och Nvidia Shield är varumärken eller projekt som tillhör respektive ägare och används här enbart för identifiering.</p>
+    <p class="legal">AVR Maestro är en oberoende app från MiyaraHub Technologies LLC och är inte knuten till eller godkänd av Denon, Marantz, Sound United (ett företag inom HARMAN), Samsung Electronics eller något annat företag som nämns på den här sidan. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey och Nvidia Shield är varumärken eller projekt som tillhör respektive ägare och används här enbart för identifiering.</p>
   </div>
 </footer>
 

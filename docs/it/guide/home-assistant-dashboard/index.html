@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "it"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "I miei ID entità corrisponderanno a quelli di questa guida?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Lo schema sì, la parte centrale no. AVR Maestro assegna agli script il nome basato sull'indirizzo MAC del ricevitore, così una ridenominazione aggiorna lo stesso script invece di duplicarlo. Il tuo sarà script.avr_maestro_ seguito dai tuoi dodici caratteri, poi dal nome del controllo. Apri Strumenti per sviluppatori, poi Stati in Home Assistant, e filtra per avr_maestro per vedere il tuo elenco."
+        "text": "Lo schema resta, la parte centrale no. AVR Maestro dà agli script il nome del modello del tuo ricevitore, quindi una ridenominazione aggiorna lo stesso script invece di duplicarlo. I tuoi si leggeranno script.avrm_ poi il modello in minuscolo (un Cinema 30 diventa cinema30), poi il nome del controllo. Apri Strumenti per sviluppatori e poi Stati in Home Assistant e filtra per avrm_ per vedere il tuo elenco."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="In questa pagina"><p class="otp-title">In questa pagina</p><ol><li><a href="#before-you-start">Prima di iniziare</a></li><li><a href="#install-four-cards-from-hacs">Installa quattro schede da HACS</a></li><li><a href="#find-your-two-entity-ids">Trova i tuoi due ID entità</a></li><li><a href="#create-the-view">Crea la vista</a></li><li><a href="#add-a-control">Aggiungi un controllo</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Fai in modo che si illumini quando è quello attivo</a></li><li><a href="#give-each-section-a-live-header">Dai a ogni sezione un'intestazione in tempo reale</a></li><li><a href="#show-volume-in-db">Mostra il volume in dB</a></li><li><a href="#add-your-scenes">Aggiungi le tue Scene</a></li><li><a href="#add-history">Aggiungi la cronologia</a></li><li><a href="#or-take-the-whole-thing">Oppure prendi tutto quanto</a></li><li><a href="#if-a-tile-never-lights-up">Se un riquadro non si accende mai</a></li><li><a href="#other-things-worth-knowing">Altre cose da sapere</a></li><li><a href="#the-dashboard-answered">La dashboard, in risposta alle domande</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Prima di iniziare</h2>
+      <h2 id="before-you-start">Prima di iniziare</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro è collegato a Home Assistant e si è sincronizzato.</b> <a href="/it/guide/home-automation/">La guida alla configurazione</a> spiega come fare. Dovresti vedere i tuoi controlli in Home Assistant prima di costruirci sopra qualsiasi cosa.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 1</div>
-      <h2>Installa quattro schede da HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Installa quattro schede da HACS</h2>
     </div>
     <p class="lead">Tutte e quattro sono nello store HACS predefinito. In Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Esplora &amp; scarica repository</b>, cerca il nome, premi Scarica, poi ricarica il browser.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 2</div>
-      <h2>Trova i tuoi due ID entità</h2>
+      <h2 id="find-your-two-entity-ids">Trova i tuoi due ID entità</h2>
     </div>
     <p class="lead">Ogni frammento di questa pagina usa due segnaposto. Trovali una volta sola e il resto è copia e incolla.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Impostazioni &rsaquo; Dispositivi &amp; servizi &rsaquo; il tuo ricevitore &rsaquo; l'entità media player. Qualcosa come <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Strumenti per sviluppatori &rsaquo; Stati, e digita <code>avr_maestro</code> nel filtro delle entità. Compare l'intero elenco dei tuoi controlli.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Strumenti per sviluppatori &rsaquo; Stati, e digita <code>avrm_</code> nel filtro delle entità. Compare l'intero elenco dei tuoi controlli.</li>
     </ul>
-    <p class="lead">La parte centrale di ogni ID script è l'indirizzo MAC del tuo ricevitore, dodici caratteri minuscoli, uguali in tutti. Copialo una volta. Ovunque questa pagina scriva <code>MAC</code>, inserisci il tuo.</p>
-    <div class="note"><b>Ignora quelli che riportano <code>unavailable</code>.</b> Le versioni più vecchie davano agli script il nome del ricevitore invece del suo MAC. Se hai sincronizzato allora, quelli vecchi sono ancora in elenco e non funzionano più. Quelli attivi sono quelli con il nome basato sul MAC.</div>
+    <p class="lead">La parte centrale di ogni ID script è il modello del tuo ricevitore in minuscolo, al massimo dodici caratteri (un Cinema 30 diventa <code>cinema30</code>), uguale in tutti. Copialo una volta sola. Ovunque questa pagina scriva <code>MODEL</code>, inserisci il tuo.</p>
+    <div class="note"><b>Ignora quelli che riportano <code>unavailable</code>.</b> Le build più vecchie davano agli script il nome <code>avr_maestro_</code> seguito dal nome o dal MAC del ricevitore. Se hai sincronizzato allora, quelli vecchi potrebbero essere ancora elencati. Quelli attivi iniziano con <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 3</div>
-      <h2>Crea la vista</h2>
+      <h2 id="create-the-view">Crea la vista</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Impostazioni &rsaquo; Dashboard &rsaquo; Aggiungi dashboard &rsaquo; Nuova dashboard da zero. Chiamala come vuoi.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 4</div>
-      <h2>Aggiungi un controllo</h2>
+      <h2 id="add-a-control">Aggiungi un controllo</h2>
     </div>
     <p class="lead">Parti dalla cosa più semplice della bacheca, così sai che i tuoi ID entità sono giusti prima di costruire qualcosa di complicato. Aggiungi una sezione, aggiungi una scheda, Modifica in YAML, incolla:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Home Assistant standard. Nessun HACS necessario.</p>
     <p class="lead">Toccalo. Se il ricevitore cambia, i tuoi ID sono giusti e tutto ciò che segue funzionerà. Se non succede nulla, torna al passaggio 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 5</div>
-      <h2>Fai in modo che si illumini quando è quello attivo</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Fai in modo che si illumini quando è quello attivo</h2>
     </div>
     <p class="lead">Questo è lo schema da imparare, e ogni riquadro di fonte e di surround della bacheca ne è una copia. La scheda invia uno script e si colora in base all'entità del ricevitore, così l'ingresso su cui sei davvero è acceso e gli altri no.</p>
     <figure><img alt="La griglia delle fonti con Nvidia Shield acceso in arancione e gli altri dodici ingressi spenti" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Un riquadro acceso, dodici spenti</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 6</div>
-      <h2>Dai a ogni sezione un'intestazione in tempo reale</h2>
+      <h2 id="give-each-section-a-live-header">Dai a ogni sezione un'intestazione in tempo reale</h2>
     </div>
     <p class="lead">Un titolo semplice è spazio sprecato. Metti il valore in tempo reale sotto di esso e «Fonti» diventa «Fonti / Ora su Nvidia Shield».</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 7</div>
-      <h2>Mostra il volume in dB</h2>
+      <h2 id="show-volume-in-db">Mostra il volume in dB</h2>
     </div>
     <p class="lead">Home Assistant riporta il volume come frazione. Nessuno imposta un ricevitore su «0.67». Una riga di matematica risolve il problema e l'intera sezione comincia a leggersi come un ricevitore.</p>
     <figure><img alt="La sezione del volume: un cursore, su, giù, muto e quattro preset in dB" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Notte, Dialogo, Film e Forte, ciascuno con l'indicazione dei dB che imposta</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 8</div>
-      <h2>Aggiungi le tue Scene</h2>
+      <h2 id="add-your-scenes">Aggiungi le tue Scene</h2>
     </div>
     <p class="lead">Leggi il nome dallo script invece di scriverlo, e rinominare una Scena in AVR Maestro rinomina il riquadro senza modificare la dashboard.</p>
     <figure><img alt="Quattro riquadri di scena, ciascuno con l'elenco delle impostazioni che quella scena ripristina" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Ogni riquadro dice cosa ripristina davvero la sua scena</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Le due chiamate replace() tolgono il prefisso e il nome del ricevitore dal nome descrittivo.</p>
     <p class="lead">Una seconda riga vale il minuto in più. Un muro di pulsanti dai nomi suggestivi non ti dice nulla alle 11 di sera; una riga che spiega cosa ripristina ciascuno ti dice quale premere.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 9</div>
-      <h2>Aggiungi la cronologia</h2>
+      <h2 id="add-history">Aggiungi la cronologia</h2>
     </div>
     <p class="lead">L'entità media player del ricevitore viene registrata da Home Assistant come qualsiasi altra, quindi ottieni gratis una cronologia di ascolto. Tutto ciò che segue proviene da quella sola entità: nessun sensore aggiuntivo, nessun helper, nulla da configurare prima.</p>
     <figure><img alt="Cinque grafici della cronologia: accensione e attività, volume principale in dB, volume per giorno, fonte in uso e modalità surround" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Cinque grafici, un'entità, sette giorni</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Passaggio 10</div>
-      <h2>Oppure prendi tutto quanto</h2>
+      <h2 id="or-take-the-whole-thing">Oppure prendi tutto quanto</h2>
     </div>
     <p class="lead">La vista completa, ogni sezione e ogni scheda, con segnaposto al posto degli ID entità.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Scarica il YAML della vista</a>.</li>
-      <li><b>2.</b> Aprilo in un editor di testo qualsiasi e sostituisci due stringhe, ovunque compaiano: <code>YOUR_RECEIVER</code> con il nome della tua entità media player, e <code>YOURMAC</code> con i dodici caratteri del tuo ricevitore dal passaggio 2.</li>
+      <li><b>2.</b> Aprilo in un qualsiasi editor di testo e sostituisci due stringhe, ovunque compaiano: <code>YOUR_RECEIVER</code> con il nome dell'entità del tuo media player e <code>YOURMODEL</code> con il modello del tuo ricevitore del passaggio 2.</li>
       <li><b>3.</b> In Home Assistant apri la tua dashboard, icona della matita, menu a tre puntini, <b>Editor di configurazione grezza</b>, e incollalo come vista.</li>
     </ol>
     <div class="note"><b>I tuoi ID delle Scene non corrisponderanno.</b> Gli script delle scene prendono il nome dal momento in cui la Scena è stata creata, quindi le quattro del file non esistono nel tuo sistema: quelle schede verranno mostrate ma non faranno nulla. Sostituisci i loro ID entità con i tuoi dal passaggio 2, oppure elimina la sezione Scene e ricostruiscila con il passaggio 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Se un riquadro non si accende mai</h2>
+      <h2 id="if-a-tile-never-lights-up">Se un riquadro non si accende mai</h2>
     </div>
     <p class="lead">Prima di pensare di aver sbagliato qualcosa: alcuni non possono accendersi, ed è utile sapere quali.</p>
     <p class="lead">Un riquadro può mostrare il suo stato solo se Home Assistant riesce a leggerlo, e legge il tuo ricevitore da due posti. L'integrazione Denon AVR pubblica le informazioni di base sull'entità media player. AVR Maestro pubblica il resto: crea un sensore <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, e vi scrive come attributi le letture che già possiede.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Altre cose da sapere</h2>
+      <h2 id="other-things-worth-knowing">Altre cose da sapere</h2>
     </div>
     <ul class="plain">
       <li><b>I riquadri risultano larghi un terzo di quanto ti aspetti.</b> In una sezione che occupa 3 colonne la griglia interna è di <b>36</b> colonne, non 12. Per quattro riquadri in fila, imposta <code>grid_options: {columns: 9}</code>. Per sei in fila, 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Domande frequenti</div>
-      <h2>La dashboard, in risposta alle domande</h2>
+      <h2 id="the-dashboard-answered">La dashboard, in risposta alle domande</h2>
     </div>
     <details open><summary>Mi servono schede personalizzate da HACS per crearla?</summary><div class="body">Non per farla funzionare. Ogni controllo di questa pagina funziona con una semplice scheda pulsante di Home Assistant. Mushroom, button-card, card-mod e apexcharts-card sono ciò che le dà l'aspetto visto negli screenshot, e ogni sezione qui sotto indica quale usa e cosa perdi senza.</div></details>
     <details><summary>Perché alcuni pulsanti si illuminano e altri no?</summary><div class="body">Un pulsante si accende quando Home Assistant riesce a leggere dal tuo ricevitore lo stato corrispondente. Fonte, modalità surround, volume e muto arrivano dall&#x27;entità media player del ricevitore stesso, quindi vengono evidenziati. Curva Audyssey, slot Dirac, dimmer, modalità eco e preset dei diffusori non sono pubblicati dall'integrazione Denon, quindi Home Assistant non ha modo di sapere quale sia attivo e i pulsanti restano spenti finché non ne tocchi uno.</div></details>
     <details><summary>Posso mostrare il volume reale in dB invece di una percentuale?</summary><div class="body">Sì. Home Assistant pubblica volume_level come volume principale del ricevitore diviso per 100, e sui ricevitori Denon e Marantz MV 80 è il riferimento a 0 dB. Quindi dB è uguale a volume_level per 100, meno 80. Un volume_level di 0.67 corrisponde a un volume principale di 67, cioè -13.0 dB.</div></details>
-    <details><summary>I miei ID entità corrisponderanno a quelli di questa guida?</summary><div class="body">Lo schema sì, la parte centrale no. AVR Maestro assegna agli script il nome basato sull&#x27;indirizzo MAC del ricevitore, così una ridenominazione aggiorna lo stesso script invece di duplicarlo. Il tuo sarà script.avr_maestro_ seguito dai tuoi dodici caratteri, poi dal nome del controllo. Apri Strumenti per sviluppatori, poi Stati in Home Assistant, e filtra per avr_maestro per vedere il tuo elenco.</div></details>
+    <details><summary>I miei ID entità corrisponderanno a quelli di questa guida?</summary><div class="body">Lo schema resta, la parte centrale no. AVR Maestro dà agli script il nome del modello del tuo ricevitore, quindi una ridenominazione aggiorna lo stesso script invece di duplicarlo. I tuoi si leggeranno script.avrm_ poi il modello in minuscolo (un Cinema 30 diventa cinema30), poi il nome del controllo. Apri Strumenti per sviluppatori e poi Stati in Home Assistant e filtra per avrm_ per vedere il tuo elenco.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Se non funziona</p><ul><li>Nessun suono? Inizia da <a href="/it/guide/no-sound/">Nessun suono</a>.</li><li>Non riesci a connetterti? Ripercorri <a href="/it/guide/getting-started/">Primi passi</a>.</li><li>Ancora bloccato? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Segnala un problema</a> e indica quale ricevitore hai.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Altre parti della guida</div>
-      <h2>Altre guide di AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Altre guide di AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/it/guide/getting-started/">Per iniziare</a> &middot; <a href="/it/guide/receivers/">Gestione ricevitori</a> &middot; <a href="/it/guide/navigation/">Navigare nell'app</a> &middot; <a href="/it/guide/search/">Cerca</a> &middot; <a href="/it/guide/home/">Schermata Home</a> &middot; <a href="/it/guide/volume/">Controlli del volume</a> &middot; <a href="/it/guide/remote/">Telecomando</a> &middot; <a href="/it/guide/multi-zone/">Zone</a> &middot; <a href="/it/guide/now-playing/">In riproduzione</a> &middot; <a href="/it/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/it/guide/scenes/">Scene</a> &middot; <a href="/it/guide/sound/">Suono</a> &middot; <a href="/it/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/it/guide/speakers/">Diffusori</a> &middot; <a href="/it/guide/locked-controls/">Perché un controllo è bloccato</a> &middot; <a href="/it/guide/settings/">Impostazioni</a> &middot; <a href="/it/guide/widgets/">Widget</a> &middot; <a href="/it/guide/custom-icons/">Icone personalizzate</a> &middot; <a href="/it/guide/on-screen-display/">Display su schermo</a> &middot; <a href="/it/guide/languages/">Lingue</a> &middot; <a href="/it/guide/assistant/">L'assistente</a> &middot; <a href="/it/guide/home-automation/">Automazione domestica</a> &middot; <a href="/it/guide/backup/">Backup e ripristino</a> &middot; <a href="/it/guide/glossary/">Glossario</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Ultimo aggiornamento: <time datetime="2026-10-01">1 ottobre 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Informativa sulla privacy</a>
       <a href="https://www.miyarahub.com/terms.html">Termini di utilizzo</a>
     </div>
-    <p class="legal">AVR Maestro è un'app indipendente di MiyaraHub Technologies LLC e non è affiliata né approvata da Denon, Marantz, Sound United, Masimo Corporation o da qualsiasi altra azienda citata in questa pagina. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey e Nvidia Shield sono marchi o progetti dei rispettivi proprietari, usati qui solo a scopo di identificazione.</p>
+    <p class="legal">AVR Maestro è un'app indipendente di MiyaraHub Technologies LLC e non è affiliata né approvata da Denon, Marantz, Sound United (un'azienda HARMAN), Samsung Electronics o da qualsiasi altra azienda citata in questa pagina. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey e Nvidia Shield sono marchi o progetti dei rispettivi proprietari, citati qui solo a scopo di identificazione.</p>
   </div>
 </footer>
 

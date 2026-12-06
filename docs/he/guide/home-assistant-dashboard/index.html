@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "he"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "האם מזהי הישויות שלי יהיו זהים לאלה שבמדריך?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "התבנית כן, האמצע לא. AVR Maestro נותן לסקריפטים שלו שמות לפי כתובת ה-MAC של המקלט, כך ששינוי שם מעדכן את אותו סקריפט ולא יוצר עותק נוסף. אצלכם זה ייראה כך: script.avr_maestro_ ואחריו שנים-עשר התווים שלכם, ואז שם הפקד. פתחו ב-Home Assistant את Developer Tools ואז States, וסננו לפי avr_maestro כדי לראות את הרשימה שלכם."
+        "text": "התבנית תישאר, האמצע לא. האפליקציה AVR Maestro נותנת לסקריפטים שלה שמות לפי הדגם של המקלט שלכם, כך ששינוי שם מעדכן את אותו סקריפט במקום ליצור עותק נוסף. אצלכם זה ייראה כך: script.avrm_ ואז הדגם שלכם באותיות קטנות (ב-Cinema 30 זה cinema30), ואז שם הפקד. פתחו את Developer Tools ואז States ב-Home Assistant וסננו לפי avrm_ כדי לראות את הרשימה שלכם."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="בדף הזה"><p class="otp-title">בדף הזה</p><ol><li><a href="#before-you-start">לפני שמתחילים</a></li><li><a href="#install-four-cards-from-hacs">התקינו ארבעה כרטיסים מ-HACS</a></li><li><a href="#find-your-two-entity-ids">מצאו את שני מזהי הישויות שלכם</a></li><li><a href="#create-the-view">צרו את התצוגה</a></li><li><a href="#add-a-control">הוסיפו פקד</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">גרמו לו להידלק כשהוא הפעיל</a></li><li><a href="#give-each-section-a-live-header">תנו לכל מדור כותרת חיה</a></li><li><a href="#show-volume-in-db">הציגו עוצמת קול ב-dB</a></li><li><a href="#add-your-scenes">הוסיפו את הסצנות שלכם</a></li><li><a href="#add-history">הוסיפו היסטוריה</a></li><li><a href="#or-take-the-whole-thing">או קחו את הכול</a></li><li><a href="#if-a-tile-never-lights-up">אם אריח אף פעם לא נדלק</a></li><li><a href="#other-things-worth-knowing">עוד דברים שכדאי לדעת</a></li><li><a href="#the-dashboard-answered">לוח הבקרה, בשאלות ותשובות</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>לפני שמתחילים</h2>
+      <h2 id="before-you-start">לפני שמתחילים</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro מקושר ל-Home Assistant וסונכרן.</b> <a href="/he/guide/home-automation/">מדריך ההגדרה</a> מסביר איך. כדאי לוודא שהפקדים שלכם מופיעים ב-Home Assistant לפני שבונים עליהם משהו.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 1</div>
-      <h2>התקינו ארבעה כרטיסים מ-HACS</h2>
+      <h2 id="install-four-cards-from-hacs">התקינו ארבעה כרטיסים מ-HACS</h2>
     </div>
     <p class="lead">כולם נמצאים בחנות ברירת המחדל של HACS. ב-Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, חפשו את השם, לחצו Download, ואז רעננו את הדפדפן.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 2</div>
-      <h2>מצאו את שני מזהי הישויות שלכם</h2>
+      <h2 id="find-your-two-entity-ids">מצאו את שני מזהי הישויות שלכם</h2>
     </div>
     <p class="lead">כל קטע קוד בעמוד הזה משתמש בשני מציינים. מוצאים את שלכם פעם אחת, והשאר זה העתק-הדבק.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; הגדרות &rsaquo; מכשירים &amp; שירותים &rsaquo; המקלט שלכם &rsaquo; ישות נגן המדיה. משהו כמו <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; כלי פיתוח &rsaquo; מצבים, והקלידו <code>avr_maestro</code> במסנן הישויות. כל רשימת הפקדים שלכם תופיע.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; כלי פיתוח &rsaquo; מצבים, והקלידו <code>avrm_</code> במסנן הישויות. כל רשימת הפקדים שלכם תופיע.</li>
     </ul>
-    <p class="lead">האמצע של כל מזהה סקריפט הוא כתובת ה-MAC של המקלט שלכם, שנים-עשר תווים באותיות קטנות, זהה בכולם. מעתיקים אותו פעם אחת. בכל מקום שבו העמוד הזה כותב <code>MAC</code>, שימו את שלכם.</p>
-    <div class="note"><b>התעלמו מכל מזהה שאומר <code>unavailable</code>.</b> גרסאות ישנות נתנו לסקריפטים שמות לפי שם המקלט ולא לפי ה-MAC. אם סנכרנתם אז, הישנים עדיין ברשימה והם מתים. החיים הם אלה שנקראים לפי ה-MAC.</div>
+    <p class="lead">האמצע של כל מזהה סקריפט הוא הדגם של המקלט שלכם באותיות קטנות, עד שתים-עשרה תווים (ב-Cinema 30 זה <code>cinema30</code>), וזהה בכולם. העתיקו אותו פעם אחת. בכל מקום שבו הדף הזה כותב <code>MODEL</code>, הכניסו את שלכם.</p>
+    <div class="note"><b>התעלמו מכל מה שאומר <code>unavailable</code>.</b> גרסאות ישנות קראו לסקריפטים <code>avr_maestro_</code> ואחריו שם המקלט או כתובת ה-MAC שלו. אם סנכרנתם אז, ייתכן שהישנים עדיין מופיעים ברשימה. אלה הפעילים מתחילים ב-<code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 3</div>
-      <h2>צרו את התצוגה</h2>
+      <h2 id="create-the-view">צרו את התצוגה</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch. תנו לו כל שם שתרצו.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 4</div>
-      <h2>הוסיפו פקד</h2>
+      <h2 id="add-a-control">הוסיפו פקד</h2>
     </div>
     <p class="lead">מתחילים עם הדבר הכי פשוט בלוח, כדי לוודא שמזהי הישויות נכונים לפני שבונים משהו מסובך. מוסיפים מדור, מוסיפים כרטיס, Edit in YAML, ומדביקים:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Home Assistant רגיל. בלי HACS.</p>
     <p class="lead">לחצו עליו. אם המקלט משתנה, המזהים שלכם נכונים והכול להלן יעבוד. אם שום דבר לא קורה, חזרו לשלב 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 5</div>
-      <h2>גרמו לו להידלק כשהוא הפעיל</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">גרמו לו להידלק כשהוא הפעיל</h2>
     </div>
     <p class="lead">זו התבנית שכדאי ללמוד, וכל אריח מקור וסראונד בלוח הוא עותק שלה. הכרטיס שולח סקריפט וצובע את עצמו לפי ישות המקלט, כך שהקלט שאתם באמת עליו דלוק והשאר לא.</p>
     <figure><img alt="רשת המקורות עם Nvidia Shield דלוק בכתום ושנים-עשר הקלטים האחרים כהים" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>אריח אחד דלוק, שנים-עשר כהים</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 6</div>
-      <h2>תנו לכל מדור כותרת חיה</h2>
+      <h2 id="give-each-section-a-live-header">תנו לכל מדור כותרת חיה</h2>
     </div>
     <p class="lead">כותרת פשוטה היא שטח מת. שימו מתחתיה את הערך החי, ו"Sources" הופך ל"Sources / Now on Nvidia Shield".</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 7</div>
-      <h2>הציגו עוצמת קול ב-dB</h2>
+      <h2 id="show-volume-in-db">הציגו עוצמת קול ב-dB</h2>
     </div>
     <p class="lead">Home Assistant מדווח עוצמת קול כשבר. אף אחד לא מכוון מקלט ל"0.67". שורה אחת של חשבון מתקנת את זה, וכל המדור מתחיל להיראות כמו מקלט.</p>
     <figure><img alt="מדור עוצמת הקול: סליידר, העלאה, הנמכה, השתקה וארבעה פריסטים ב-dB" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie ו-Loud, כל אחד מסומן ב-dB שהוא קובע</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 8</div>
-      <h2>הוסיפו את הסצנות שלכם</h2>
+      <h2 id="add-your-scenes">הוסיפו את הסצנות שלכם</h2>
     </div>
     <p class="lead">קוראים את השם מהסקריפט במקום להקליד אותו, ושינוי שם של סצנה ב-AVR Maestro משנה את שם האריח בלי שום עריכה בלוח הבקרה.</p>
     <figure><img alt="ארבעה אריחי סצנה, כל אחד מפרט את ההגדרות שהסצנה משחזרת" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>כל אריח אומר מה הסצנה שלו משחזרת בפועל</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">שתי קריאות replace() מקצצות את הקידומת ואת שם המקלט משם הידידותי.</p>
     <p class="lead">שורה שנייה שווה את הדקה הנוספת. קיר של כפתורים בשמות מליציים לא אומר לכם כלום ב-11 בלילה; שורה שאומרת מה כל אחד משחזר אומרת לכם על איזה ללחוץ.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 9</div>
-      <h2>הוסיפו היסטוריה</h2>
+      <h2 id="add-history">הוסיפו היסטוריה</h2>
     </div>
     <p class="lead">ישות נגן המדיה של המקלט נרשמת ב-Home Assistant כמו כל ישות אחרת, ולכן אתם מקבלים היסטוריית האזנה בחינם. כל מה שלהלן מגיע מישות אחת: בלי חיישנים נוספים, בלי עוזרים, בלי שום הגדרה מוקדמת.</p>
     <figure><img alt="חמישה גרפי היסטוריה: הפעלה ופעילות, עוצמה ראשית ב-dB, עוצמה לפי יום, מקור בשימוש ומצב סראונד" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>חמישה גרפים, ישות אחת, שבעה ימים</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שלב 10</div>
-      <h2>או קחו את הכול</h2>
+      <h2 id="or-take-the-whole-thing">או קחו את הכול</h2>
     </div>
     <p class="lead">התצוגה המלאה, כל מדור וכל כרטיס, עם מציינים במקום מזהי ישויות.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>הורידו את קובץ ה-YAML של התצוגה</a>.</li>
-      <li><b>2.</b> פתחו אותו בכל עורך טקסט והחליפו שתי מחרוזות, בכל מקום שבו הן מופיעות: <code>YOUR_RECEIVER</code> בשם ישות נגן המדיה שלכם, ו-<code>YOURMAC</code> בשנים-עשר התווים של המקלט שלכם משלב 2.</li>
+      <li><b>2.</b> פתחו אותו בכל עורך טקסט והחליפו שתי מחרוזות, בכל מקום שבו הן מופיעות: <code>YOUR_RECEIVER</code> בשם של ישות נגן המדיה שלכם, ו-<code>YOURMODEL</code> בדגם המקלט שלכם משלב 2.</li>
       <li><b>3.</b> ב-Home Assistant פתחו את לוח הבקרה, סמל העיפרון, תפריט שלוש הנקודות, <b>Raw configuration editor</b>, והדביקו אותו כתצוגה.</li>
     </ol>
     <div class="note"><b>מזהי הסצנות שלכם לא יתאימו.</b> סקריפטי סצנות נקראים לפי הזמן שבו הסצנה נוצרה, ולכן ארבעת אלה שבקובץ לא קיימים במערכת שלכם: הכרטיסים האלה יוצגו ולא יעשו כלום. החליפו את מזהי הישויות שלהם במזהים שלכם משלב 2, או מחקו את מדור הסצנות ובנו אותו מחדש לפי שלב 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>אם אריח אף פעם לא נדלק</h2>
+      <h2 id="if-a-tile-never-lights-up">אם אריח אף פעם לא נדלק</h2>
     </div>
     <p class="lead">לפני שאתם מניחים שבניתם לא נכון: חלקם לא יכולים להידלק, וכדאי לדעת אילו.</p>
     <p class="lead">אריח יכול להציג מצב רק אם Home Assistant יכול לקרוא אותו, והוא קורא את המקלט שלכם משני מקומות. האינטגרציה Denon AVR מפרסמת את הבסיס בישות נגן המדיה. AVR Maestro מפרסם את השאר: הוא יוצר חיישן <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, וכותב עליו כמאפיינים את הקריאות שכבר יש לו.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>עוד דברים שכדאי לדעת</h2>
+      <h2 id="other-things-worth-knowing">עוד דברים שכדאי לדעת</h2>
     </div>
     <ul class="plain">
       <li><b>האריחים יוצאים בשליש מהרוחב שציפיתם.</b> במדור שפרוס על 3 עמודות הרשת הפנימית היא <b>36</b> עמודות, לא 12. לארבעה אריחים בשורה, הגדירו <code>grid_options: {columns: 9}</code>. לשישה בשורה, 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">שאלות נפוצות</div>
-      <h2>לוח הבקרה, בשאלות ותשובות</h2>
+      <h2 id="the-dashboard-answered">לוח הבקרה, בשאלות ותשובות</h2>
     </div>
     <details open><summary>צריך כרטיסים מותאמים אישית מ-HACS כדי לבנות את זה?</summary><div class="body">לא כדי שזה יעבוד. כל פקד בעמוד הזה פועל מכרטיס כפתור רגיל של Home Assistant. Mushroom, button-card, card-mod ו-apexcharts-card הם מה שגורם לזה להיראות כמו בצילומי המסך, וכל סעיף למטה אומר באיזה מהם הוא משתמש ומה מפסידים בלעדיו.</div></details>
     <details><summary>למה חלק מהכפתורים נדלקים ואחרים לא?</summary><div class="body">כפתור נדלק כש-Home Assistant יכול לקרוא מהמקלט שלכם את המצב המתאים. מקור, מצב סראונד, עוצמת קול והשתקה חוזרים מישות נגן המדיה של המקלט עצמו, ולכן הם מודגשים. עקומת Audyssey, חריץ Dirac, עמעום, מצב אקו ופריסט רמקולים לא מתפרסמים על ידי האינטגרציה של Denon, ולכן ל-Home Assistant אין דרך לדעת איזה מהם פעיל, והכפתורים נשארים כבויים עד שתלחצו על אחד.</div></details>
     <details><summary>אפשר להציג את עוצמת הקול האמיתית ב-dB במקום באחוזים?</summary><div class="body">כן. Home Assistant מפרסם את volume_level כעוצמת הקול הראשית של המקלט חלקי 100, ובמקלטי Denon ו-Marantz הערך MV 80 הוא נקודת הייחוס של 0 dB. כלומר dB שווה ל-volume_level כפול 100, פחות 80. ערך volume_level של 0.67 הוא עוצמה ראשית 67, שהם -13.0 dB.</div></details>
-    <details><summary>האם מזהי הישויות שלי יהיו זהים לאלה שבמדריך?</summary><div class="body">התבנית כן, האמצע לא. AVR Maestro נותן לסקריפטים שלו שמות לפי כתובת ה-MAC של המקלט, כך ששינוי שם מעדכן את אותו סקריפט ולא יוצר עותק נוסף. אצלכם זה ייראה כך: script.avr_maestro_ ואחריו שנים-עשר התווים שלכם, ואז שם הפקד. פתחו ב-Home Assistant את Developer Tools ואז States, וסננו לפי avr_maestro כדי לראות את הרשימה שלכם.</div></details>
+    <details><summary>האם מזהי הישויות שלי יהיו זהים לאלה שבמדריך?</summary><div class="body">התבנית תישאר, האמצע לא. האפליקציה AVR Maestro נותנת לסקריפטים שלה שמות לפי הדגם של המקלט שלכם, כך ששינוי שם מעדכן את אותו סקריפט במקום ליצור עותק נוסף. אצלכם זה ייראה כך: script.avrm_ ואז הדגם שלכם באותיות קטנות (ב-Cinema 30 זה cinema30), ואז שם הפקד. פתחו את Developer Tools ואז States ב-Home Assistant וסננו לפי avrm_ כדי לראות את הרשימה שלכם.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">אם זה לא עובד</p><ul><li>אין צליל? התחילו ב<a href="/he/guide/no-sound/">אין צליל</a>.</li><li>אי אפשר להתחבר? עברו שוב על <a href="/he/guide/getting-started/">תחילת העבודה</a>.</li><li>עדיין תקועים? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">דווחו על בעיה</a> וציינו איזה מקלט יש לכם.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">עוד מהמדריך</div>
-      <h2>מדריכים נוספים של AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">מדריכים נוספים של AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/he/guide/getting-started/">תחילת העבודה</a> &middot; <a href="/he/guide/receivers/">ניהול מקלטים</a> &middot; <a href="/he/guide/navigation/">ניווט באפליקציה</a> &middot; <a href="/he/guide/search/">חיפוש</a> &middot; <a href="/he/guide/home/">מסך הבית</a> &middot; <a href="/he/guide/volume/">פקדי עוצמת קול</a> &middot; <a href="/he/guide/remote/">שלט</a> &middot; <a href="/he/guide/multi-zone/">אזורים</a> &middot; <a href="/he/guide/now-playing/">מתנגן כעת</a> &middot; <a href="/he/guide/radio/">רדיו (FM/AM)</a> &middot; <a href="/he/guide/scenes/">סצנות</a> &middot; <a href="/he/guide/sound/">סאונד</a> &middot; <a href="/he/guide/graphic-eq/">אקולייזר גרפי</a> &middot; <a href="/he/guide/speakers/">רמקולים</a> &middot; <a href="/he/guide/locked-controls/">למה פקד נעול</a> &middot; <a href="/he/guide/settings/">הגדרות</a> &middot; <a href="/he/guide/widgets/">יישומונים</a> &middot; <a href="/he/guide/custom-icons/">אייקונים מותאמים אישית</a> &middot; <a href="/he/guide/on-screen-display/">תצוגה על המסך</a> &middot; <a href="/he/guide/languages/">שפות</a> &middot; <a href="/he/guide/assistant/">העוזר</a> &middot; <a href="/he/guide/home-automation/">אוטומציה ביתית</a> &middot; <a href="/he/guide/backup/">גיבוי ושחזור</a> &middot; <a href="/he/guide/glossary/">מילון מונחים</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">עודכן לאחרונה <time datetime="2026-10-01">1 באוקטובר 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">מדיניות פרטיות</a>
       <a href="https://www.miyarahub.com/terms.html">תנאי שימוש</a>
     </div>
-    <p class="legal">AVR Maestro היא אפליקציה עצמאית של MiyaraHub Technologies LLC ואינה קשורה ל-Denon, Marantz, Sound United, Masimo Corporation או לכל חברה אחרת הנזכרת בדף זה, ואינה מאושרת על ידן. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey ו-Nvidia Shield הם סימנים מסחריים או פרויקטים של בעליהם, ומופיעים כאן לצורכי זיהוי בלבד.</p>
+    <p class="legal">AVR Maestro היא אפליקציה עצמאית של MiyaraHub Technologies LLC, והיא אינה קשורה לחברות הבאות ואינה מאושרת על ידן: Denon, Marantz, Sound United (חברת HARMAN), Samsung Electronics או כל חברה אחרת הנזכרת בעמוד זה. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey וכן Nvidia Shield הם סימנים מסחריים או פרויקטים של בעליהם בהתאמה, ומוזכרים כאן לצורך זיהוי בלבד.</p>
   </div>
 </footer>
 

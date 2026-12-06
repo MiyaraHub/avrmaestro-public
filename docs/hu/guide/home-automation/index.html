@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "hu"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Az AI-asszisztens a fizetős feloldás része?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nem. A készüléken futó AI-asszisztens ingyenes. Az Otthon-automatizálás - Home Assistant, Hubitat, kimenő webhookok és Multi AVR Scene jelenetek - az AVR Maestro egyetlen fizetős feloldása."
+        "text": "Nem. A készüléken futó AI-asszisztens ingyenes. Az Otthon-automatizálás - Home Assistant, Hubitat, kimenő webhookok és Jelenet több AVR-hez jelenetek - az AVR Maestro egyetlen fizetős feloldása."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">Az alkalmazásban: Beállítások, majd Otthon-automatizálás</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Ezen az oldalon"><p class="otp-title">Ezen az oldalon</p><ol><li><a href="#why-it-runs-without-the-app">Miért fut az alkalmazás nélkül</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant, az elejétől a végéig</a></li><li><a href="#build-a-dashboard-worth-looking-at">Építs egy irányítópultot, amire jó ránézni</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Hangszóró-előbeállítások, Dirac és Audyssey is</a></li><li><a href="#home-assistant-can-see-what-is-active">A Home Assistant látja, mi az aktív</a></li><li><a href="#export-sound-modes-rest">Hangmódok exportálása (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">A többi zónád ugyanabból az irányítópultból</a></li><li><a href="#names-that-survive-a-rename">Nevek, amelyek túlélik az átnevezést</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhookok</a></li><li><a href="#setting-one-up-step-by-step">Beállítás lépésről lépésre</a></li><li><a href="#what-actually-gets-sent">Mi kerül tényleges elküldésre</a></li><li><a href="#when-a-webhook-does-not-arrive">Ha egy webhook nem érkezik meg</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Az Otthon-automatizálás az egyetlen feloldás. Az AI-asszisztens ingyenes.</a></li><li><a href="#home-automation-answered">Otthon-automatizálás, megválaszolva</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Miért fut az alkalmazás nélkül</h2>
+      <h2 id="why-it-runs-without-the-app">Miért fut az alkalmazás nélkül</h2>
     </div>
     <p class="lead">A legtöbb integráció a telefonodat teszi közvetítővé: a telefon hallja a parancsot, a telefon küldi el, az automatizálás pedig csak addig működik, amíg a telefon ébren van és a hálózaton.</p>
     <p class="lead">Az AVR Maestro ezt nem csinálja. A jeleneteidet olyan szkriptekké <b>fordítja</b>, amelyek a hubodon élnek, és a hub küldi a parancsokat a készüléked helyi IP-címére. Az alkalmazás dolga a szinkronizálás végén véget ér.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant, az elejétől a végéig</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant, az elejétől a végéig</h2>
     </div>
     <ul class="plain">
       <li><b>1. Először add hozzá a készülékedet a Home Assistant-hoz.</b> Beállítások &rsaquo; Eszközök &amp; szolgáltatások &rsaquo; Integráció hozzáadása &rsaquo; <b>Denon AVR</b> (vagy <b>HEOS</b>), majd a készüléked helyi IP-címe. A Home Assistant létrehoz hozzá egy médialejátszó entitást.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">A szinkronizálás után</div>
-        <h2>Építs egy irányítópultot, amire jó ránézni</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Építs egy irányítópultot, amire jó ránézni</h2>
         <p>A Home Assistantban most már van vezérlő mindenre, amit a készüléknek mondhatsz, de egyáltalán nincs véleménye arról, hogyan rendezd el őket. <a href="/hu/guide/home-assistant-dashboard/">Az irányítópult-példa</a> egy elrendezés a teljes YAML-lal: forrás- és térhatású csempék, amelyek világítanak, ha ők az aktívak, hangerő valódi dB-ben, a saját nevüket olvasó Jeleneteid, és őszinte térkép arról, mit lát és mit nem lát a Home Assistant.</p>
       </div>
       <img alt="Az AVR Maestro szinkronizált vezérlőiből épített Home Assistant irányítópult" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Nem csak jelenetek</div>
-        <h2>Hangszóró-előbeállítások, Dirac és Audyssey is</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Hangszóró-előbeállítások, Dirac és Audyssey is</h2>
         <p>Kapcsold be a <b>Speciális vezérlők szinkronizálása</b> opciót, és az alkalmazás jóval több mint a jeleneteid számára tesz közzé szkriptet: minden Hangszóró-előbeállításhoz, minden Dirac Live szűrőfoglalathoz, minden Audyssey görbéhez. Egy Cinema 30 teljes szinkronizálása hetven fölötti szkriptet hoz létre, így egy irányítópult-gomb vagy egy hangparancs ugyanúgy betölthet egy Dirac szűrőt vagy válthat térkorrekciós görbét, ahogy egy jelenetet hív elő.</p>
       </div>
       <img alt="Az AVR Maestro Home Assistant képernyője bekapcsolt Speciális vezérlők szinkronizálásával" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Olvas, nem csak ír</div>
-        <h2>A Home Assistant látja, mi az aktív</h2>
+        <h2 id="home-assistant-can-see-what-is-active">A Home Assistant látja, mi az aktív</h2>
         <p>Egy szkriptet futtatni lehet, de olvasni nem, így a korai irányítópultok át tudták kapcsolni az Audyssey görbét vagy a Dirac foglalatot, de nem tudták megmutatni, melyik volt bekapcsolva. Az értékek, amelyeket az alkalmazás már birtokol - az élő térhatású mód, az aktív Dirac szűrő, a hangszóró-előbeállítás, a fényerőszabályzó és még tucatnyi más - mostantól attribútumként jelennek meg a készülék állapotszenzorán, így a csempe arra a beállításra világíthat, amely tényleg fut.</p>
       </div>
       <img alt="Az AVR Maestro Hangszóró-előbeállítás, Dirac Live és Audyssey vezérlőszkripteket tesz közzé a Home Assistantban" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Hangmódok szkriptként</div>
-        <h2>Hangmódok exportálása (REST)</h2>
+        <h2 id="export-sound-modes-rest">Hangmódok exportálása (REST)</h2>
         <p>A Home Assistant szakaszban a <b>Hangmódok exportálása (REST)</b> megnyitja a <b>Speciális szkript (REST)</b> részt: egy Home Assistant szkriptet minden, a készüléked által listázott hangmódhoz, így egy irányítópult-gomb vagy egy automatizálás közvetlenül választhat térhatású módot. Az app a listát a készülékről olvassa, ezért előbb kapcsold be a készüléket, és nyisd meg egyszer a <a href="/hu/guide/sound/">Hang fület</a>; addig inkább erre kér, mintsem üres listát exportálna.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Minden helyiség</div>
-        <h2>A többi zónád ugyanabból az irányítópultból</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">A többi zónád ugyanabból az irányítópultból</h2>
         <p>A Zóna 2 és Zóna 3 tápellátása, hangereje és némítása külön szkriptként jelenik meg, így a terasz vagy egy második helyiség úgy válaszol egy irányítópultra vagy hangasszisztensre, ahogy a főzóna mindig is. Csak azokhoz a zónákhoz készülnek gombok, amelyeket a készüléked ténylegesen jelent, így egy kétzónás készüléken sosem lesz Zóna 3.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Szkript- és entitásazonosítók</div>
-        <h2>Nevek, amelyek túlélik az átnevezést</h2>
+        <h2 id="names-that-survive-a-rename">Nevek, amelyek túlélik az átnevezést</h2>
         <p>A szkriptek a jelenetről és a készülék MAC-címéről kapják a nevüket, így a jelenet vagy a készülék átnevezése ugyanazt a szkriptet frissíti, ahelyett hogy másodikat hozna létre.</p>
         <p>Ha egy irányítópult-gomb, egy automatizálás vagy egy hangalias a jelenetről és a készülékről elnevezett szkriptet hív, a következő szinkronizálás ezt a szkriptet a MAC-címről elnevezettre cseréli. <b>Irányítsd át egyszer</b>: nyisd meg a szkriptet a Home Assistantban, nézd meg az aktuális entitásazonosítóját, és azt használd.</p>
         <p>A készülékből beolvasott entitások - harminckét karakternyi gépi azonosító helyett <code>cinema30</code> - hogy a lista olvasható legyen, és az automatikus kiegészítés megtalálja őket. Az automatizálásaid által már használt entitásazonosítók továbbra is működnek.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhookok</h2>
+      <h2 id="webhooks">Webhookok</h2>
     </div>
     <p class="lead">A Home Assistant és a Hubitat parancsokat küld <em>a</em> készüléknek. A webhookok a másik irányba mennek: ha a készülék csinál valamit, szólnak róla bárki másnak. Kapcsold be a készüléket, és az AVR Maestro egy kis üzenetet küld egy általad választott címre - ez az üzenet a webhook.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="Az Automatizálási trigger hozzáadása lap: kiváltó esemény, hová küldje, és egy webhook-azonosító" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>Egy esemény, egy cél, egy azonosító</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">A négy trigger</h3>
+    <h3 style="margin-top:34px">A tizenhárom trigger</h3>
+    <p class="lead">A Zóna 2 és a Zóna 3 triggerei csak akkor érhetők el, ha a készülékednek van ilyen zónája. A formátum-trigger egyszer sül el, amikor a formátum megjelenik, és a formátumok azután kerülnek a listába, hogy a készülék jelentette őket.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Kiváltó esemény</th><th>Akkor aktiválódik, amikor</th><th>Szűkíthető erre</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Készülék kikapcsolva</td><td>A készülék készenléti állapotba lép</td><td>-</td></tr>
         <tr><td>Aktív bemenet módosult</td><td>A kiválasztott forrás megváltozik</td><td>Egy bemenet, itt: <em>Csak ennél a bemeneti forrásnál aktiválódjon</em></td></tr>
         <tr><td>Jelenet előhívva</td><td>Egy Jelenet alkalmazásra kerül</td><td>Egy jelenet, itt: <em>Jelenet kiválasztása</em></td></tr>
+        <tr><td>A Zóna 2 bekapcsolt</td><td>A Zóna 2 bekapcsol</td><td>-</td></tr>
+        <tr><td>A Zóna 2 kikapcsolt</td><td>A Zóna 2 kikapcsol</td><td>-</td></tr>
+        <tr><td>A Zóna 3 bekapcsolt</td><td>A Zóna 3 bekapcsol</td><td>-</td></tr>
+        <tr><td>A Zóna 3 kikapcsolt</td><td>A Zóna 3 kikapcsol</td><td>-</td></tr>
+        <tr><td>HDMI-jel megjelent</td><td>Videojel érkezik a HDMI-bemenetre</td><td>-</td></tr>
+        <tr><td>HDMI-jel megszűnt</td><td>A videojel megszűnik</td><td>-</td></tr>
+        <tr><td>A jelformátum megváltozott</td><td>A bejövő formátum megváltozik</td><td>Egy formátum (Dolby Atmos, DTS:X, Dolby Vision, HDR vagy 4K) az <em>Csak ennél a formátumnál</em> beállításnál</td></tr>
+        <tr><td>Készülék elnémítva</td><td>A készülék el van némítva</td><td>-</td></tr>
+        <tr><td>Készülék némítása megszüntetve</td><td>A készülék némítása meg van szüntetve</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">A bemeneti lista az, amelyet a saját készüléked jelent, így már tükrözi az átnevezett vagy elrejtett forrásokat. A jelenetlista a saját jeleneteidből áll.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Beállítás lépésről lépésre</h2>
+      <h2 id="setting-one-up-step-by-step">Beállítás lépésről lépésre</h2>
     </div>
     <p class="lead">Ez a Home Assistant útvonal, amelyet a legtöbben szeretnének. Először a Home Assistant felével végezz - az alkalmazásnak kell valami, amire mutathat.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">Állítsd a <b>Hová legyen elküldve</b> mezőt <b>Egyéb</b> értékre, és illessz be egy teljes URL-t a <b>Webhook URL</b> mezőbe. Bármi működik, ami fogad egy POST kérést - egy Node-RED folyamat, egy IFTTT applet, egy szkript egy NAS-on, egy Hubitat Maker API végpont. Ez az útvonal pontosan úgy tárolja a címet, ahogy beírtad, így ha a cél elköltözik, a triggert kell szerkesztened.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Mi kerül tényleges elküldésre</h2>
+      <h2 id="what-actually-gets-sent">Mi kerül tényleges elküldésre</h2>
     </div>
     <p class="lead">Egy kis JSON-törzs. Ugyanezen a képernyőn a <b>Mit küld</b> kártya érthető nyelven elmondja a kiválasztott triggerhez, így soha nem kell találgatnod - és az automatizálásod ezeket a mezőneveket olvassa:</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Ha egy webhook nem érkezik meg</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Ha egy webhook nem érkezik meg</h2>
     </div>
     <p class="lead">Az ellenőrzés érdemes sorrendje ez, mert az első kettő szinte mindig az oka:</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Mi fizetős és mi nem</div>
-        <h2>Az Otthon-automatizálás az egyetlen feloldás. Az AI-asszisztens ingyenes.</h2>
-        <p>Az <b>Otthon-automatizálás (Pro)</b> - Home Assistant, Hubitat, kimenő webhookok és Multi AVR Scene jelenetek - egyszeri feloldás. Az AVR Maestro minden más funkciója, a készüléken futó AI-asszisztenssel együtt, az alkalmazás része.</p>
-        <p>Egy <a href="/hu/guide/scenes/#multi-avr">Multi AVR Scene</a> egyetlen koppintással beállít két vagy több vevőkészüléket, mindegyiket a saját Jelenetével. Az egyetlen vevőkészülékre szóló Jelenetek ingyenesek maradnak.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Az Otthon-automatizálás az egyetlen feloldás. Az AI-asszisztens ingyenes.</h2>
+        <p>Az <b>Otthon-automatizálás (Pro)</b> - Home Assistant, Hubitat, kimenő webhookok és Jelenet több AVR-hez jelenetek - egyszeri feloldás. Az AVR Maestro minden más funkciója, a készüléken futó AI-asszisztenssel együtt, az alkalmazás része.</p>
+        <p>Egy <a href="/hu/guide/scenes/#multi-avr">Jelenet több AVR-hez</a> egyetlen koppintással beállít két vagy több vevőkészüléket, mindegyiket a saját Jelenetével. Az egyetlen vevőkészülékre szóló Jelenetek ingyenesek maradnak.</p>
         <p>Már megvetted, ezen az eszközön vagy egy másikon ugyanazzal az áruházi fiókkal? Koppints a <b>Vásárlások visszaállítása</b> gombra a feloldó gomb alatt.</p>
         <p>A hangvezérlés a hubodon keresztül, az Otthon-automatizálás <em>által</em> éri el a készüléket. Az AVR Maestro nem futtat saját hangfelismerést.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Gyakori kérdések</div>
-      <h2>Otthon-automatizálás, megválaszolva</h2>
+      <h2 id="home-automation-answered">Otthon-automatizálás, megválaszolva</h2>
     </div>
     <details open><summary>Be kell lennie kapcsolva a telefonomnak a hangvezérléshez?</summary><div class="body">Nem. Az AVR Maestro a jeleneteidet natív Home Assistant szkriptekké fordítja. A Home Assistant közvetlenül a helyi hálózaton beszél a készülékkel, így a telefonod lehet kikapcsolva, alvó módban, vagy akár egy másik országban.</div></details>
     <details><summary>Mely hangasszisztensek vezérelhetik a készülékemet?</summary><div class="body">Amelyiket már használod. Az AVR Maestro nem tesz hozzá saját hangréteget - szkripteket tesz közzé a Home Assistantban vagy a Hubitatban, és ezeket a már megbízott hubod teszi elérhetővé az Alexa, a Google Assistant vagy a Siri Shortcuts számára.</div></details>
-    <details><summary>Az AI-asszisztens a fizetős feloldás része?</summary><div class="body">Nem. A készüléken futó AI-asszisztens ingyenes. Az Otthon-automatizálás - Home Assistant, Hubitat, kimenő webhookok és Multi AVR Scene jelenetek - az AVR Maestro egyetlen fizetős feloldása.</div></details>
+    <details><summary>Az AI-asszisztens a fizetős feloldás része?</summary><div class="body">Nem. A készüléken futó AI-asszisztens ingyenes. Az Otthon-automatizálás - Home Assistant, Hubitat, kimenő webhookok és Jelenet több AVR-hez jelenetek - az AVR Maestro egyetlen fizetős feloldása.</div></details>
     <details><summary>Elhagy valami az otthoni hálózatomat?</summary><div class="body">A vezérléshez nem. Az alkalmazás a saját hálózatodon beszél a készülékeddel és a hubbal. Semmi sem megy át MiyaraHub szerveren. A webhook oda megy, ahova te irányítod, ez a te döntésed.</div></details>
     <details><summary>Más eszközön vagy újratelepítés után vásároltad meg az Otthon-automatizálást?</summary><div class="body">Nyisd meg a <i>Beállítások &rsaquo; Otthon-automatizálás (Pro)</i> menüt, és koppints a <b>Vásárlások visszaállítása</b> gombra a feloldó gomb alatt. Ha korábban ugyanazzal az áruházi fiókkal vetted meg a feloldást, újabb fizetés nélkül visszajön.</div></details>
     <details><summary>Hol tárolódnak a Home Assistant és a Hubitat tokenjeim?</summary><div class="body">Az eszközöd biztonságos tárhelyén: Androidon a Keystore-ban, iPhone-on, iPaden és Macen a Keychainben, nem az alkalmazás szokásos beállításai között. Az alkalmazásadatok visszaállítása ezeket is törli, az Android pedig nem másolja az alkalmazás adatait a Google Drive-biztonsági mentésbe. Ha olyan hub- vagy webhookcímet írsz be, amely az interneten van és http://-vel kezdődik, az alkalmazás figyelmeztet, hogy a tokened és az adataid titkosítatlanul haladnának át az interneten, és https://-t javasol. A saját hálózatodon lévő címeknél a figyelmeztetés soha nem jelenik meg.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Ha nem működik</p><ul><li>Nincs hang? Kezdd a <a href="/hu/guide/no-sound/">Nincs hang</a> résszel.</li><li>Nem tudsz csatlakozni? Menj végig újra az <a href="/hu/guide/getting-started/">Első lépések</a> részen.</li><li>Még mindig elakadtál? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Jelents egy problémát</a>, és írd meg, milyen vevőkészületed van.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Az útmutató további részei</div>
-      <h2>További AVR Maestro útmutatók</h2>
+      <h2 id="other-avr-maestro-guides">További AVR Maestro útmutatók</h2>
     </div>
     <p class="lead"><a href="/hu/guide/getting-started/">Első lépések</a> &middot; <a href="/hu/guide/receivers/">Készülékek kezelése</a> &middot; <a href="/hu/guide/navigation/">Navigálás az appban</a> &middot; <a href="/hu/guide/search/">Keresés</a> &middot; <a href="/hu/guide/home/">Kezdőképernyő</a> &middot; <a href="/hu/guide/volume/">Hangerő-vezérlők</a> &middot; <a href="/hu/guide/remote/">Távvezérlő</a> &middot; <a href="/hu/guide/multi-zone/">Zónák</a> &middot; <a href="/hu/guide/now-playing/">Most játszott média</a> &middot; <a href="/hu/guide/radio/">Rádió (FM/AM)</a> &middot; <a href="/hu/guide/scenes/">Jelenetek</a> &middot; <a href="/hu/guide/sound/">Hang</a> &middot; <a href="/hu/guide/graphic-eq/">Grafikus EQ</a> &middot; <a href="/hu/guide/speakers/">Hangszórók</a> &middot; <a href="/hu/guide/locked-controls/">Miért zárolt egy vezérlő</a> &middot; <a href="/hu/guide/settings/">Beállítások</a> &middot; <a href="/hu/guide/widgets/">Modulok</a> &middot; <a href="/hu/guide/custom-icons/">Egyéni ikonok</a> &middot; <a href="/hu/guide/on-screen-display/">Képernyőkijelzés (OSD)</a> &middot; <a href="/hu/guide/languages/">Nyelvek</a> &middot; <a href="/hu/guide/assistant/">Az asszisztens</a> &middot; <a href="/hu/guide/home-assistant-dashboard/">Home Assistant irányítópult</a> &middot; <a href="/hu/guide/backup/">Mentés és visszaállítás</a> &middot; <a href="/hu/guide/glossary/">Szójegyzék</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Utolsó frissítés: <time datetime="2026-11-16">2026. november 16.</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/hu/">Kezdőlap</a> <a href="/hu/guide/">Felhasználói útmutató</a> <a href="/hu/guide/home-assistant-troubleshooting/">Home Assistant hibaelhárítás</a> &middot; <a href="/hu/guide/getting-started/">Első lépések</a> <a href="/hu/receivers/">Készülékek</a> <a href="/hu/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/hu/audyssey-vs-dirac/">Audyssey és Dirac</a> <a href="/hu/best-denon-marantz-app/">Miért érdemes váltani</a> <a href="/hu/help/">Súgó</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Adatvédelmi irányelvek</a> <a href="https://www.miyarahub.com/terms.html">Felhasználási feltételek</a>
     </div>
-    <p class="legal">Az AVR Maestro a MiyaraHub Technologies LLC független alkalmazása, amely nem áll kapcsolatban a következő cégekkel, és azok nem támogatják: Denon, Marantz, Sound United, Masimo Corporation, illetve az oldalon megnevezett más cégek. A Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant és Siri a megfelelő tulajdonosok védjegyei, itt kizárólag azonosításra használjuk őket.</p>
+    <p class="legal">Az AVR Maestro a MiyaraHub Technologies LLC független alkalmazása, amely nem áll kapcsolatban a következő vállalatokkal, és tőlük nem kapott támogatást: Denon, Marantz, Sound United (a HARMAN vállalata), Samsung Electronics, valamint az ezen az oldalon említett bármely más vállalat. A Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant és Siri a megfelelő tulajdonosok védjegyei, és itt kizárólag azonosítás céljából szerepelnek.</p>
   </div>
 </footer>
 

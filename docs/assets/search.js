@@ -1,4 +1,70 @@
 (function () {
+  var STOP = {a:1,an:1,the:1,to:1,my:1,of:1,for:1,from:1,in:1,on:1,is:1,it:1,how:1,do:1,i:1,can:1,with:1,and:1,or:1,at:1,me:1};
+
+  function near(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var low = i;
+      for (j = 1; j <= b.length; j++) {
+        var c = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) c = Math.min(c, prev2[j - 2] + 1);
+        cur[j] = c;
+        if (c < low) low = c;
+      }
+      if (low > max) return false;
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length] <= max;
+  }
+  var prev2 = [];
+
+  var FIELDS = [["t", 8], ["h", 4], ["k", 2], ["b", 1]];
+
+  function fuzzy(term, text) {
+    if (term.length < 5) return false;
+    var max = term.length > 8 ? 2 : 1, words = text.split(" ");
+    for (var i = 0; i < words.length; i++) if (near(term, words[i], max) || (words[i].length > term.length && near(term, words[i].slice(0, term.length + 1), max))) return true;
+    return false;
+  }
+
+  function score(p, term) {
+    var best = 0;
+    FIELDS.forEach(function (f) {
+      var text = (f[0] === "t" ? p.t : p[f[0]] || "").toLowerCase();
+      if (text.indexOf(term) >= 0) best = Math.max(best, f[1]);
+    });
+    if (!best && p.u.toLowerCase().indexOf(term) >= 0) best = 1;
+    if (best) return best;
+    FIELDS.forEach(function (f) {
+      var text = (f[0] === "t" ? p.t : p[f[0]] || "").toLowerCase();
+      if (fuzzy(term, text)) best = Math.max(best, f[1] / 2);
+    });
+    return best;
+  }
+
+  function rank(idx, q) {
+    var all = q.toLowerCase().replace(/['\u2019]/g, "").split(/\s+/).filter(Boolean);
+    var terms = all.filter(function (t) { return !STOP[t]; });
+    if (!terms.length) terms = all;
+    if (!terms.length) return [];
+    var need = Math.max(1, Math.ceil(terms.length * 0.6));
+    return idx.map(function (p) {
+      var s = 0, hit = 0;
+      terms.forEach(function (t) { var v = score(p, t); if (v) { hit++; s += v; } });
+      if (hit < need) return null;
+      for (var i = 0; i + 1 < terms.length; i++) {
+        var pair = terms[i] + " " + terms[i + 1];
+        if ((p.t.toLowerCase() + " " + (p.h || "") + " " + (p.k || "")).indexOf(pair) >= 0) s += 6;
+      }
+      return { p: p, s: s, hit: hit };
+    }).filter(Boolean).sort(function (a, b) { return b.hit - a.hit || b.s - a.s; }).map(function (x) { return x.p; });
+  }
+  if (typeof module !== "undefined" && module.exports) { module.exports = { rank: rank }; }
+  if (typeof document === "undefined") return;
   var LANG = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   var UI = (document.getElementById("m") || { dataset: {} }).dataset;
   var INDEX_URL = LANG === "en" ? "/assets/search-index.json" : "/assets/search-index." + LANG + ".json";
@@ -34,20 +100,7 @@
     }).catch(function () { loading = false; });
   }
 
-  function search(q) {
-    var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (!terms.length) return [];
-    return idx.map(function (p) {
-      var hay = (p.t + " " + p.k + " " + p.u).toLowerCase();
-      var score = 0, ok = true;
-      terms.forEach(function (t) {
-        var i = hay.indexOf(t);
-        if (i < 0) { ok = false; return; }
-        score += (p.t.toLowerCase().indexOf(t) >= 0 ? 5 : 1);
-      });
-      return ok ? { p: p, s: score } : null;
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 8).map(function (x) { return x.p; });
-  }
+  function search(q) { return rank(idx, q).slice(0, 8); }
 
   function build() {
     var nav = document.querySelector("header.nav .wrap") || document.querySelector("header .wrap");

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "uk"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Чи збігатимуться мої ID сутностей з тими, що в цьому посібнику?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Шаблон збігатиметься, середня частина - ні. AVR Maestro називає свої скрипти за MAC-адресою ресивера, тому перейменування оновлює той самий скрипт, а не створює його копію. У вас це буде script.avr_maestro_, далі ваші дванадцять символів, далі назва елемента керування. Відкрийте Developer Tools, потім States у Home Assistant і відфільтруйте за avr_maestro, щоб побачити власний список."
+        "text": "Початок і кінець ідентифікатора залишаються незмінними, а середня частина - ні. AVR Maestro називає свої скрипти за моделлю вашого ресивера, тому перейменування оновлює той самий скрипт, а не створює його копію. У вас він матиме вигляд script.avrm_, далі модель малими літерами (Cinema 30 - це cinema30), потім назва елемента керування. Відкрийте Developer Tools, потім States у Home Assistant і відфільтруйте за avrm_, щоб побачити власний список."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="На цій сторінці"><p class="otp-title">На цій сторінці</p><ol><li><a href="#before-you-start">Перш ніж почати</a></li><li><a href="#install-four-cards-from-hacs">Установіть чотири картки з HACS</a></li><li><a href="#find-your-two-entity-ids">Знайдіть свої два ID сутностей</a></li><li><a href="#create-the-view">Створіть подання</a></li><li><a href="#add-a-control">Додайте елемент керування</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Нехай світиться, коли це поточний вхід</a></li><li><a href="#give-each-section-a-live-header">Дайте кожному розділу живий заголовок</a></li><li><a href="#show-volume-in-db">Показуйте гучність у dB</a></li><li><a href="#add-your-scenes">Додайте свої сцени</a></li><li><a href="#add-history">Додайте історію</a></li><li><a href="#or-take-the-whole-thing">Або візьміть усе одразу</a></li><li><a href="#if-a-tile-never-lights-up">Якщо плитка ніколи не світиться</a></li><li><a href="#other-things-worth-knowing">Інше, що варто знати</a></li><li><a href="#the-dashboard-answered">Дашборд: відповіді на запитання</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Перш ніж почати</h2>
+      <h2 id="before-you-start">Перш ніж почати</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro підключено до Home Assistant, і синхронізацію виконано.</b> <a href="/uk/guide/home-automation/">Посібник із налаштування</a> розповідає, як це зробити. Перш ніж будувати щось на їхній основі, переконайтеся, що ваші елементи керування видно в Home Assistant.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 1</div>
-      <h2>Установіть чотири картки з HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Установіть чотири картки з HACS</h2>
     </div>
     <p class="lead">Усі чотири є в стандартному магазині HACS. У Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, знайдіть назву, натисніть Download, потім перезавантажте браузер.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 2</div>
-      <h2>Знайдіть свої два ID сутностей</h2>
+      <h2 id="find-your-two-entity-ids">Знайдіть свої два ID сутностей</h2>
     </div>
     <p class="lead">Кожен фрагмент на цій сторінці використовує два заповнювачі. Знайдіть свої один раз - і решта зводиться до копіювання та вставлення.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Налаштування &rsaquo; Пристрої &amp; служби &rsaquo; ваш ресивер &rsaquo; сутність медіаплеєра. Щось на кшталт <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Інструменти розробника &rsaquo; Стани, і введіть <code>avr_maestro</code> у фільтр сутностей. Відобразиться весь список ваших елементів керування.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Інструменти розробника &rsaquo; Стани, і введіть <code>avrm_</code> у фільтр сутностей. Відобразиться весь список ваших елементів керування.</li>
     </ul>
-    <p class="lead">Середня частина кожного ID скрипта - це MAC-адреса вашого ресивера: дванадцять символів нижнього регістру, однакові в усіх. Скопіюйте її один раз. Скрізь, де ця сторінка пише <code>MAC</code>, підставте свою.</p>
-    <div class="note"><b>Ігноруйте ті, де є <code>unavailable</code>.</b> Старіші збірки називали скрипти за назвою ресивера, а не за його MAC-адресою. Якщо ви синхронізували тоді, ці старі скрипти досі в списку, але вони мертві. Живі - ті, що названі за MAC-адресою.</div>
+    <p class="lead">Середня частина кожного ідентифікатора скрипта - це модель вашого ресивера малими літерами, не більш як дванадцять символів (для Cinema 30 це <code>cinema30</code>), однакова в усіх скриптів. Скопіюйте її один раз. Скрізь, де на цій сторінці написано <code>MODEL</code>, підставляйте своє значення.</p>
+    <div class="note"><b>Ігноруйте всі, де є <code>unavailable</code>.</b> Старіші збірки називали скрипти <code>avr_maestro_</code> з назвою ресивера або його MAC-адресою. Якщо ви синхронізували тоді, ці старіші скрипти можуть досі бути в списку. Актуальні починаються з <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 3</div>
-      <h2>Створіть подання</h2>
+      <h2 id="create-the-view">Створіть подання</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch. Назвіть його як завгодно.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 4</div>
-      <h2>Додайте елемент керування</h2>
+      <h2 id="add-a-control">Додайте елемент керування</h2>
     </div>
     <p class="lead">Почніть із найпростішого на дошці, щоб переконатися, що ваші ID сутностей правильні, перш ніж будувати щось складне. Додайте розділ, додайте картку, Edit in YAML, вставте:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Стандартний Home Assistant. HACS не потрібен.</p>
     <p class="lead">Натисніть на неї. Якщо ресивер реагує, ваші ID правильні й усе нижче працюватиме. Якщо нічого не відбувається, поверніться до кроку 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 5</div>
-      <h2>Нехай світиться, коли це поточний вхід</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Нехай світиться, коли це поточний вхід</h2>
     </div>
     <p class="lead">Це шаблон, який варто засвоїти: кожна плитка джерела й об'ємного звуку на дошці - його копія. Картка надсилає скрипт і забарвлюється за сутністю ресивера, тож підсвічується вхід, на якому ви справді перебуваєте, а решта - ні.</p>
     <figure><img alt="Сітка джерел, у якій Nvidia Shield підсвічено оранжевим, а решта дванадцять входів темні" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Одна підсвічена плитка, дванадцять темних</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 6</div>
-      <h2>Дайте кожному розділу живий заголовок</h2>
+      <h2 id="give-each-section-a-live-header">Дайте кожному розділу живий заголовок</h2>
     </div>
     <p class="lead">Простий заголовок - це марний простір. Додайте під ним живе значення, і «Sources» перетвориться на «Sources / Now on Nvidia Shield».</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 7</div>
-      <h2>Показуйте гучність у dB</h2>
+      <h2 id="show-volume-in-db">Показуйте гучність у dB</h2>
     </div>
     <p class="lead">Home Assistant повідомляє гучність як дріб. Ніхто не виставляє ресивер на «0.67». Один рядок математики це виправляє, і весь розділ починає виглядати як справжній ресивер.</p>
     <figure><img alt="Розділ гучності: повзунок, збільшення, зменшення, вимкнення звуку та чотири пресети в dB" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie і Loud, кожен із підписом dB, яке він встановлює</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 8</div>
-      <h2>Додайте свої сцени</h2>
+      <h2 id="add-your-scenes">Додайте свої сцени</h2>
     </div>
     <p class="lead">Беріть назву зі скрипта, а не вводьте вручну, і перейменування сцени в AVR Maestro перейменує плитку без жодних змін у дашборді.</p>
     <figure><img alt="Чотири плитки сцен, кожна зі списком налаштувань, які ця сцена відновлює" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Кожна плитка каже, що саме відновлює її сцена</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Два виклики replace() обрізають префікс і назву ресивера з зручної назви.</p>
     <p class="lead">Другий рядок вартий зайвої хвилини. Стіна ефектно названих кнопок об 11 вечора нічого не підкаже, а рядок із описом того, що відновлює кожна, підкаже, яку натиснути.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 9</div>
-      <h2>Додайте історію</h2>
+      <h2 id="add-history">Додайте історію</h2>
     </div>
     <p class="lead">Сутність медіаплеєра ресивера Home Assistant записує, як і будь-яку іншу, тож історію прослуховування ви отримуєте безкоштовно. Усе нижче походить із цієї однієї сутності: жодних додаткових сенсорів, жодних помічників, нічого не потрібно налаштовувати заздалегідь.</p>
     <figure><img alt="П'ять графіків історії: живлення й активність, основна гучність у dB, гучність за днями, використане джерело та режим об'ємного звуку" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>П'ять графіків, одна сутність, сім днів</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Крок 10</div>
-      <h2>Або візьміть усе одразу</h2>
+      <h2 id="or-take-the-whole-thing">Або візьміть усе одразу</h2>
     </div>
     <p class="lead">Повне подання, кожен розділ і кожна картка, із заповнювачами замість ID сутностей.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Завантажте YAML-файл подання</a>.</li>
-      <li><b>2.</b> Відкрийте його в будь-якому текстовому редакторі й замініть два рядки скрізь, де вони трапляються: <code>YOUR_RECEIVER</code> - на назву сутності вашого медіаплеєра, а <code>YOURMAC</code> - на дванадцять символів вашого ресивера з кроку 2.</li>
+      <li><b>2.</b> Відкрийте його в будь-якому текстовому редакторі та замініть два рядки скрізь, де вони трапляються: <code>YOUR_RECEIVER</code> на назву вашого елемента media player і <code>YOURMODEL</code> на модель вашого ресивера з кроку 2.</li>
       <li><b>3.</b> У Home Assistant відкрийте свій дашборд, значок олівця, меню з трьома крапками, <b>Raw configuration editor</b>, і вставте його як подання.</li>
     </ol>
     <div class="note"><b>Ваші ID сцен не збігатимуться.</b> Скрипти сцен названі за часом створення сцени, тож чотирьох зі стандартного файлу у вашій системі не існує: ці картки відобразяться, але нічого не робитимуть. Замініть їхні ID сутностей власними з кроку 2 або видаліть розділ Scenes і відновіть його за кроком 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Якщо плитка ніколи не світиться</h2>
+      <h2 id="if-a-tile-never-lights-up">Якщо плитка ніколи не світиться</h2>
     </div>
     <p class="lead">Перш ніж вирішити, що ви зробили щось не так: деякі плитки не можуть засвітитися, і варто знати, які саме.</p>
     <p class="lead">Плитка може показати свій стан, лише якщо Home Assistant може його прочитати, а ваш ресивер він читає з двох місць. Інтеграція Denon AVR публікує основні дані на сутності медіаплеєра. AVR Maestro публікує решту: він створює сенсор <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, і записує на нього як атрибути показання, які вже має.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Інше, що варто знати</h2>
+      <h2 id="other-things-worth-knowing">Інше, що варто знати</h2>
     </div>
     <ul class="plain">
       <li><b>Плитки виходять втричі вужчими, ніж ви очікуєте.</b> У розділі на 3 колонки внутрішня сітка має <b>36</b> колонок, а не 12. Для чотирьох плиток у ряд встановіть <code>grid_options: {columns: 9}</code>. Для шести у ряд - 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Поширені запитання</div>
-      <h2>Дашборд: відповіді на запитання</h2>
+      <h2 id="the-dashboard-answered">Дашборд: відповіді на запитання</h2>
     </div>
     <details open><summary>Чи потрібні для цього власні картки з HACS?</summary><div class="body">Щоб усе працювало - ні. Кожен елемент керування на цій сторінці працює зі звичайної кнопкової картки Home Assistant. Mushroom, button-card, card-mod і apexcharts-card лише надають їй такого вигляду, як на знімках екрана, а в кожному розділі нижче сказано, яку з них він використовує і що ви втратите без неї.</div></details>
     <details><summary>Чому одні кнопки підсвічуються, а інші ні?</summary><div class="body">Кнопка підсвічується, коли Home Assistant може прочитати відповідний стан вашого ресивера. Джерело, режим об'ємного звуку, гучність і вимкнення звуку надходять із власної сутності медіаплеєра ресивера, тож вони підсвічуються. Криву Audyssey, слот Dirac, димер, режим eco та пресет акустики інтеграція Denon не публікує, тому Home Assistant не може знати, який із них активний, і кнопки лишаються неосвітленими, доки ви не натиснете одну з них.</div></details>
     <details><summary>Чи можна показувати справжню гучність у дБ замість відсотків?</summary><div class="body">Так. Home Assistant передає volume_level як основну гучність ресивера, поділену на 100, а на ресиверах Denon і Marantz значення MV 80 є опорним рівнем 0 dB. Тож dB дорівнює volume_level, помноженому на 100, мінус 80. Значення volume_level 0.67 - це основна гучність 67, тобто -13.0 dB.</div></details>
-    <details><summary>Чи збігатимуться мої ID сутностей з тими, що в цьому посібнику?</summary><div class="body">Шаблон збігатиметься, середня частина - ні. AVR Maestro називає свої скрипти за MAC-адресою ресивера, тому перейменування оновлює той самий скрипт, а не створює його копію. У вас це буде script.avr_maestro_, далі ваші дванадцять символів, далі назва елемента керування. Відкрийте Developer Tools, потім States у Home Assistant і відфільтруйте за avr_maestro, щоб побачити власний список.</div></details>
+    <details><summary>Чи збігатимуться мої ID сутностей з тими, що в цьому посібнику?</summary><div class="body">Початок і кінець ідентифікатора залишаються незмінними, а середня частина - ні. AVR Maestro називає свої скрипти за моделлю вашого ресивера, тому перейменування оновлює той самий скрипт, а не створює його копію. У вас він матиме вигляд script.avrm_, далі модель малими літерами (Cinema 30 - це cinema30), потім назва елемента керування. Відкрийте Developer Tools, потім States у Home Assistant і відфільтруйте за avrm_, щоб побачити власний список.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Якщо не працює</p><ul><li>Немає звуку? Почніть із розділу <a href="/uk/guide/no-sound/">Немає звуку</a>.</li><li>Не вдається підключитися? Ще раз перегляньте розділ <a href="/uk/guide/getting-started/">Початок роботи</a>.</li><li>Все ще не виходить? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Повідомте про проблему</a> і вкажіть, який у вас ресивер.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Більше з посібника</div>
-      <h2>Інші посібники AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Інші посібники AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/uk/guide/getting-started/">Початок роботи</a> &middot; <a href="/uk/guide/receivers/">Керування ресиверами</a> &middot; <a href="/uk/guide/navigation/">Навігація застосунком</a> &middot; <a href="/uk/guide/search/">Пошук</a> &middot; <a href="/uk/guide/home/">Головний екран</a> &middot; <a href="/uk/guide/volume/">Керування гучністю</a> &middot; <a href="/uk/guide/remote/">Пульт</a> &middot; <a href="/uk/guide/multi-zone/">Зони</a> &middot; <a href="/uk/guide/now-playing/">Поточне відтворення</a> &middot; <a href="/uk/guide/radio/">Радіо (FM/AM)</a> &middot; <a href="/uk/guide/scenes/">Сцени</a> &middot; <a href="/uk/guide/sound/">Звук</a> &middot; <a href="/uk/guide/graphic-eq/">Графічний еквалайзер</a> &middot; <a href="/uk/guide/speakers/">Акустика</a> &middot; <a href="/uk/guide/locked-controls/">Чому елемент керування заблоковано</a> &middot; <a href="/uk/guide/settings/">Налаштування</a> &middot; <a href="/uk/guide/widgets/">Віджети</a> &middot; <a href="/uk/guide/custom-icons/">Власні піктограми</a> &middot; <a href="/uk/guide/on-screen-display/">Екранне меню</a> &middot; <a href="/uk/guide/languages/">Мови</a> &middot; <a href="/uk/guide/assistant/">Асистент</a> &middot; <a href="/uk/guide/home-automation/">Розумний дім</a> &middot; <a href="/uk/guide/backup/">Резервне копіювання &amp; відновлення</a> &middot; <a href="/uk/guide/glossary/">Глосарій</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Останнє оновлення: <time datetime="2026-10-01">1 жовтня 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Політика конфіденційності</a>
       <a href="https://www.miyarahub.com/terms.html">Умови використання</a>
     </div>
-    <p class="legal">AVR Maestro є незалежним застосунком від MiyaraHub Technologies LLC і не пов'язаний з Denon, Marantz, Sound United, Masimo Corporation чи будь-якою іншою компанією, згаданою на цій сторінці, та не схвалений ними. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey і Nvidia Shield є торговельними марками або проєктами відповідних власників і використовуються тут лише для ідентифікації.</p>
+    <p class="legal">AVR Maestro - незалежний застосунок від MiyaraHub Technologies LLC. Він не пов'язаний із компаніями Denon, Marantz, Sound United (компанія HARMAN), Samsung Electronics та іншими компаніями, названими на цій сторінці, і не схвалений ними. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey та Nvidia Shield є торговельними марками або проєктами відповідних власників і використовуються тут лише для ідентифікації.</p>
   </div>
 </footer>
 

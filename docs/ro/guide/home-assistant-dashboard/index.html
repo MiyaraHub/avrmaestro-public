@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "ro"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Se vor potrivi ID-urile mele de entitate cu cele din acest ghid?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Structura da, partea din mijloc nu. AVR Maestro denumește scripturile după adresa MAC a receiverului, astfel încât o redenumire actualizează același script în loc să creeze un duplicat. Al dumneavoastră va arăta ca script.avr_maestro_ urmat de cele douăsprezece caractere proprii, apoi de numele controlului. Deschideți Developer Tools, apoi States în Home Assistant și filtrați după avr_maestro pentru a vedea lista dumneavoastră."
+        "text": "Tiparul rămâne, partea din mijloc nu. AVR Maestro denumește scripturile după modelul receiverului tău, așa că o redenumire actualizează același script în loc să creeze unul nou. Al tău va arăta astfel: script.avrm_ apoi modelul tău cu litere mici (un Cinema 30 devine cinema30), apoi numele comenzii. Deschide Developer Tools apoi States în Home Assistant și filtrează după avrm_ ca să vezi propria listă."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Pe această pagină"><p class="otp-title">Pe această pagină</p><ol><li><a href="#before-you-start">Înainte de a începe</a></li><li><a href="#install-four-cards-from-hacs">Instalați patru carduri din HACS</a></li><li><a href="#find-your-two-entity-ids">Aflați cele două ID-uri de entitate</a></li><li><a href="#create-the-view">Creați vizualizarea</a></li><li><a href="#add-a-control">Adăugați un control</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Faceți-l să se aprindă când este cel activ</a></li><li><a href="#give-each-section-a-live-header">Dați fiecărei secțiuni un antet în timp real</a></li><li><a href="#show-volume-in-db">Afișați volumul în dB</a></li><li><a href="#add-your-scenes">Adăugați Scenele dumneavoastră</a></li><li><a href="#add-history">Adăugați istoric</a></li><li><a href="#or-take-the-whole-thing">Sau luați-le pe toate</a></li><li><a href="#if-a-tile-never-lights-up">Dacă o tilă nu se aprinde niciodată</a></li><li><a href="#other-things-worth-knowing">Alte lucruri bune de știut</a></li><li><a href="#the-dashboard-answered">Panoul de control, cu răspunsuri</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Înainte de a începe</h2>
+      <h2 id="before-you-start">Înainte de a începe</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro este conectat la Home Assistant și s-a sincronizat.</b> <a href="/ro/guide/home-automation/">Ghidul de configurare</a> explică pașii. Ar trebui să vă vedeți comenzile în Home Assistant înainte de a construi ceva pe baza lor.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 1</div>
-      <h2>Instalați patru carduri din HACS</h2>
+      <h2 id="install-four-cards-from-hacs">Instalați patru carduri din HACS</h2>
     </div>
     <p class="lead">Toate patru se află în magazinul HACS implicit. În Home Assistant: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, căutați numele, apăsați Download, apoi reîncărcați browserul.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 2</div>
-      <h2>Aflați cele două ID-uri de entitate</h2>
+      <h2 id="find-your-two-entity-ids">Aflați cele două ID-uri de entitate</h2>
     </div>
     <p class="lead">Fiecare fragment de pe această pagină folosește două substituenți. Aflați-le pe ale dumneavoastră o singură dată, iar restul înseamnă copiere și lipire.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Setări &rsaquo; Dispozitive &amp; servicii &rsaquo; receiverul dumneavoastră &rsaquo; entitatea media player. Ceva de genul <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Instrumente pentru dezvoltatori &rsaquo; Stări, apoi scrieți <code>avr_maestro</code> în filtrul de entități. Apare întreaga listă de comenzi.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Instrumente pentru dezvoltatori &rsaquo; Stări, apoi scrieți <code>avrm_</code> în filtrul de entități. Apare întreaga listă de comenzi.</li>
     </ul>
-    <p class="lead">Partea din mijloc a fiecărui ID de script este adresa MAC a receiverului dumneavoastră, douăsprezece caractere minuscule, aceeași la toate. Copiați-o o singură dată. Oriunde această pagină scrie <code>MAC</code>, puneți-o pe a dumneavoastră.</p>
-    <div class="note"><b>Ignorați orice intrare care conține <code>unavailable</code>.</b> Versiunile mai vechi denumeau scripturile după numele receiverului, nu după MAC. Dacă ați sincronizat atunci, cele vechi sunt încă listate și nu mai funcționează. Cele active sunt cele denumite după MAC.</div>
+    <p class="lead">Mijlocul fiecărui ID de script este modelul receiverului tău cu litere mici, de cel mult douăsprezece caractere (un Cinema 30 este <code>cinema30</code>), același la toate. Copiază-l o singură dată. Oriunde această pagină scrie <code>MODEL</code>, pune-l pe al tău.</p>
+    <div class="note"><b>Ignoră orice script care conține <code>unavailable</code>.</b> Versiunile mai vechi denumeau scripturile <code>avr_maestro_</code> urmat de numele sau MAC-ul receiverului. Dacă ai sincronizat atunci, cele vechi pot fi încă listate. Cele active încep cu <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 3</div>
-      <h2>Creați vizualizarea</h2>
+      <h2 id="create-the-view">Creați vizualizarea</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch. Dați-i orice nume doriți.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 4</div>
-      <h2>Adăugați un control</h2>
+      <h2 id="add-a-control">Adăugați un control</h2>
     </div>
     <p class="lead">Începeți cu cel mai simplu element de pe panou, ca să știți că ID-urile de entitate sunt corecte înainte de a construi ceva complicat. Adăugați o secțiune, adăugați un card, Edit in YAML, lipiți:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Home Assistant standard. Nu este nevoie de HACS.</p>
     <p class="lead">Atingeți-l. Dacă receiverul se schimbă, ID-urile sunt corecte și tot ce urmează va funcționa. Dacă nu se întâmplă nimic, reveniți la pasul 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 5</div>
-      <h2>Faceți-l să se aprindă când este cel activ</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Faceți-l să se aprindă când este cel activ</h2>
     </div>
     <p class="lead">Acesta este modelul care merită învățat, iar fiecare tilă de sursă și de surround de pe panou este o copie a lui. Cardul trimite un script și se colorează după entitatea receiverului, astfel încât intrarea pe care vă aflați efectiv este aprinsă, iar celelalte nu.</p>
     <figure><img alt="Grila de surse cu Nvidia Shield aprins în portocaliu și celelalte douăsprezece intrări stinse" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>O tilă aprinsă, douăsprezece stinse</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 6</div>
-      <h2>Dați fiecărei secțiuni un antet în timp real</h2>
+      <h2 id="give-each-section-a-live-header">Dați fiecărei secțiuni un antet în timp real</h2>
     </div>
     <p class="lead">Un titlu simplu este spațiu irosit. Puneți valoarea în timp real sub el, iar „Surse” devine „Surse / Acum pe Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 7</div>
-      <h2>Afișați volumul în dB</h2>
+      <h2 id="show-volume-in-db">Afișați volumul în dB</h2>
     </div>
     <p class="lead">Home Assistant raportează volumul ca fracție. Nimeni nu setează un receiver la „0.67”. O singură linie de matematică rezolvă asta, iar întreaga secțiune începe să arate ca un receiver.</p>
     <figure><img alt="Secțiunea de volum: un glisor, sus, jos, mute și patru presetări în dB" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie și Loud, fiecare etichetată cu dB-ul pe care îl setează</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 8</div>
-      <h2>Adăugați Scenele dumneavoastră</h2>
+      <h2 id="add-your-scenes">Adăugați Scenele dumneavoastră</h2>
     </div>
     <p class="lead">Citiți numele din script în loc să îl tastați, iar redenumirea unei Scene în AVR Maestro redenumește tila fără nicio editare a panoului.</p>
     <figure><img alt="Patru tile de scenă, fiecare listând setările pe care le restabilește scena respectivă" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Fiecare tilă spune ce restabilește de fapt scena ei</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Cele două apeluri replace() elimină prefixul și numele receiverului din numele prietenos.</p>
     <p class="lead">Merită un minut în plus pentru un al doilea rând. Un perete de butoane cu nume sugestive nu vă spune nimic la 11 seara; un rând care spune ce restabilește fiecare vă spune pe care să îl apăsați.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 9</div>
-      <h2>Adăugați istoric</h2>
+      <h2 id="add-history">Adăugați istoric</h2>
     </div>
     <p class="lead">Entitatea media player a receiverului este înregistrată de Home Assistant ca oricare alta, deci obțineți gratis un istoric de ascultare. Tot ce este mai jos provine din acea entitate: fără senzori suplimentari, fără helperi, nimic de configurat în prealabil.</p>
     <figure><img alt="Cinci grafice de istoric: alimentare și activitate, volum principal în dB, volum pe zile, sursa folosită și modul surround" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Cinci grafice, o entitate, șapte zile</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Pasul 10</div>
-      <h2>Sau luați-le pe toate</h2>
+      <h2 id="or-take-the-whole-thing">Sau luați-le pe toate</h2>
     </div>
     <p class="lead">Vizualizarea completă, fiecare secțiune și fiecare card, cu substituenți în loc de ID-uri de entitate.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Descărcați YAML-ul vizualizării</a>.</li>
-      <li><b>2.</b> Deschideți-l în orice editor de text și înlocuiți două șiruri, peste tot unde apar: <code>YOUR_RECEIVER</code> cu numele entității media player și <code>YOURMAC</code> cu cele douăsprezece caractere ale receiverului dumneavoastră de la pasul 2.</li>
+      <li><b>2.</b> Deschide-l în orice editor de text și înlocuiește două șiruri, peste tot unde apar: <code>YOUR_RECEIVER</code> cu numele entității player-ului tău media și <code>YOURMODEL</code> cu modelul receiverului tău de la pasul 2.</li>
       <li><b>3.</b> În Home Assistant, deschideți panoul de control, pictograma creion, meniul cu trei puncte, <b>Raw configuration editor</b>, și lipiți-l ca vizualizare.</li>
     </ol>
     <div class="note"><b>ID-urile Scenelor dumneavoastră nu se vor potrivi.</b> Scripturile de scenă sunt denumite după momentul creării Scenei, deci cele patru din fișier nu există în sistemul dumneavoastră: acele carduri se vor afișa și nu vor face nimic. Înlocuiți ID-urile lor de entitate cu ale dumneavoastră de la pasul 2 sau ștergeți secțiunea Scene și reconstruiți-o cu pasul 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Dacă o tilă nu se aprinde niciodată</h2>
+      <h2 id="if-a-tile-never-lights-up">Dacă o tilă nu se aprinde niciodată</h2>
     </div>
     <p class="lead">Înainte să credeți că ați greșit ceva: unele nu se pot aprinde și merită să știți care.</p>
     <p class="lead">O tilă își poate afișa starea doar dacă Home Assistant o poate citi, iar receiverul dumneavoastră este citit din două locuri. Integrarea Denon AVR publică elementele de bază pe entitatea media player. AVR Maestro le publică pe restul: creează un senzor <b>Status Bridge</b>, <code>sensor.avr_maestro_your_receiver</code>, și scrie pe el, ca atribute, citirile pe care le deține deja.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Alte lucruri bune de știut</h2>
+      <h2 id="other-things-worth-knowing">Alte lucruri bune de știut</h2>
     </div>
     <ul class="plain">
       <li><b>Tilele ies de o treime din lățimea așteptată.</b> Într-o secțiune care se întinde pe 3 coloane, grila internă are <b>36</b> de coloane, nu 12. Pentru patru tile pe un rând, setați <code>grid_options: {columns: 9}</code>. Pentru șase pe un rând, 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Întrebări frecvente</div>
-      <h2>Panoul de control, cu răspunsuri</h2>
+      <h2 id="the-dashboard-answered">Panoul de control, cu răspunsuri</h2>
     </div>
     <details open><summary>Am nevoie de carduri personalizate din HACS pentru a-l construi?</summary><div class="body">Nu pentru ca să funcționeze. Fiecare control de pe această pagină rulează dintr-un simplu card buton Home Assistant. Mushroom, button-card, card-mod și apexcharts-card sunt cele care îi dau aspectul din capturile de ecran, iar fiecare secțiune de mai jos spune pe care îl folosește și ce pierdeți fără el.</div></details>
     <details><summary>De ce se aprind unele butoane, iar altele nu?</summary><div class="body">Un buton se aprinde când Home Assistant poate citi starea corespunzătoare de la receiverul dumneavoastră. Sursa, modul surround, volumul și mute vin de la entitatea media player a receiverului, deci acestea se evidențiază. Curba Audyssey, slotul Dirac, dimmerul, modul eco și presetarea difuzoarelor nu sunt publicate de integrarea Denon, deci Home Assistant nu are cum să știe care este activă, iar butoanele rămân stinse până apăsați unul.</div></details>
     <details><summary>Pot afișa volumul real în dB în loc de procent?</summary><div class="body">Da. Home Assistant publică volume_level ca volumul principal al receiverului împărțit la 100, iar la receivere Denon și Marantz MV 80 este referința de 0 dB. Deci dB este egal cu volume_level înmulțit cu 100, minus 80. Un volume_level de 0.67 înseamnă volum principal 67, adică -13.0 dB.</div></details>
-    <details><summary>Se vor potrivi ID-urile mele de entitate cu cele din acest ghid?</summary><div class="body">Structura da, partea din mijloc nu. AVR Maestro denumește scripturile după adresa MAC a receiverului, astfel încât o redenumire actualizează același script în loc să creeze un duplicat. Al dumneavoastră va arăta ca script.avr_maestro_ urmat de cele douăsprezece caractere proprii, apoi de numele controlului. Deschideți Developer Tools, apoi States în Home Assistant și filtrați după avr_maestro pentru a vedea lista dumneavoastră.</div></details>
+    <details><summary>Se vor potrivi ID-urile mele de entitate cu cele din acest ghid?</summary><div class="body">Tiparul rămâne, partea din mijloc nu. AVR Maestro denumește scripturile după modelul receiverului tău, așa că o redenumire actualizează același script în loc să creeze unul nou. Al tău va arăta astfel: script.avrm_ apoi modelul tău cu litere mici (un Cinema 30 devine cinema30), apoi numele comenzii. Deschide Developer Tools apoi States în Home Assistant și filtrează după avrm_ ca să vezi propria listă.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Dacă nu funcționează</p><ul><li>Nu auziți sunet? Începeți cu <a href="/ro/guide/no-sound/">Fără sunet</a>.</li><li>Nu vă puteți conecta? Parcurgeți din nou <a href="/ro/guide/getting-started/">Primii pași</a>.</li><li>Încă nu merge? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Raportați o problemă</a> și precizați ce receiver aveți.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Mai multe din ghid</div>
-      <h2>Alte ghiduri AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Alte ghiduri AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/ro/guide/getting-started/">Primii pași</a> &middot; <a href="/ro/guide/receivers/">Gestionarea receiverelor</a> &middot; <a href="/ro/guide/navigation/">Navigarea în aplicație</a> &middot; <a href="/ro/guide/search/">Căutare</a> &middot; <a href="/ro/guide/home/">Ecranul Acasă</a> &middot; <a href="/ro/guide/volume/">Comenzi de volum</a> &middot; <a href="/ro/guide/remote/">Telecomandă</a> &middot; <a href="/ro/guide/multi-zone/">Zone</a> &middot; <a href="/ro/guide/now-playing/">Redare curentă</a> &middot; <a href="/ro/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/ro/guide/scenes/">Scene</a> &middot; <a href="/ro/guide/sound/">Sunet</a> &middot; <a href="/ro/guide/graphic-eq/">Egalizator grafic</a> &middot; <a href="/ro/guide/speakers/">Difuzoare</a> &middot; <a href="/ro/guide/locked-controls/">De ce este blocat un control</a> &middot; <a href="/ro/guide/settings/">Setări</a> &middot; <a href="/ro/guide/widgets/">Widgeturi</a> &middot; <a href="/ro/guide/custom-icons/">Pictograme personalizate</a> &middot; <a href="/ro/guide/on-screen-display/">Afișaj pe ecran</a> &middot; <a href="/ro/guide/languages/">Limbi</a> &middot; <a href="/ro/guide/assistant/">Asistentul</a> &middot; <a href="/ro/guide/home-automation/">Automatizare locuință</a> &middot; <a href="/ro/guide/backup/">Copie de rezervă și restaurare</a> &middot; <a href="/ro/guide/glossary/">Glosar</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Ultima actualizare: <time datetime="2026-10-01">1 octombrie 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Politica de confidențialitate</a>
       <a href="https://www.miyarahub.com/terms.html">Termenii de utilizare</a>
     </div>
-    <p class="legal">AVR Maestro este o aplicație independentă a MiyaraHub Technologies LLC și nu este afiliată cu Denon, Marantz, Sound United, Masimo Corporation sau cu vreo altă companie menționată pe această pagină și nici susținută de acestea. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey și Nvidia Shield sunt mărci comerciale sau proiecte ale proprietarilor lor respectivi, utilizate aici doar în scop de identificare.</p>
+    <p class="legal">AVR Maestro este o aplicație independentă de la MiyaraHub Technologies LLC și nu este afiliată cu și nici susținută de Denon, Marantz, Sound United (o companie HARMAN), Samsung Electronics sau orice altă companie menționată pe această pagină. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey și Nvidia Shield sunt mărci comerciale sau proiecte ale proprietarilor respectivi, utilizate aici doar pentru identificare.</p>
   </div>
 </footer>
 

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "ja"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "AIアシスタントは有料アンロックに含まれますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "いいえ。オンデバイスAIアシスタントは無料です。ホームオートメーション(Home Assistant、Hubitat、アウトバウンドWebhook、Multi AVR Scene)が、AVR Maestroで唯一の有料アンロックです。"
+        "text": "いいえ。オンデバイスAIアシスタントは無料です。ホームオートメーション(Home Assistant、Hubitat、アウトバウンドWebhook、複数のAVR用シーン)が、AVR Maestroで唯一の有料アンロックです。"
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">アプリ内の場所: 設定、ホームオートメーション</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="このページの内容"><p class="otp-title">このページの内容</p><ol><li><a href="#why-it-runs-without-the-app">アプリなしで動作する理由</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant、最初から最後まで</a></li><li><a href="#build-a-dashboard-worth-looking-at">見応えのあるダッシュボードを作る</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">スピーカープリセット、Dirac、Audyssey も</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant が何が有効かを把握できる</a></li><li><a href="#export-sound-modes-rest">サウンドモードをエクスポート(REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">ほかのゾーンも、同じダッシュボードから</a></li><li><a href="#names-that-survive-a-rename">名前を変更しても変わらない名前</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhook</a></li><li><a href="#setting-one-up-step-by-step">設定手順</a></li><li><a href="#what-actually-gets-sent">実際に送信される内容</a></li><li><a href="#when-a-webhook-does-not-arrive">Webhook が届かないとき</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">アンロックが必要なのはホームオートメーションだけです。AIアシスタントは無料です。</a></li><li><a href="#home-automation-answered">ホームオートメーションのよくある質問</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>アプリなしで動作する理由</h2>
+      <h2 id="why-it-runs-without-the-app">アプリなしで動作する理由</h2>
     </div>
     <p class="lead">多くの統合は、スマートフォンを仲介役にします。スマートフォンがコマンドを受け取り、スマートフォンが送信するので、オートメーションはスマートフォンが起動していてネットワークにつながっている間しか動きません。</p>
     <p class="lead">AVR Maestro は違います。シーンをハブ上に置かれるスクリプトに<b>コンパイル</b>し、ハブがレシーバーのローカルIPにコマンドを送信します。アプリの役目は、同期が終わった時点で完了です。</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant、最初から最後まで</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant、最初から最後まで</h2>
     </div>
     <ul class="plain">
       <li><b>1. まずHome Assistantにレシーバーを追加します。</b> 設定 &rsaquo; デバイス&amp;サービス &rsaquo; 統合を追加 &rsaquo; <b>Denon AVR</b>(または<b>HEOS</b>)の順に進み、レシーバーのローカルIPを入力します。Home Assistantがレシーバー用のメディアプレーヤーエンティティを作成します。</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">同期が終わったら</div>
-        <h2>見応えのあるダッシュボードを作る</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">見応えのあるダッシュボードを作る</h2>
         <p>Home Assistant には、レシーバーに指示できるすべてのものに対するコントロールが用意されましたが、その並べ方についての意見はありません。<a href="/ja/guide/home-assistant-dashboard/">ダッシュボードの例</a>は、その配置の一例で、YAML全文を掲載しています。選択中のものが点灯するソースとサラウンドのタイル、本物のdBで表示する音量、自分の名前を読み取るシーン、そして Home Assistant が見えるものと見えないものを正直にまとめた一覧です。</p>
       </div>
       <img alt="AVR Maestro が同期したコントロールで作った Home Assistant ダッシュボード" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">シーンだけではありません</div>
-        <h2>スピーカープリセット、Dirac、Audyssey も</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">スピーカープリセット、Dirac、Audyssey も</h2>
         <p><b>高度なコントロールを同期</b>をオンにすると、アプリはシーンだけでなく、はるかに多くのスクリプトを公開します。すべてのスピーカープリセット、すべての Dirac Live フィルタースロット、各 Audyssey カーブです。Cinema 30 で完全同期すると70を超えるスクリプトが作られ、ダッシュボードのボタンや音声コマンドから、シーンを呼び出すのと同じ感覚で Dirac フィルターを読み込んだり、ルームカーブを切り替えたりできます。</p>
       </div>
       <img alt="高度なコントロールの同期をオンにした、AVR Maestro の Home Assistant 画面" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">書き込むだけでなく、読み取りも</div>
-        <h2>Home Assistant が何が有効かを把握できる</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant が何が有効かを把握できる</h2>
         <p>スクリプトは実行できても、読み取ることはできません。そのため初期のダッシュボードでは、Audyssey カーブや Dirac スロットを切り替えられても、どれが有効かを表示する方法がありませんでした。アプリがすでに保持している読み取り値（ライブのサラウンドモード、有効な Dirac フィルター、スピーカープリセット、ディマーなど数十項目）が、レシーバーのステータスセンサーの属性として公開されるようになったので、実際に動作している設定のタイルを点灯できます。</p>
       </div>
       <img alt="スピーカープリセット、Dirac Live、Audyssey のコントロールスクリプトを Home Assistant に公開する AVR Maestro" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">スクリプトとしてのサウンドモード</div>
-        <h2>サウンドモードをエクスポート(REST)</h2>
+        <h2 id="export-sound-modes-rest">サウンドモードをエクスポート(REST)</h2>
         <p>Home Assistantセクションで<b>サウンドモードをエクスポート(REST)</b>を開くと<b>高度なスクリプト(REST)</b>が開きます。レシーバーが一覧表示するサウンドモードごとにHome Assistantスクリプトがひとつずつ作られ、ダッシュボードのボタンやオートメーションからサラウンドモードを直接選べます。アプリはその一覧をレシーバーから読み取るので、先にレシーバーの電源を入れて<a href="/ja/guide/sound/">サウンドタブ</a>を一度開いてください。それまでは、空の一覧をエクスポートせず、開くよう案内します。</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">すべての部屋に</div>
-        <h2>ほかのゾーンも、同じダッシュボードから</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">ほかのゾーンも、同じダッシュボードから</h2>
         <p>Zone 2 と Zone 3 の電源、音量、ミュートも個別のスクリプトとして公開されるので、テラスや別の部屋でも、メインゾーンと同じようにダッシュボードや音声アシスタントで操作できます。ボタンが作られるのは、レシーバーが実際に報告するゾーンだけなので、2ゾーンのレシーバーに Zone 3 が現れることはありません。</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">スクリプトとエンティティのID</div>
-        <h2>名前を変更しても変わらない名前</h2>
+        <h2 id="names-that-survive-a-rename">名前を変更しても変わらない名前</h2>
         <p>スクリプトはシーンとレシーバーのMACアドレスに基づいて名前が付けられるため、シーンやレシーバーの名前を変更しても2つ目は作られず、同じスクリプトが更新されます。</p>
         <p>ダッシュボードのボタン、オートメーション、音声エイリアスが、シーン名とレシーバー名だけで名付けられたスクリプトを呼び出している場合、次回の同期でそのスクリプトは MAC アドレスで名付けられたスクリプトに置き換えられます。<b>一度だけ参照先を付け替えてください</b>。Home Assistant でスクリプトを開いて現在のエンティティ ID を確認し、それを使います。</p>
         <p>レシーバーから読み取るエンティティ - 32文字の機械用識別子ではなく<code>cinema30</code> - なので、一覧が読みやすく、オートコンプリートでも見つかります。オートメーションで既に使っているエンティティ ID は、そのまま使えます。</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhook</h2>
+      <h2 id="webhooks">Webhook</h2>
     </div>
     <p class="lead">Home Assistant と Hubitat はレシーバー<em>へ</em>コマンドを送ります。Webhook は逆向きで、レシーバーが何かをしたときに、ほかの何かに知らせます。レシーバーの電源を入れると、AVR Maestro が指定したアドレスに小さなメッセージを送信します。そのメッセージが Webhook です。</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="「自動化トリガーを追加」シート：トリガーイベント、送信先、Webhook ID" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>イベント、送信先、ID</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">4つのトリガー</h3>
+    <h3 style="margin-top:34px">13種類のトリガー</h3>
+    <p class="lead">Zone 2とZone 3のトリガーは、お使いのレシーバーにそのゾーンがある場合にのみ表示されます。フォーマットのトリガーは、フォーマットが現れたときに一度だけ動作し、レシーバーが報告したあとで一覧に表示されます。</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>トリガーイベント</th><th>発火するタイミング</th><th>絞り込める対象</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>レシーバー電源OFF</td><td>レシーバーがスタンバイに入ったとき</td><td>-</td></tr>
         <tr><td>アクティブな入力の変更</td><td>選択中のソースが変わったとき</td><td><em>この入力のみトリガー</em>で、1つの入力に限定</td></tr>
         <tr><td>シーンを呼び出し</td><td>シーンが適用されたとき</td><td><em>シーンを選択</em>で、1つのシーンに限定</td></tr>
+        <tr><td>Zone 2がオンになったとき</td><td>Zone 2の電源が入る</td><td>-</td></tr>
+        <tr><td>Zone 2がオフになったとき</td><td>Zone 2の電源が切れる</td><td>-</td></tr>
+        <tr><td>Zone 3がオンになったとき</td><td>Zone 3の電源が入る</td><td>-</td></tr>
+        <tr><td>Zone 3がオフになったとき</td><td>Zone 3の電源が切れる</td><td>-</td></tr>
+        <tr><td>HDMI信号を検出</td><td>HDMI入力に映像信号が入力される</td><td>-</td></tr>
+        <tr><td>HDMI信号が途切れた</td><td>映像信号がなくなる</td><td>-</td></tr>
+        <tr><td>信号フォーマットが変更された</td><td>入力フォーマットが変わる</td><td>1つのフォーマット(Dolby Atmos、DTS:X、Dolby Vision、HDR、4K)。<em>このフォーマットのみトリガー</em>で指定します</td></tr>
+        <tr><td>レシーバーをミュート</td><td>レシーバーがミュートされる</td><td>-</td></tr>
+        <tr><td>レシーバーのミュートを解除</td><td>レシーバーのミュートが解除される</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">入力の一覧はお使いのレシーバーが報告するものなので、名前を変更したソースや非表示にしたソースがすでに反映されています。シーンの一覧は、あなた自身のシーンです。</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>設定手順</h2>
+      <h2 id="setting-one-up-step-by-step">設定手順</h2>
     </div>
     <p class="lead">ここで説明するのは、多くの方が使う Home Assistant 経由の方法です。アプリが送信先として指す対象が必要なので、先に Home Assistant 側を設定してください。</p>
 
@@ -434,7 +483,7 @@
     <p class="lead"><b>送信先</b>を<b>その他</b>に切り替え、<b>Webhook URL</b>に完全なURLを貼り付けます。POST を受け付けるものなら何でも使えます。Node-RED のフロー、IFTTT のアプレット、NAS 上のスクリプト、Hubitat Maker API のエンドポイントなどです。この方法ではアドレスが入力したとおりに保存されるので、宛先が移動したらトリガーを編集してください。</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>実際に送信される内容</h2>
+      <h2 id="what-actually-gets-sent">実際に送信される内容</h2>
     </div>
     <p class="lead">小さなJSON本文です。同じ画面の<b>送信内容</b>カードに、選択したトリガーについて平易な言葉で説明されているので、推測する必要はありません。オートメーションが読み取るフィールド名は次のとおりです：</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhook が届かないとき</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Webhook が届かないとき</h2>
     </div>
     <p class="lead">確認する価値のある順番に並べています。最初の2つが原因であることがほとんどです：</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">有料のものと無料のもの</div>
-        <h2>アンロックが必要なのはホームオートメーションだけです。AIアシスタントは無料です。</h2>
-        <p><b>ホームオートメーション(Pro)</b>(Home Assistant、Hubitat、アウトバウンドWebhook、Multi AVR Scene)は買い切りのアンロックです。オンデバイスAIアシスタントを含め、AVR Maestroのそのほかの機能はすべてアプリに含まれています。</p>
-        <p><a href="/ja/guide/scenes/#multi-avr">Multi AVR Scene</a>は、2台以上のレシーバーをそれぞれのシーンでワンタップ設定します。1台のレシーバー用のシーンは引き続き無料です。</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">アンロックが必要なのはホームオートメーションだけです。AIアシスタントは無料です。</h2>
+        <p><b>ホームオートメーション(Pro)</b>(Home Assistant、Hubitat、アウトバウンドWebhook、複数のAVR用シーン)は買い切りのアンロックです。オンデバイスAIアシスタントを含め、AVR Maestroのそのほかの機能はすべてアプリに含まれています。</p>
+        <p><a href="/ja/guide/scenes/#multi-avr">複数のAVR用シーン</a>は、2台以上のレシーバーをそれぞれのシーンでワンタップ設定します。1台のレシーバー用のシーンは引き続き無料です。</p>
         <p>このデバイス、または同じストアアカウントの別のデバイスですでに購入しましたか? ロック解除ボタンの下にある<b>購入を復元</b>をタップします。</p>
         <p>音声コントロールは、ホームオートメーション<em>を通じて</em>、ハブ経由でレシーバーに届きます。AVR Maestro 自身は音声認識を行いません。</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">よくある質問</div>
-      <h2>ホームオートメーションのよくある質問</h2>
+      <h2 id="home-automation-answered">ホームオートメーションのよくある質問</h2>
     </div>
     <details open><summary>音声コントロールを使うには、スマートフォンの電源を入れておく必要がありますか？</summary><div class="body">いいえ。AVR Maestro はシーンをネイティブの Home Assistant スクリプトにコンパイルします。Home Assistant はローカルネットワーク上で直接レシーバーと通信するので、スマートフォンの電源が切れていても、スリープ中でも、海外にあっても問題ありません。</div></details>
     <details><summary>どの音声アシスタントでレシーバーを操作できますか？</summary><div class="body">すでにお使いのものなら何でも。AVR Maestro 独自の音声レイヤーは追加しません。スクリプトを Home Assistant または Hubitat に公開し、それをお使いのハブ経由で Alexa、Google Assistant、Siri ショートカットに公開します。</div></details>
-    <details><summary>AIアシスタントは有料アンロックに含まれますか？</summary><div class="body">いいえ。オンデバイスAIアシスタントは無料です。ホームオートメーション(Home Assistant、Hubitat、アウトバウンドWebhook、Multi AVR Scene)が、AVR Maestroで唯一の有料アンロックです。</div></details>
+    <details><summary>AIアシスタントは有料アンロックに含まれますか？</summary><div class="body">いいえ。オンデバイスAIアシスタントは無料です。ホームオートメーション(Home Assistant、Hubitat、アウトバウンドWebhook、複数のAVR用シーン)が、AVR Maestroで唯一の有料アンロックです。</div></details>
     <details><summary>ホームネットワークの外に出る通信はありますか？</summary><div class="body">コントロールに関してはありません。アプリはご自身のネットワーク上で、レシーバーとハブの両方と通信します。MiyaraHub のサーバーを経由することはありません。Webhook は、指定した宛先に送信されます。宛先はあなたが選びます。</div></details>
     <details><summary>別のデバイスでホームオートメーションを購入した、または再インストールしましたか?</summary><div class="body"><i>設定 &rsaquo; ホームオートメーション(Pro)</i>を開き、ロック解除ボタンの下にある<b>購入を復元</b>をタップします。以前に同じストアアカウントでロック解除を購入していれば、再度支払うことなく復元されます。</div></details>
     <details><summary>Home AssistantとHubitatのトークンはどこに保存されますか?</summary><div class="body">お使いのデバイスのセキュアストレージに保存されます。AndroidではKeystore、iPhone、iPad、MacではKeychainで、アプリの通常の設定には保存されません。アプリデータをリセットすると、これらも消去されます。また、Androidはアプリのデータを Google Drive のバックアップにコピーしません。インターネット上にあり、http://で始まるハブまたはWebhookのアドレスを入力すると、トークンとデータが暗号化されずにインターネットを通ることを警告し、https://を提案します。お使いのネットワーク内のアドレスでは、この警告は表示されません。</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">動作しない場合</p><ul><li>音が出ませんか。まず<a href="/ja/guide/no-sound/">音が出ない</a>をご確認ください。</li><li>接続できませんか。<a href="/ja/guide/getting-started/">はじめに</a>をもう一度最初から確認してください。</li><li>解決しませんか。お使いのレシーバーを明記して<a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">問題を報告</a>してください。</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">ガイドをもっと見る</div>
-      <h2>AVR Maestroのその他のガイド</h2>
+      <h2 id="other-avr-maestro-guides">AVR Maestroのその他のガイド</h2>
     </div>
     <p class="lead"><a href="/ja/guide/getting-started/">はじめに</a> &middot; <a href="/ja/guide/receivers/">レシーバーを管理</a> &middot; <a href="/ja/guide/navigation/">アプリの操作</a> &middot; <a href="/ja/guide/search/">検索</a> &middot; <a href="/ja/guide/home/">ホーム画面</a> &middot; <a href="/ja/guide/volume/">音量コントロール</a> &middot; <a href="/ja/guide/remote/">リモコン</a> &middot; <a href="/ja/guide/multi-zone/">ゾーン</a> &middot; <a href="/ja/guide/now-playing/">再生中</a> &middot; <a href="/ja/guide/radio/">ラジオ(FM/AM)</a> &middot; <a href="/ja/guide/scenes/">シーン</a> &middot; <a href="/ja/guide/sound/">サウンド</a> &middot; <a href="/ja/guide/graphic-eq/">グラフィックEQ</a> &middot; <a href="/ja/guide/speakers/">スピーカー</a> &middot; <a href="/ja/guide/locked-controls/">コントロールがロックされる理由</a> &middot; <a href="/ja/guide/settings/">設定</a> &middot; <a href="/ja/guide/widgets/">ウィジェット</a> &middot; <a href="/ja/guide/custom-icons/">カスタムアイコン</a> &middot; <a href="/ja/guide/on-screen-display/">オンスクリーンディスプレイ</a> &middot; <a href="/ja/guide/languages/">言語</a> &middot; <a href="/ja/guide/assistant/">アシスタント</a> &middot; <a href="/ja/guide/home-assistant-dashboard/">Home Assistantダッシュボード</a> &middot; <a href="/ja/guide/backup/">バックアップと復元</a> &middot; <a href="/ja/guide/glossary/">用語集</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">最終更新日 <time datetime="2026-11-16">2026年11月16日</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/ja/">ホーム</a> <a href="/ja/guide/">ユーザーガイド</a> <a href="/ja/guide/home-assistant-troubleshooting/">Home Assistantのトラブルシューティング</a> &middot; <a href="/ja/guide/getting-started/">はじめに</a> <a href="/ja/receivers/">対応レシーバー</a> <a href="/ja/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/ja/audyssey-vs-dirac/">AudysseyとDirac</a> <a href="/ja/best-denon-marantz-app/">乗り換える理由</a> <a href="/ja/help/">ヘルプ</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">プライバシーポリシー</a> <a href="https://www.miyarahub.com/terms.html">利用規約</a>
     </div>
-    <p class="legal">AVR Maestroは、MiyaraHub Technologies LLCが提供する独立したアプリであり、Denon、Marantz、Sound United、Masimo Corporation、およびこのページに記載されているその他の企業とは提携しておらず、各社から承認も受けていません。Denon、Marantz、HEOS、Home Assistant、Hubitat、Audyssey、Dirac Live、Alexa、Google Assistant、Siriは、それぞれの所有者の商標であり、ここでは識別のためにのみ使用しています。</p>
+    <p class="legal">AVR MaestroはMiyaraHub Technologies LLCが提供する独立したアプリであり、Denon、Marantz、Sound United (HARMAN傘下の企業)、Samsung Electronics、またはこのページに記載されているその他の企業と提携しておらず、これらの企業から推奨も受けていません。Denon、Marantz、HEOS、Home Assistant、Hubitat、Audyssey、Dirac Live、Alexa、Google Assistant、Siriは、それぞれの所有者の商標であり、ここでは識別の目的でのみ使用しています。</p>
   </div>
 </footer>
 

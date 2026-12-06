@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "th"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -253,9 +288,11 @@
     <div class="crumb"><a href="/th/">หน้าแรก</a> &rsaquo; <a href="/th/guide/">คู่มือผู้ใช้</a> &rsaquo; Graphic EQ</div>
     <div class="eyebrow">การปรับแต่งเสียงแบบแมนนวล</div>
     <h1>ตัวแก้ไข <span class="g">Graphic EQ</span> ของจริง ไม่ใช่แค่สวิตช์เปิดปิด</h1>
-    <p>เมื่อคุณใช้เครื่องรับโดยไม่เปิด Audyssey หรือ Dirac คุณปรับ Graphic EQ แบบแมนนวลได้เอง และ AVR Maestro ให้คุณใช้ได้ครบทุกอย่างบนโทรศัพท์: เส้นโค้ง 9 แบนด์ตั้งแต่ 63Hz ถึง 16kHz, -20 ถึง +6 dB สำหรับลำโพงทุกตัว ลากบนกราฟได้โดยตรงและมีผลทันที</p>
+    <p>AVR Maestro นำ Graphic EQ แบบแมนนวลของเครื่องรับมาไว้บนโทรศัพท์ของคุณ เมื่อใช้งานโดยไม่มี Audyssey หรือ Dirac เป็นเส้นโค้ง 9 แบนด์ตั้งแต่ 63Hz ถึง 16kHz ช่วง -20 ถึง +6 dB สำหรับลำโพงทุกตัว ลากบนกราฟได้ทันทีและมีผลแบบสด</p>
   </div>
 </div>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="ในหน้านี้"><p class="otp-title">ในหน้านี้</p><ol><li><a href="#shape-the-sound-band-by-band">ปรับเสียงทีละแบนด์</a></li><li><a href="#it-locks-itself-when-room-correction-is-running">จะล็อกตัวเองเมื่อการปรับแก้เสียงห้องทำงานอยู่</a></li><li><a href="#graphic-eq-faq">คำถามที่พบบ่อยเกี่ยวกับ Graphic EQ</a></li></ol></nav></div></section>
 
 <section>
   <div class="wrap">
@@ -264,15 +301,15 @@
       <figure><img alt="เมนูแบบเลื่อนลงเลือกลำโพงของ Graphic EQ - All, Left/Right หรือ Each" srcset="/screenshots/graphic-eq-speaker-450.webp 450w, /screenshots/graphic-eq-speaker.webp 900w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/graphic-eq-speaker.webp" width="900" height="2000" loading="lazy" decoding="async" /><figcaption>จัดกลุ่มลำโพง: All, Left/Right หรือ Each</figcaption></figure>
     </div>
     <div class="section-head" style="margin-top:36px">
-      <h2>ปรับเสียงทีละแบนด์</h2>
+      <h2 id="shape-the-sound-band-by-band">ปรับเสียงทีละแบนด์</h2>
     </div>
     <p class="lead">เปิดแท็บ<b>เสียง</b>แล้วเลือกหน้า<b>Graphic EQ</b> หน้านี้จะปรากฏเมื่อเครื่องรับของคุณรายงานว่ามี Graphic EQ เท่านั้น</p>
     <ul class="plain">
-      <li><b>สวิตช์เปิด/ปิด:</b> อยู่ในแถวส่วนหัวของหน้า Graphic EQ ทางขวาของปุ่ม Reset และ Copy ขณะที่ปิดอยู่ หน้าจะแสดงข้อความ<b>Turn Graphic EQ on above to edit the 9-band curve for each speaker. It replaces automatic room correction.</b></li>
+      <li><b>สวิตช์เปิด/ปิด:</b> อยู่ในแถวส่วนหัวของหน้า Graphic EQ ทางขวาของปุ่ม Reset และ Copy ขณะที่ปิดอยู่ หน้าจะแสดงข้อความ<b>เปิด Graphic EQ ด้านบนเพื่อแก้ไขเส้นโค้ง 9 แถบความถี่สำหรับลำโพงแต่ละตัว ซึ่งใช้แทนการแก้ไขเสียงห้องแบบอัตโนมัติ</b></li>
       <li><b>เก้าแบนด์ 63Hz ถึง 16kHz:</b> ใช้ความถี่กลางของแบนด์เดียวกับที่เครื่องรับของคุณเปิดให้ใช้ ปรับได้แบนด์ละ -20 ถึง +6 dB ทีละ 0.5 dB</li>
       <li><b>ลากบนกราฟ:</b> จับแบนด์แล้วดึงขึ้นหรือลง เส้นโค้งจะวาดใหม่ระหว่างที่ลาก คุณจึงเห็นรูปทรงที่กำลังสร้าง</li>
       <li><b>เลือกเป้าหมาย:</b> ปรับลำโพง<b>All</b> ด้วยเส้นโค้งเดียว ปรับคู่ <b>Left/Right</b> พร้อมกัน หรือปรับลำโพง<b>Each</b> แต่ละตัวแยกกัน ตรงกับหน้า Graphic EQ ของเครื่องรับเอง</li>
-      <li><b>คัดลอกเส้นโค้ง Audyssey ของคุณ:</b> ปุ่ม Copy ดึงผล Audyssey ที่วัดได้ของคุณเข้ามาเป็นจุดเริ่มต้น (<b>Copied the measured curve into Graphic EQ.</b>) เพื่อให้คุณปรับเล็กน้อยจากการปรับเทียบที่พิสูจน์แล้วแทนที่จะเริ่มจาก Flat</li>
+      <li><b>คัดลอกเส้นโค้ง Audyssey ของคุณ:</b> ปุ่ม Copy ดึงผล Audyssey ที่วัดได้ของคุณเข้ามาเป็นจุดเริ่มต้น (<b>คัดลอกเส้นโค้งที่วัดได้ไปยัง Graphic EQ แล้ว</b>) เพื่อให้คุณปรับเล็กน้อยจากการปรับเทียบที่พิสูจน์แล้วแทนที่จะเริ่มจาก Flat</li>
       <li><b>Reset:</b> ทำให้ Graphic EQ ทั้งหมดกลับเป็น Flat (0 dB)</li>
       <li><b>Apply:</b> การเปลี่ยนแบนด์ของคุณจะรอจนกว่าคุณจะแตะปุ่ม ซึ่งนับจำนวนให้ (เช่น <b>Apply 3 bands</b>) แล้วจึงส่งไปยังเครื่องรับแบบสด เส้นโค้งถูกเก็บไว้ในชุดตั้งค่าลำโพงปัจจุบัน</li>
     </ul>
@@ -284,7 +321,7 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">ทีละระบบ</div>
-        <h2>จะล็อกตัวเองเมื่อการปรับแก้เสียงห้องทำงานอยู่</h2>
+        <h2 id="it-locks-itself-when-room-correction-is-running">จะล็อกตัวเองเมื่อการปรับแก้เสียงห้องทำงานอยู่</h2>
         <p class="lead">เครื่องรับของคุณใช้ <b>อย่างใดอย่างหนึ่ง</b>ระหว่างการปรับแก้เสียงห้อง (Audyssey MultEQ หรือ Dirac Live) <b>หรือ</b> Graphic EQ แบบแมนนวล ไม่ใช้พร้อมกัน ดังนั้นเมื่อ MultEQ หรือ Dirac ทำงานอยู่ AVR Maestro จะล็อก Graphic EQ และบอกเหตุผลอย่างชัดเจน แทนที่จะปล่อยให้คุณสร้างเส้นโค้งที่เครื่องรับจะไม่สนใจ ปิดการปรับแก้เสียงห้อง ตัวแก้ไขก็จะปลดล็อกทันที</p>
         <ul class="plain">
           <li><b>Audyssey:</b> ตั้ง MultEQ เป็น Off ในหน้า Audyssey</li>
@@ -302,7 +339,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">คำถามที่พบบ่อย</div>
-      <h2>คำถามที่พบบ่อยเกี่ยวกับ Graphic EQ</h2>
+      <h2 id="graphic-eq-faq">คำถามที่พบบ่อยเกี่ยวกับ Graphic EQ</h2>
     </div>
     <details open><summary>ใช้ Graphic EQ ได้เมื่อไร</summary><div class="body">เมื่อทั้ง Audyssey MultEQ และ Dirac Live ปิดอยู่ และโหมดเสียงไม่ใช่ Direct หรือ Pure Direct เครื่องรับใช้การแก้ไขเสียงห้องหรือ Graphic EQ แบบแมนนวลอย่างใดอย่างหนึ่ง ไม่ใช้พร้อมกัน ตัวแก้ไขจึงใช้งานได้เมื่อการแก้ไขเสียงห้องปิดอยู่ และถูกล็อก (พร้อมหมายเหตุที่ชัดเจน) เมื่อเปิดอยู่</div></details>
     <details><summary>สวิตช์เปิด/ปิด Graphic EQ อยู่ที่ไหน</summary><div class="body">อยู่ในหน้า Graphic EQ เอง ในแถวส่วนหัวทางขวาของปุ่ม Reset และ Copy เปิดแท็บเสียงแล้วเลือกหน้า Graphic EQ</div></details>
@@ -312,11 +349,13 @@
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">หากใช้งานไม่ได้</p><ul><li>ไม่มีเสียง? เริ่มจาก <a href="/th/guide/no-sound/">ไม่มีเสียง</a></li><li>เชื่อมต่อไม่ได้? ลองทำตาม <a href="/th/guide/getting-started/">เริ่มต้นใช้งาน</a> อีกครั้ง</li><li>ยังแก้ไม่ได้? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">รายงานปัญหา</a> และแจ้งว่าคุณใช้เครื่องรับรุ่นใด</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">เนื้อหาเพิ่มเติมของคู่มือ</div>
-      <h2>คู่มือ AVR Maestro เรื่องอื่น ๆ</h2>
+      <h2 id="other-avr-maestro-guides">คู่มือ AVR Maestro เรื่องอื่น ๆ</h2>
     </div>
     <p class="lead"><a href="/th/guide/getting-started/">เริ่มต้นใช้งาน</a> &middot; <a href="/th/guide/receivers/">จัดการเครื่องรับ</a> &middot; <a href="/th/guide/navigation/">การนำทางในแอป</a> &middot; <a href="/th/guide/search/">ค้นหา</a> &middot; <a href="/th/guide/home/">หน้าจอหลัก</a> &middot; <a href="/th/guide/volume/">การควบคุมระดับเสียง</a> &middot; <a href="/th/guide/remote/">รีโมท</a> &middot; <a href="/th/guide/multi-zone/">โซน</a> &middot; <a href="/th/guide/now-playing/">กำลังเล่นและ</a> &middot; <a href="/th/guide/radio/">วิทยุ (FM/AM)</a> &middot; <a href="/th/guide/scenes/">ฉาก</a> &middot; <a href="/th/guide/sound/">เสียง</a> &middot; <a href="/th/guide/speakers/">ลำโพง</a> &middot; <a href="/th/guide/locked-controls/">เหตุใดตัวควบคุมจึงถูกล็อก</a> &middot; <a href="/th/guide/settings/">การตั้งค่า</a> &middot; <a href="/th/guide/widgets/">วิดเจ็ต</a> &middot; <a href="/th/guide/custom-icons/">ไอคอนกำหนดเอง</a> &middot; <a href="/th/guide/on-screen-display/">การแสดงผลบนหน้าจอ</a> &middot; <a href="/th/guide/languages/">ภาษา</a> &middot; <a href="/th/guide/assistant/">ผู้ช่วย</a> &middot; <a href="/th/guide/home-automation/">ระบบบ้านอัตโนมัติ</a> &middot; <a href="/th/guide/home-assistant-dashboard/">แดชบอร์ด Home Assistant</a> &middot; <a href="/th/guide/backup/">สำรองและกู้คืนข้อมูล</a> &middot; <a href="/th/guide/glossary/">อภิธานศัพท์</a></p>
   </div>
@@ -336,6 +375,11 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">อัปเดตล่าสุด <time datetime="2026-10-28">28 ตุลาคม 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -357,7 +401,7 @@
       <a href="https://www.miyarahub.com/privacy.html">นโยบายความเป็นส่วนตัว</a>
       <a href="https://www.miyarahub.com/terms.html">ข้อกำหนดการใช้งาน</a>
     </div>
-    <p class="legal">AVR Maestro เป็นแอปอิสระโดย MiyaraHub Technologies LLC และไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Denon, Marantz, Sound United, Masimo Corporation หรือบริษัทอื่นใดที่ระบุในหน้านี้ Denon, Marantz, HEOS, Audyssey และ Dirac Live เป็นเครื่องหมายการค้าของเจ้าของที่เกี่ยวข้อง ใช้ในที่นี้เพื่อระบุผลิตภัณฑ์เท่านั้น</p>
+    <p class="legal">AVR Maestro เป็นแอปอิสระของ MiyaraHub Technologies LLC และไม่มีความเกี่ยวข้องหรือได้รับการรับรองจาก Denon, Marantz, Sound United (บริษัทในเครือ HARMAN), Samsung Electronics หรือบริษัทอื่นใดที่ระบุไว้ในหน้านี้ Denon, Marantz, HEOS, Audyssey และ Dirac Live เป็นเครื่องหมายการค้าของเจ้าของที่เกี่ยวข้อง ใช้ในที่นี้เพื่อระบุตัวตนเท่านั้น</p>
   </div>
 </footer>
 

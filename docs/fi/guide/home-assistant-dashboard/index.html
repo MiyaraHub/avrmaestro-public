@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "fi"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "Vastaavatko entiteettitunnukseni tämän oppaan tunnuksia?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kuvio vastaa, keskiosa ei. AVR Maestro nimeää skriptinsä vastaanottimen MAC-osoitteen mukaan, jotta uudelleennimeäminen päivittää saman skriptin eikä luo kopiota. Sinun tunnuksesi on muotoa script.avr_maestro_, sitten omat kaksitoista merkkiäsi ja lopuksi ohjaimen nimi. Avaa Home Assistantissa Kehittäjätyökalut ja Tilat ja suodata haulla avr_maestro, niin näet oman luettelosi."
+        "text": "Kuvio pysyy, keskiosa ei. AVR Maestro nimeää skriptinsä vastaanottimesi mallin mukaan, joten uudelleennimeäminen päivittää saman skriptin sen sijaan, että se haarautuisi. Sinun skriptisi näyttää tältä: script.avrm_, sitten mallisi pienillä kirjaimilla (Cinema 30 on cinema30) ja sitten ohjaimen nimi. Avaa Home Assistantissa Developer Tools ja sitten States ja suodata avrm_ nähdäksesi oman luettelosi."
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Tällä sivulla"><p class="otp-title">Tällä sivulla</p><ol><li><a href="#before-you-start">Ennen aloittamista</a></li><li><a href="#install-four-cards-from-hacs">Asenna neljä korttia HACS:stä</a></li><li><a href="#find-your-two-entity-ids">Etsi kaksi entiteettitunnustasi</a></li><li><a href="#create-the-view">Luo näkymä</a></li><li><a href="#add-a-control">Lisää ohjain</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">Saa se syttymään, kun se on aktiivinen</a></li><li><a href="#give-each-section-a-live-header">Anna jokaiselle osiolle reaaliaikainen otsikko</a></li><li><a href="#show-volume-in-db">Näytä äänenvoimakkuus desibeleinä</a></li><li><a href="#add-your-scenes">Lisää tilanteesi</a></li><li><a href="#add-history">Lisää historia</a></li><li><a href="#or-take-the-whole-thing">Tai ota koko paketti</a></li><li><a href="#if-a-tile-never-lights-up">Jos ruutu ei koskaan syty</a></li><li><a href="#other-things-worth-knowing">Muuta hyödyllistä tietoa</a></li><li><a href="#the-dashboard-answered">Kojelauta, vastauksia</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Ennen aloittamista</h2>
+      <h2 id="before-you-start">Ennen aloittamista</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro on yhdistetty Home Assistantiin ja synkronoitu.</b> <a href="/fi/guide/home-automation/">Asennusopas</a> käy tämän läpi. Näet säätimesi Home Assistantissa, ennen kuin rakennat niiden päälle mitään.</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 1</div>
-      <h2>Asenna neljä korttia HACS:stä</h2>
+      <h2 id="install-four-cards-from-hacs">Asenna neljä korttia HACS:stä</h2>
     </div>
     <p class="lead">Kaikki neljä ovat HACS:n oletuskaupassa. Home Assistantissa: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, hae nimellä, valitse Download ja lataa selain uudelleen.</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 2</div>
-      <h2>Etsi kaksi entiteettitunnustasi</h2>
+      <h2 id="find-your-two-entity-ids">Etsi kaksi entiteettitunnustasi</h2>
     </div>
     <p class="lead">Jokainen tämän sivun koodinpätkä käyttää kahta paikkamerkkiä. Etsi omasi kerran, niin loppu on kopioimista ja liittämistä.</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; Asetukset &rsaquo; Laitteet &amp; palvelut &rsaquo; vastaanottimesi &rsaquo; mediasoitinentiteetti. Jotain tällaista: <code>media_player.marantz_cinema_30</code>.</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; Kehittäjätyökalut &rsaquo; Tilat, ja kirjoita <code>avr_maestro</code> entiteettisuodattimeen. Koko säädinluettelosi tulee näkyviin.</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; Kehittäjätyökalut &rsaquo; Tilat, ja kirjoita <code>avrm_</code> entiteettisuodattimeen. Koko säädinluettelosi tulee näkyviin.</li>
     </ul>
-    <p class="lead">Jokaisen skriptitunnuksen keskiosa on vastaanottimesi MAC-osoite, kaksitoista pientä kirjainta tai numeroa, sama kaikissa. Kopioi se kerran. Kaikkialle, minne tämä sivu kirjoittaa <code>MAC</code>, laita omasi.</p>
-    <div class="note"><b>Ohita kaikki, joissa lukee <code>unavailable</code>.</b> Vanhemmat versiot nimesivät skriptit vastaanottimen nimen eikä MAC-osoitteen mukaan. Jos synkronoit silloin, nuo vanhat ovat yhä luettelossa ja ne ovat kuolleita. Toimivat ovat MAC-osoitteella nimetyt.</div>
+    <p class="lead">Jokaisen skriptitunnuksen keskiosa on vastaanottimesi malli pienillä kirjaimilla, enintään kaksitoista merkkiä (Cinema 30 on <code>cinema30</code>), ja se on sama kaikissa. Kopioi se kerran. Aina kun tällä sivulla lukee <code>MODEL</code>, laita oma arvosi.</p>
+    <div class="note"><b>Ohita kaikki, joissa lukee <code>unavailable</code>.</b> Vanhemmat versiot nimesivät skriptit <code>avr_maestro_</code> ja perään vastaanottimen nimi tai MAC. Jos synkronoit silloin, nämä vanhemmat voivat yhä näkyä luettelossa. Käytössä olevat alkavat <code>avrm_</code>.</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 3</div>
-      <h2>Luo näkymä</h2>
+      <h2 id="create-the-view">Luo näkymä</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Asetukset &rsaquo; Kojelaudat &rsaquo; Lisää kojelauta &rsaquo; Uusi kojelauta tyhjästä. Nimeä se miten haluat.</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 4</div>
-      <h2>Lisää ohjain</h2>
+      <h2 id="add-a-control">Lisää ohjain</h2>
     </div>
     <p class="lead">Aloita taulun yksinkertaisimmasta asiasta, jotta tiedät entiteettitunnustesi olevan oikein ennen kuin rakennat mitään monimutkaista. Lisää osio, lisää kortti, Edit in YAML, liitä:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">Tavallista Home Assistantia. HACS:ää ei tarvita.</p>
     <p class="lead">Napauta sitä. Jos vastaanotin reagoi, tunnuksesi ovat oikein ja kaikki alla toimii. Jos mitään ei tapahdu, palaa vaiheeseen 2.</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 5</div>
-      <h2>Saa se syttymään, kun se on aktiivinen</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">Saa se syttymään, kun se on aktiivinen</h2>
     </div>
     <p class="lead">Tämä on opettelemisen arvoinen kuvio, ja jokainen taulun lähde- ja surround-ruutu on kopio siitä. Kortti lähettää skriptin ja värittää itsensä vastaanotinentiteetin mukaan, joten tulo, jota oikeasti käytät, palaa ja muut eivät.</p>
     <figure><img alt="Lähderuudukko, jossa Nvidia Shield palaa oranssina ja muut kaksitoista tuloa ovat tummia" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>Yksi palava ruutu, kaksitoista tummaa</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 6</div>
-      <h2>Anna jokaiselle osiolle reaaliaikainen otsikko</h2>
+      <h2 id="give-each-section-a-live-header">Anna jokaiselle osiolle reaaliaikainen otsikko</h2>
     </div>
     <p class="lead">Pelkkä otsikko on hukkatilaa. Laita reaaliaikainen arvo sen alle, niin ”Sources” muuttuu muotoon ”Sources / Now on Nvidia Shield”.</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 7</div>
-      <h2>Näytä äänenvoimakkuus desibeleinä</h2>
+      <h2 id="show-volume-in-db">Näytä äänenvoimakkuus desibeleinä</h2>
     </div>
     <p class="lead">Home Assistant ilmoittaa äänenvoimakkuuden murtolukuna. Kukaan ei aseta vastaanotinta arvoon ”0.67”. Yksi rivi laskentaa korjaa sen, ja koko osio alkaa lukea kuin vastaanotin.</p>
     <figure><img alt="Äänenvoimakkuusosio: liukusäädin, ylös, alas, mykistys ja neljä dB-esiasetusta" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie ja Loud, kukin nimetty asettamansa dB-arvon mukaan</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 8</div>
-      <h2>Lisää tilanteesi</h2>
+      <h2 id="add-your-scenes">Lisää tilanteesi</h2>
     </div>
     <p class="lead">Lue nimi skriptistä sen kirjoittamisen sijaan, niin tilanteen uudelleennimeäminen AVR Maestrossa nimeää myös ruudun ilman kojelaudan muokkausta.</p>
     <figure><img alt="Neljä tilanneruutua, jokainen luettelee tilanteen palauttamat asetukset" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>Jokainen ruutu kertoo, mitä sen tilanne oikeasti palauttaa</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">Kaksi replace()-kutsua leikkaa etuliitteen ja vastaanottimen nimen pois helppolukuisesta nimestä.</p>
     <p class="lead">Toinen rivi on ylimääräisen minuutin arvoinen. Seinällinen elokuvallisesti nimettyjä painikkeita ei kerro mitään kello 11 illalla, mutta rivi, joka kertoo mitä kukin palauttaa, kertoo minkä painat.</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 9</div>
-      <h2>Lisää historia</h2>
+      <h2 id="add-history">Lisää historia</h2>
     </div>
     <p class="lead">Home Assistant tallentaa vastaanottimen mediasoitinentiteetin kuten minkä tahansa muun, joten saat kuunteluhistorian ilmaiseksi. Kaikki alla oleva tulee tuosta yhdestä entiteetistä: ei lisäantureita, ei apuelementtejä, ei mitään ensin määritettävää.</p>
     <figure><img alt="Viisi historiakaaviota: virta ja aktiivisuus, pää-äänenvoimakkuus dB:nä, äänenvoimakkuus päivittäin, käytetty lähde ja surround-tila" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>Viisi kaaviota, yksi entiteetti, seitsemän päivää</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Vaihe 10</div>
-      <h2>Tai ota koko paketti</h2>
+      <h2 id="or-take-the-whole-thing">Tai ota koko paketti</h2>
     </div>
     <p class="lead">Koko näkymä, jokainen osio ja kortti, entiteettitunnusten tilalla paikkamerkit.</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>Lataa näkymän YAML</a>.</li>
-      <li><b>2.</b> Avaa se millä tahansa tekstieditorilla ja korvaa kaksi merkkijonoa kaikkialla, missä ne esiintyvät: <code>YOUR_RECEIVER</code> mediasoitinentiteettisi nimellä ja <code>YOURMAC</code> vastaanottimesi kahdellatoista merkillä vaiheesta 2.</li>
+      <li><b>2.</b> Avaa se millä tahansa tekstieditorilla ja korvaa kaksi merkkijonoa kaikkialla, missä ne esiintyvät: <code>YOUR_RECEIVER</code> mediasoittimesi entiteetin nimellä ja <code>YOURMODEL</code> vaiheen 2 vastaanottimesi mallilla.</li>
       <li><b>3.</b> Avaa Home Assistantissa kojelautasi, kynäkuvake, kolmen pisteen valikko, <b>Raw configuration editor</b>, ja liitä se näkymänä.</li>
     </ol>
     <div class="note"><b>Tilannetunnuksesi eivät täsmää.</b> Tilanneskriptit on nimetty tilanteen luontihetken mukaan, joten tiedoston neljää ei ole järjestelmässäsi: ne kortit piirtyvät mutta eivät tee mitään. Korvaa niiden entiteettitunnukset omillasi vaiheesta 2 tai poista Tilanteet-osio ja rakenna se uudelleen vaiheella 8.</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Jos ruutu ei koskaan syty</h2>
+      <h2 id="if-a-tile-never-lights-up">Jos ruutu ei koskaan syty</h2>
     </div>
     <p class="lead">Ennen kuin oletat tehneesi väärin: osa ruuduista ei voi syttyä, ja kannattaa tietää mitkä.</p>
     <p class="lead">Ruutu voi näyttää tilansa vain, jos Home Assistant pystyy lukemaan sen, ja se lukee vastaanottimesi kahdesta paikasta. Denon AVR -integraatio julkaisee perusasiat mediasoitinentiteetillä. AVR Maestro julkaisee lopun: se luo <b>Status Bridge</b> -anturin, <code>sensor.avr_maestro_your_receiver</code>, ja kirjoittaa sille attribuuteiksi lukemat, jotka sillä jo on.</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Muuta hyödyllistä tietoa</h2>
+      <h2 id="other-things-worth-knowing">Muuta hyödyllistä tietoa</h2>
     </div>
     <ul class="plain">
       <li><b>Ruudut tulevat kolmanneksen odottamastasi leveydestä.</b> Kolmen sarakkeen levyisessä osiossa sisäinen ruudukko on <b>36</b> saraketta, ei 12. Neljälle ruudulle riviin aseta <code>grid_options: {columns: 9}</code>. Kuudelle riviin 6.</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Usein kysyttyä</div>
-      <h2>Kojelauta, vastauksia</h2>
+      <h2 id="the-dashboard-answered">Kojelauta, vastauksia</h2>
     </div>
     <details open><summary>Tarvitsenko HACS:n mukautettuja kortteja tämän rakentamiseen?</summary><div class="body">Et toimivuuden vuoksi. Jokainen tämän sivun säädin toimii tavallisella Home Assistantin painikekortilla. Mushroom, button-card, card-mod ja apexcharts-card tekevät siitä kuvakaappausten näköisen, ja jokainen alla oleva osio kertoo, mitä niistä se käyttää ja mitä menetät ilman sitä.</div></details>
     <details><summary>Miksi osa painikkeista syttyy ja osa ei?</summary><div class="body">Painike syttyy, kun Home Assistant pystyy lukemaan vastaavan tilan vastaanottimestasi. Lähde, surround-tila, äänenvoimakkuus ja mykistys tulevat vastaanottimen omasta media player-entiteetistä, joten ne korostuvat. Audyssey-käyrää, Dirac-paikkaa, himmenninta, eco-tilaa ja kaiutinesiasetusta Denon-integraatio ei julkaise, joten Home Assistant ei voi tietää, mikä niistä on aktiivinen, ja painikkeet pysyvät sammuneina, kunnes napautat jotakin.</div></details>
     <details><summary>Voinko näyttää todellisen dB-äänenvoimakkuuden prosenttiluvun sijaan?</summary><div class="body">Kyllä. Home Assistant julkaisee volume_level-arvon vastaanottimen pää-äänenvoimakkuutena jaettuna sadalla, ja Denon- ja Marantz-vastaanottimissa MV 80 on 0 dB:n vertailutaso. Siis dB on volume_level kertaa 100 miinus 80. Arvo volume_level 0.67 vastaa pää-äänenvoimakkuutta 67, joka on -13.0 dB.</div></details>
-    <details><summary>Vastaavatko entiteettitunnukseni tämän oppaan tunnuksia?</summary><div class="body">Kuvio vastaa, keskiosa ei. AVR Maestro nimeää skriptinsä vastaanottimen MAC-osoitteen mukaan, jotta uudelleennimeäminen päivittää saman skriptin eikä luo kopiota. Sinun tunnuksesi on muotoa script.avr_maestro_, sitten omat kaksitoista merkkiäsi ja lopuksi ohjaimen nimi. Avaa Home Assistantissa Kehittäjätyökalut ja Tilat ja suodata haulla avr_maestro, niin näet oman luettelosi.</div></details>
+    <details><summary>Vastaavatko entiteettitunnukseni tämän oppaan tunnuksia?</summary><div class="body">Kuvio pysyy, keskiosa ei. AVR Maestro nimeää skriptinsä vastaanottimesi mallin mukaan, joten uudelleennimeäminen päivittää saman skriptin sen sijaan, että se haarautuisi. Sinun skriptisi näyttää tältä: script.avrm_, sitten mallisi pienillä kirjaimilla (Cinema 30 on cinema30) ja sitten ohjaimen nimi. Avaa Home Assistantissa Developer Tools ja sitten States ja suodata avrm_ nähdäksesi oman luettelosi.</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">Jos se ei toimi</p><ul><li>Ei ääntä? Aloita kohdasta <a href="/fi/guide/no-sound/">Ei ääntä</a>.</li><li>Yhteys ei toimi? Käy <a href="/fi/guide/getting-started/">Aloitus</a> uudelleen läpi.</li><li>Oletko yhä jumissa? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Ilmoita ongelmasta</a> ja kerro, mikä vastaanotin sinulla on.</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Lisää oppaasta</div>
-      <h2>Muut AVR Maestro -oppaat</h2>
+      <h2 id="other-avr-maestro-guides">Muut AVR Maestro -oppaat</h2>
     </div>
     <p class="lead"><a href="/fi/guide/getting-started/">Aloittaminen</a> &middot; <a href="/fi/guide/receivers/">Hallitse vastaanottimia</a> &middot; <a href="/fi/guide/navigation/">Sovelluksessa liikkuminen</a> &middot; <a href="/fi/guide/search/">Haku</a> &middot; <a href="/fi/guide/home/">Aloitusnäyttö</a> &middot; <a href="/fi/guide/volume/">Äänenvoimakkuuden hallinta</a> &middot; <a href="/fi/guide/remote/">Kaukosäädin</a> &middot; <a href="/fi/guide/multi-zone/">Vyöhykkeet</a> &middot; <a href="/fi/guide/now-playing/">Nyt soi</a> &middot; <a href="/fi/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/fi/guide/scenes/">Tilanteet</a> &middot; <a href="/fi/guide/sound/">Ääni</a> &middot; <a href="/fi/guide/graphic-eq/">Graafinen taajuuskorjain</a> &middot; <a href="/fi/guide/speakers/">Kaiuttimet</a> &middot; <a href="/fi/guide/locked-controls/">Miksi säätö on lukittu</a> &middot; <a href="/fi/guide/settings/">Asetukset</a> &middot; <a href="/fi/guide/widgets/">Widgetit</a> &middot; <a href="/fi/guide/custom-icons/">Mukautetut kuvakkeet</a> &middot; <a href="/fi/guide/on-screen-display/">Kuvaruutunäyttö</a> &middot; <a href="/fi/guide/languages/">Kielet</a> &middot; <a href="/fi/guide/assistant/">Avustaja</a> &middot; <a href="/fi/guide/home-automation/">Kodin automaatio</a> &middot; <a href="/fi/guide/backup/">Varmuuskopiointi ja palautus</a> &middot; <a href="/fi/guide/glossary/">Sanasto</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Viimeksi päivitetty <time datetime="2026-10-01">1. lokakuuta 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">Tietosuojakäytäntö</a>
       <a href="https://www.miyarahub.com/terms.html">Käyttöehdot</a>
     </div>
-    <p class="legal">AVR Maestro on MiyaraHub Technologies LLC:n itsenäinen sovellus, eikä se ole sidoksissa Denoniin, Marantziin, Sound Unitediin, Masimo Corporationiin tai mihinkään muuhun tällä sivulla mainittuun yritykseen eivätkä ne tue sitä. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey ja Nvidia Shield ovat omistajiensa tavaramerkkejä tai projekteja, joita käytetään tässä vain tunnistamiseen.</p>
+    <p class="legal">AVR Maestro on itsenäinen sovellus, jonka on tehnyt MiyaraHub Technologies LLC. Sovellus ei ole sidoksissa seuraaviin eikä niiden hyväksymä: Denon, Marantz, Sound United (HARMAN-yhtiö), Samsung Electronics tai mikään muu tällä sivulla mainittu yritys. Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey ja Nvidia Shield ovat omistajiensa tavaramerkkejä tai projekteja, ja niitä käytetään tässä vain tunnistamiseen.</p>
   </div>
 </footer>
 

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "ru"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "Я создал новую сцену, и она не появляется в Home Assistant.",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Проверьте, что телефон находится в той же локальной сети Wi-Fi, что и сервер Home Assistant: фоновая синхронизация не работает, если телефон не может до него достучаться. Откройте «Настройки» и нажмите Sync Scenes, чтобы увидеть точную сетевую ошибку, если она есть."
+        "text": "Убедитесь, что телефон находится в той же локальной сети Wi-Fi, что и ваш сервер Home Assistant: фоновая синхронизация не работает, если телефон не может до него добраться. Откройте «Настройки» и нажмите «Синхронизация с HA», чтобы увидеть точную сетевую ошибку, если она есть."
       }
     },
     {
@@ -249,10 +284,12 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="На этой странице"><p class="otp-title">На этой странице</p><ol><li><a href="#what-the-link-card-is-telling-you">О чём говорит карточка связи</a></li><li><a href="#a-script-does-nothing-or-says-entity-not-found">Скрипт ничего не делает или пишет Entity Not Found</a></li><li><a href="#a-new-scene-is-missing-in-home-assistant">Новой сцены нет в Home Assistant</a></li><li><a href="#failed-login-in-your-home-assistant-log">Failed login в журнале Home Assistant</a></li><li><a href="#other-things-that-go-wrong">Другие неполадки</a></li><li><a href="#home-assistant-problems-answered">Проблемы с Home Assistant: ответы</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>О чём говорит карточка связи</h2>
+      <h2 id="what-the-link-card-is-telling-you">О чём говорит карточка связи</h2>
       <p class="lead">Карточка над кнопкой Sync показывает состояние связи, а кнопка следует за ней.</p>
     </div>
     <ul class="plain">
@@ -269,7 +306,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Скрипт ничего не делает или пишет Entity Not Found</h2>
+      <h2 id="a-script-does-nothing-or-says-entity-not-found">Скрипт ничего не делает или пишет Entity Not Found</h2>
     </div>
     <ul class="plain">
       <li>Установите официальную интеграцию <b>Denon AVR</b> в Home Assistant: «Настройки», «Устройства &amp; службы».</li>
@@ -282,12 +319,12 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Новой сцены нет в Home Assistant</h2>
+      <h2 id="a-new-scene-is-missing-in-home-assistant">Новой сцены нет в Home Assistant</h2>
     </div>
     <p class="lead">Сцены синхронизируются в фоне при каждом добавлении, изменении или удалении, поэтому нажимать Sync каждый раз не нужно. Если сцены нет, телефон не смог связаться с сервером.</p>
     <ul class="plain">
       <li>Подключите телефон к той же локальной сети Wi-Fi, что и Home Assistant.</li>
-      <li>Откройте «Настройки» и нажмите <b>Sync Scenes</b>. При сбое будет показана точная сетевая ошибка.</li>
+      <li>Откройте «Настройки» и нажмите <b>Синхронизация с HA</b>. Если синхронизация не удалась, будет показана точная сетевая ошибка.</li>
     </ul>
   </div>
 </section>
@@ -295,7 +332,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Failed login в журнале Home Assistant</h2>
+      <h2 id="failed-login-in-your-home-assistant-log">Failed login в журнале Home Assistant</h2>
     </div>
     <p class="lead">Несколько неудачных попыток или браузер, оборвавший соединение до завершения связывания, оставляют в Home Assistant предупреждение. Это история, а не текущая неисправность, и его можно игнорировать, когда связь работает.</p>
   </div>
@@ -304,7 +341,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Другие неполадки</h2>
+      <h2 id="other-things-that-go-wrong">Другие неполадки</h2>
     </div>
     <ul class="plain">
       <li>Плитка панели никогда не загорается: см. <a href="/ru/guide/home-assistant-dashboard/">руководство по панели Home Assistant</a>.</li>
@@ -318,11 +355,11 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Частые вопросы</div>
-      <h2>Проблемы с Home Assistant: ответы</h2>
+      <h2 id="home-assistant-problems-answered">Проблемы с Home Assistant: ответы</h2>
     </div>
     <details open><summary>Мой скрипт выполнился, но показывает Entity Not Found или ничего не происходит.</summary><div class="body">Убедитесь, что в Home Assistant установлена официальная интеграция Denon AVR. Затем проверьте, что Receiver Media Player Entity ID в настройках AVR Maestro точно совпадает с ID объекта в Home Assistant, например media_player.living_room_receiver.</div></details>
     <details><summary>Почему в журнале Home Assistant написано Failed login?</summary><div class="body">Если при связывании было несколько неудачных попыток или браузер оборвал соединение до завершения, Home Assistant записывает предупреждение. После успешной связи это старое предупреждение можно спокойно игнорировать.</div></details>
-    <details><summary>Я создал новую сцену, и она не появляется в Home Assistant.</summary><div class="body">Проверьте, что телефон находится в той же локальной сети Wi-Fi, что и сервер Home Assistant: фоновая синхронизация не работает, если телефон не может до него достучаться. Откройте «Настройки» и нажмите Sync Scenes, чтобы увидеть точную сетевую ошибку, если она есть.</div></details>
+    <details><summary>Я создал новую сцену, и она не появляется в Home Assistant.</summary><div class="body">Убедитесь, что телефон находится в той же локальной сети Wi-Fi, что и ваш сервер Home Assistant: фоновая синхронизация не работает, если телефон не может до него добраться. Откройте «Настройки» и нажмите «Синхронизация с HA», чтобы увидеть точную сетевую ошибку, если она есть.</div></details>
     <details><summary>Должно ли приложение быть открыто, чтобы мои скрипты выполнялись?</summary><div class="body">Нет. Скрипты хранятся в Home Assistant, поэтому они запускаются с вашей панели, из автоматизаций или голосовых помощников, пока телефон лежит в кармане. Приложение создаёт и обновляет их только тогда, когда вы меняете сцену.</div></details>
   </div>
 </section>
@@ -331,12 +368,17 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Другие разделы руководства</div>
-      <h2>Другие руководства по AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Другие руководства по AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/ru/guide/getting-started/">Начало работы</a> &middot; <a href="/ru/guide/receivers/">Управление ресиверами</a> &middot; <a href="/ru/guide/navigation/">Навигация по приложению</a> &middot; <a href="/ru/guide/search/">Поиск</a> &middot; <a href="/ru/guide/home/">Главный экран</a> &middot; <a href="/ru/guide/volume/">Управление громкостью</a> &middot; <a href="/ru/guide/remote/">Пульт</a> &middot; <a href="/ru/guide/multi-zone/">Зоны</a> &middot; <a href="/ru/guide/now-playing/">Сейчас играет</a> &middot; <a href="/ru/guide/radio/">Радио (FM/AM)</a> &middot; <a href="/ru/guide/scenes/">Сцены</a> &middot; <a href="/ru/guide/sound/">Звук</a> &middot; <a href="/ru/guide/graphic-eq/">Графический эквалайзер</a> &middot; <a href="/ru/guide/speakers/">Колонки</a> &middot; <a href="/ru/guide/locked-controls/">Почему элемент заблокирован</a> &middot; <a href="/ru/guide/settings/">Настройки</a> &middot; <a href="/ru/guide/widgets/">Виджеты</a> &middot; <a href="/ru/guide/custom-icons/">Пользовательские значки</a> &middot; <a href="/ru/guide/languages/">Языки</a> &middot; <a href="/ru/guide/assistant/">Помощник</a> &middot; <a href="/ru/guide/home-automation/">Автоматизация дома</a> &middot; <a href="/ru/guide/home-assistant-dashboard/">Панель Home Assistant</a> &middot; <a href="/ru/guide/backup/">Резервное копирование и восстановление</a> &middot; <a href="/ru/guide/glossary/">Глоссарий</a></p>
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Обновлено <time datetime="2026-11-09">9 ноября 2026 г.</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -358,7 +400,7 @@
       <a href="https://www.miyarahub.com/privacy.html">Политика конфиденциальности</a>
       <a href="https://www.miyarahub.com/terms.html">Условия использования</a>
     </div>
-    <p class="legal">AVR Maestro - независимое приложение от MiyaraHub Technologies LLC. Оно не связано с компаниями Denon, Marantz, Sound United, Masimo Corporation и любыми другими компаниями, названными на этой странице, и не одобрено ими. Denon, Marantz и Audyssey - товарные знаки соответствующих владельцев, используются здесь только для идентификации.</p>
+    <p class="legal">AVR Maestro - независимое приложение от MiyaraHub Technologies LLC. Оно не связано с компаниями Denon, Marantz, Sound United (компания HARMAN), Samsung Electronics и любыми другими компаниями, упомянутыми на этой странице, и не одобрено ими. Denon, Marantz и Audyssey являются товарными знаками соответствующих владельцев и упоминаются здесь только для идентификации.</p>
   </div>
 </footer>
 

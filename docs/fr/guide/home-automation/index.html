@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "fr"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -180,7 +215,7 @@
       "name": "L'assistant IA fait-il partie du déverrouillage payant ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non. L'assistant IA intégré à l'appareil est gratuit. La Domotique - Home Assistant, Hubitat, webhooks sortants et Multi AVR Scenes - est le seul déblocage payant d'AVR Maestro."
+        "text": "Non. L'assistant IA intégré à l'appareil est gratuit. La Domotique - Home Assistant, Hubitat, webhooks sortants et Scène pour plusieurs AVRs - est le seul déblocage payant d'AVR Maestro."
       }
     },
     {
@@ -265,6 +300,10 @@
   </div>
 </div>
 
+<p class="where-in-app">Dans l'app : Réglages, puis Domotique</p>
+
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="Sur cette page"><p class="otp-title">Sur cette page</p><ol><li><a href="#why-it-runs-without-the-app">Pourquoi ça fonctionne sans l'application</a></li><li><a href="#home-assistant-start-to-finish">Home Assistant, du début à la fin</a></li><li><a href="#build-a-dashboard-worth-looking-at">Créez un tableau de bord qui a de l'allure</a></li><li><a href="#speaker-presets-dirac-and-audyssey-too">Préréglages d'enceintes, Dirac et Audyssey aussi</a></li><li><a href="#home-assistant-can-see-what-is-active">Home Assistant voit ce qui est actif</a></li><li><a href="#export-sound-modes-rest">Exporter les modes sonores (REST)</a></li><li><a href="#your-other-zones-from-the-same-dashboard">Vos autres zones, depuis le même tableau de bord</a></li><li><a href="#names-that-survive-a-rename">Des noms qui survivent à un renommage</a></li><li><a href="#hubitat">Hubitat</a></li><li><a href="#webhooks">Webhooks</a></li><li><a href="#setting-one-up-step-by-step">Mise en place, pas à pas</a></li><li><a href="#what-actually-gets-sent">Ce qui est réellement envoyé</a></li><li><a href="#when-a-webhook-does-not-arrive">Quand un webhook n'arrive pas</a></li><li><a href="#home-automation-is-the-one-unlock-the-ai-assista">Domotique est le seul déverrouillage. L'assistant IA est gratuit.</a></li><li><a href="#home-automation-answered">Domotique, vos questions</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <div class="gallery">
@@ -274,7 +313,7 @@
     </div>
 
     <div class="section-head" style="margin-top:36px">
-      <h2>Pourquoi ça fonctionne sans l'application</h2>
+      <h2 id="why-it-runs-without-the-app">Pourquoi ça fonctionne sans l'application</h2>
     </div>
     <p class="lead">La plupart des intégrations font de votre téléphone l'intermédiaire : le téléphone entend la commande, le téléphone l'envoie, et l'automatisation ne fonctionne que si le téléphone est réveillé et sur le réseau.</p>
     <p class="lead">AVR Maestro ne fait pas ça. Il <b>compile</b> vos scènes en scripts qui vivent sur votre hub, et le hub envoie les commandes à l'IP locale de votre récepteur. Le travail de l'application s'arrête à la fin de la synchronisation.</p>
@@ -289,7 +328,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Home Assistant, du début à la fin</h2>
+      <h2 id="home-assistant-start-to-finish">Home Assistant, du début à la fin</h2>
     </div>
     <ul class="plain">
       <li><b>1. Ajoutez d'abord votre récepteur à Home Assistant.</b> Paramètres &rsaquo; Appareils et services &rsaquo; Ajouter une intégration &rsaquo; <b>Denon AVR</b> (ou <b>HEOS</b>), puis l'IP locale de votre récepteur. Home Assistant crée pour lui une entité lecteur multimédia.</li>
@@ -303,7 +342,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Une fois synchronisé</div>
-        <h2>Créez un tableau de bord qui a de l'allure</h2>
+        <h2 id="build-a-dashboard-worth-looking-at">Créez un tableau de bord qui a de l'allure</h2>
         <p>Home Assistant dispose maintenant d'un contrôle pour tout ce que votre récepteur peut faire, et d'aucun avis sur la façon de les agencer. <a href="/fr/guide/home-assistant-dashboard/">L'exemple de tableau de bord</a> est un agencement possible avec le YAML complet : des tuiles de source et de surround qui s'allument quand elles sont actives, le volume en vrais dB, vos Scènes qui affichent leurs propres noms, et une carte honnête de ce que Home Assistant peut voir ou non.</p>
       </div>
       <img alt="Un tableau de bord Home Assistant construit à partir des contrôles synchronisés d'AVR Maestro" srcset="/screenshots/ha-dashboard-full-656.webp 656w, /screenshots/ha-dashboard-full.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-full.webp" width="1312" height="4092" loading="lazy" decoding="async" />
@@ -312,7 +351,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Pas seulement les scènes</div>
-        <h2>Préréglages d'enceintes, Dirac et Audyssey aussi</h2>
+        <h2 id="speaker-presets-dirac-and-audyssey-too">Préréglages d'enceintes, Dirac et Audyssey aussi</h2>
         <p>Activez <b>Synchroniser les contrôles avancés</b> et l'application publie un script pour bien plus que vos scènes : chaque préréglage d'enceintes, chaque emplacement de filtre Dirac Live, chaque courbe Audyssey. Une synchronisation complète sur un Cinema 30 produit plus de soixante-dix scripts, de sorte qu'un bouton de tableau de bord ou une commande vocale peut charger un filtre Dirac ou changer la courbe de la pièce comme il rappelle une scène.</p>
       </div>
       <img alt="L'écran Home Assistant d'AVR Maestro avec Synchroniser les contrôles avancés activé" srcset="/screenshots/ha-app-controls-662.webp 662w, /screenshots/ha-app-controls.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-app-controls.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -321,7 +360,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Il lit, pas seulement il écrit</div>
-        <h2>Home Assistant voit ce qui est actif</h2>
+        <h2 id="home-assistant-can-see-what-is-active">Home Assistant voit ce qui est actif</h2>
         <p>Un script peut être lancé mais jamais lu, si bien que les premiers tableaux de bord pouvaient changer la courbe Audyssey ou l'emplacement Dirac sans aucun moyen d'afficher lequel était actif. Les valeurs que l'application connaît déjà - le mode surround en cours, le filtre Dirac actif, le préréglage d'enceintes, le variateur et des dizaines d'autres - sont désormais publiées comme attributs du capteur d'état du récepteur, pour qu'une tuile s'allume pour le réglage réellement en cours.</p>
       </div>
       <img alt="AVR Maestro publiant vers Home Assistant les scripts de contrôle des préréglages d'enceintes, de Dirac Live et d'Audyssey" srcset="/screenshots/ha-sync-advanced-662.webp 662w, /screenshots/ha-sync-advanced.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-sync-advanced.webp" width="1324" height="2644" loading="lazy" decoding="async" />
@@ -330,7 +369,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Modes sonores sous forme de scripts</div>
-        <h2>Exporter les modes sonores (REST)</h2>
+        <h2 id="export-sound-modes-rest">Exporter les modes sonores (REST)</h2>
         <p>Dans la section Home Assistant, <b>Exporter les modes sonores (REST)</b> ouvre <b>Script avancé (REST)</b> : un script Home Assistant pour chaque mode sonore que liste votre récepteur, afin qu'un bouton de tableau de bord ou une automatisation puisse choisir directement un mode surround. L'application lit cette liste depuis le récepteur : allumez donc le récepteur et ouvrez d'abord une fois l'<a href="/fr/guide/sound/">onglet Son</a> ; d'ici là, elle vous le demande plutôt que d'exporter une liste vide.</p>
       </div>
     </div>
@@ -338,7 +377,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">Chaque pièce</div>
-        <h2>Vos autres zones, depuis le même tableau de bord</h2>
+        <h2 id="your-other-zones-from-the-same-dashboard">Vos autres zones, depuis le même tableau de bord</h2>
         <p>L'alimentation, le volume et la sourdine des Zone 2 et Zone 3 sont publiés comme scripts à part, si bien qu'une terrasse ou une deuxième pièce répond à un tableau de bord ou à un assistant vocal comme la zone principale l'a toujours fait. Seules les zones que votre récepteur signale vraiment reçoivent des boutons, donc un récepteur à deux zones ne se retrouve jamais avec une Zone 3.</p>
       </div>
     </div>
@@ -346,7 +385,7 @@
     <div class="lockrow" style="margin-top:28px">
       <div>
         <div class="eyebrow">ID de scripts et d'entités</div>
-        <h2>Des noms qui survivent à un renommage</h2>
+        <h2 id="names-that-survive-a-rename">Des noms qui survivent à un renommage</h2>
         <p>Les scripts sont nommés d'après la scène et l'adresse MAC du récepteur, si bien que renommer la scène ou le récepteur met à jour le même script au lieu d'en créer un second.</p>
         <p>Si un bouton de tableau de bord, une automatisation ou un alias vocal appelle un script nommé uniquement d'après la scène et le récepteur, la prochaine synchronisation remplace ce script par celui nommé d'après l'adresse MAC. <b>Repointez-le une seule fois</b> : ouvrez le script dans Home Assistant pour trouver son ID d'entité actuel et utilisez-le.</p>
         <p>Des entités lues depuis le récepteur - <code>cinema30</code> plutôt que trente-deux caractères d'identifiant machine - pour que la liste reste lisible et que l'autocomplétion les trouve. Les ID d'entité que vos automatisations utilisent déjà continuent de fonctionner.</p>
@@ -358,7 +397,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Hubitat</h2>
+      <h2 id="hubitat">Hubitat</h2>
     </div>
     <div class="lockrow">
       <div>
@@ -378,7 +417,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Webhooks</h2>
+      <h2 id="webhooks">Webhooks</h2>
     </div>
     <p class="lead">Home Assistant et Hubitat envoient des commandes <em>au</em> récepteur. Les webhooks vont dans l'autre sens : quand le récepteur fait quelque chose, prévenez-en n'importe quoi d'autre. Allumez le récepteur et AVR Maestro envoie un petit message à une adresse de votre choix - ce message est le webhook.</p>
 
@@ -389,7 +428,8 @@
       <figure><img alt="La feuille Ajouter un déclencheur d'automatisation : événement déclencheur, destination et ID de webhook" srcset="/screenshots/webhook-trigger-662.webp 662w, /screenshots/webhook-trigger.webp 1324w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/webhook-trigger.webp" width="1324" height="2644" loading="lazy" decoding="async" /><figcaption>Un événement, une destination, un ID</figcaption></figure>
     </div>
 
-    <h3 style="margin-top:34px">Les quatre déclencheurs</h3>
+    <h3 style="margin-top:34px">Les treize déclencheurs</h3>
+    <p class="lead">Les déclencheurs de la Zone 2 et de la Zone 3 ne sont proposés que si votre récepteur dispose de cette zone. Un format se déclenche une fois quand il apparaît, et les formats figurent dans la liste après que le récepteur les a signalés.</p>
     <table class="t" style="margin-top:14px">
       <thead><tr><th>Événement déclencheur</th><th>Se déclenche quand</th><th>Peut être restreint à</th></tr></thead>
       <tbody>
@@ -397,6 +437,15 @@
         <tr><td>Mise hors tension du récepteur</td><td>Le récepteur passe en veille</td><td>-</td></tr>
         <tr><td>Changement d'entrée active</td><td>La source sélectionnée change</td><td>Une entrée, sous <em>Déclencher uniquement pour la source d'entrée</em></td></tr>
         <tr><td>Scène rappelée</td><td>Une Scène est appliquée</td><td>Une scène, sous <em>Sélectionner une scène</em></td></tr>
+        <tr><td>Zone 2 allumée</td><td>La Zone 2 s'allume</td><td>-</td></tr>
+        <tr><td>Zone 2 éteinte</td><td>La Zone 2 s'éteint</td><td>-</td></tr>
+        <tr><td>Zone 3 allumée</td><td>La Zone 3 s'allume</td><td>-</td></tr>
+        <tr><td>Zone 3 éteinte</td><td>La Zone 3 s'éteint</td><td>-</td></tr>
+        <tr><td>Signal HDMI apparu</td><td>Un signal vidéo arrive sur l'entrée HDMI</td><td>-</td></tr>
+        <tr><td>Signal HDMI perdu</td><td>Le signal vidéo disparaît</td><td>-</td></tr>
+        <tr><td>Format du signal modifié</td><td>Le format entrant change</td><td>Un seul format (Dolby Atmos, DTS:X, Dolby Vision, HDR ou 4K), sous <em>Déclencher uniquement pour ce format</em></td></tr>
+        <tr><td>Récepteur en sourdine</td><td>Le récepteur est en sourdine</td><td>-</td></tr>
+        <tr><td>Sourdine du récepteur levée</td><td>La sourdine du récepteur est levée</td><td>-</td></tr>
       </tbody>
     </table>
 
@@ -404,7 +453,7 @@
     <p class="lead">La liste des entrées est celle que signale votre propre récepteur, elle reflète donc déjà toute source que vous avez renommée ou masquée. La liste des scènes est celle de vos propres scènes.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Mise en place, pas à pas</h2>
+      <h2 id="setting-one-up-step-by-step">Mise en place, pas à pas</h2>
     </div>
     <p class="lead">Il s'agit de la voie Home Assistant, celle que la plupart des gens veulent. Faites d'abord la partie Home Assistant - l'application a besoin d'une cible.</p>
 
@@ -434,7 +483,7 @@
     <p class="lead">Passez <b>Où l'envoyer</b> sur <b>Autre</b> et collez une URL complète dans <b>URL du webhook</b>. Tout ce qui accepte un POST convient - un flux Node-RED, une applet IFTTT, un script sur un NAS, un point d'accès Hubitat Maker API. Cette voie enregistre l'adresse exactement comme vous l'avez saisie, donc si la destination change, vous modifiez le déclencheur.</p>
 
     <div class="section-head" style="margin-top:44px">
-      <h2>Ce qui est réellement envoyé</h2>
+      <h2 id="what-actually-gets-sent">Ce qui est réellement envoyé</h2>
     </div>
     <p class="lead">Un petit corps JSON. La carte <b>Ce qui est envoyé</b> du même écran l'explique en langage clair pour le déclencheur choisi, vous n'avez donc jamais à deviner - et voici les noms de champs que lit votre automatisation :</p>
     <table class="t" style="margin-top:14px">
@@ -455,7 +504,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Quand un webhook n'arrive pas</h2>
+      <h2 id="when-a-webhook-does-not-arrive">Quand un webhook n'arrive pas</h2>
     </div>
     <p class="lead">Dans l'ordre où il vaut la peine de vérifier, car les deux premiers sont presque toujours la cause :</p>
     <ul class="plain">
@@ -475,9 +524,9 @@
     <div class="lockrow">
       <div>
         <div class="eyebrow">Ce qui est payant et ce qui ne l'est pas</div>
-        <h2>Domotique est le seul déverrouillage. L'assistant IA est gratuit.</h2>
-        <p>La <b>Domotique (Pro)</b> - Home Assistant, Hubitat, webhooks sortants et Multi AVR Scenes - est un déblocage unique. Tout le reste d'AVR Maestro, y compris l'assistant IA intégré à l'appareil, est inclus dans l'application.</p>
-        <p>Une <a href="/fr/guide/scenes/#multi-avr">Multi AVR Scene</a> configure deux récepteurs ou plus d'une seule touche, chacun avec sa propre scène. Les scènes d'un seul récepteur restent gratuites.</p>
+        <h2 id="home-automation-is-the-one-unlock-the-ai-assista">Domotique est le seul déverrouillage. L'assistant IA est gratuit.</h2>
+        <p>La <b>Domotique (Pro)</b> - Home Assistant, Hubitat, webhooks sortants et Scène pour plusieurs AVRs - est un déblocage unique. Tout le reste d'AVR Maestro, y compris l'assistant IA intégré à l'appareil, est inclus dans l'application.</p>
+        <p>Une <a href="/fr/guide/scenes/#multi-avr">Scène pour plusieurs AVR</a> configure deux récepteurs ou plus d'une seule touche, chacun avec sa propre scène. Les scènes d'un seul récepteur restent gratuites.</p>
         <p>Déjà acheté, sur cet appareil ou un autre avec le même compte de la boutique ? Touchez <b>Restaurer les achats</b> sous le bouton de déverrouillage.</p>
         <p>La commande vocale atteint votre récepteur <em>via</em> Domotique, par l'intermédiaire de votre hub. AVR Maestro n'a pas sa propre reconnaissance vocale.</p>
       </div>
@@ -489,22 +538,24 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Questions fréquentes</div>
-      <h2>Domotique, vos questions</h2>
+      <h2 id="home-automation-answered">Domotique, vos questions</h2>
     </div>
     <details open><summary>Mon téléphone doit-il être allumé pour que la commande vocale fonctionne ?</summary><div class="body">Non. AVR Maestro compile vos scènes en scripts Home Assistant natifs. Home Assistant parle directement au récepteur sur votre réseau local, donc votre téléphone peut être éteint, en veille ou dans un autre pays.</div></details>
     <details><summary>Quels assistants vocaux peuvent commander mon récepteur ?</summary><div class="body">Celui que vous utilisez déjà. AVR Maestro n'ajoute pas sa propre couche vocale - il publie des scripts vers Home Assistant ou Hubitat, qui sont exposés à Alexa, Google Assistant ou aux Raccourcis Siri par la box domotique en laquelle vous avez déjà confiance.</div></details>
-    <details><summary>L'assistant IA fait-il partie du déverrouillage payant ?</summary><div class="body">Non. L'assistant IA intégré à l'appareil est gratuit. La Domotique - Home Assistant, Hubitat, webhooks sortants et Multi AVR Scenes - est le seul déblocage payant d'AVR Maestro.</div></details>
+    <details><summary>L'assistant IA fait-il partie du déverrouillage payant ?</summary><div class="body">Non. L'assistant IA intégré à l'appareil est gratuit. La Domotique - Home Assistant, Hubitat, webhooks sortants et Scène pour plusieurs AVRs - est le seul déblocage payant d'AVR Maestro.</div></details>
     <details><summary>Quelque chose quitte-t-il mon réseau domestique ?</summary><div class="body">Pas pour le contrôle. L'application communique avec votre récepteur et votre hub sur votre propre réseau. Rien ne transite par un serveur MiyaraHub. Un webhook va où vous le dirigez, et c'est votre choix.</div></details>
     <details><summary>Domotique achetée sur un autre appareil, ou application réinstallée ?</summary><div class="body">Ouvrez <i>Réglages &rsaquo; Domotique (Pro)</i> et touchez <b>Restaurer les achats</b> sous le bouton de déverrouillage. Si vous avez déjà acheté le déverrouillage avec le même compte de la boutique, il revient sans repayer.</div></details>
     <details><summary>Où sont conservés mes jetons Home Assistant et Hubitat ?</summary><div class="body">Dans le stockage sécurisé de votre appareil : le Keystore sur Android et le Keychain sur iPhone, iPad et Mac, pas dans les réglages habituels de l'application. Réinitialiser les données de l'application les efface aussi, et Android ne copie pas les données de l'application dans une sauvegarde Google Drive. Si vous saisissez une adresse de hub ou de webhook qui se trouve sur internet et commence par http://, l'application vous avertit que votre jeton et vos données traverseraient internet sans chiffrement, et suggère https://. Les adresses de votre propre réseau n'affichent jamais cet avertissement.</div></details>
   </div>
 </section>
 
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">En cas de problème</p><ul><li>Pas de son ? Commencez par <a href="/fr/guide/no-sound/">Pas de son</a>.</li><li>Impossible de vous connecter ? Reprenez <a href="/fr/guide/getting-started/">Premiers pas</a> depuis le début.</li><li>Toujours bloqué ? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">Signalez un problème</a> en indiquant quel récepteur vous avez.</li></ul></aside></div></section>
+
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">La suite du guide</div>
-      <h2>Autres guides AVR Maestro</h2>
+      <h2 id="other-avr-maestro-guides">Autres guides AVR Maestro</h2>
     </div>
     <p class="lead"><a href="/fr/guide/getting-started/">Premiers pas</a> &middot; <a href="/fr/guide/receivers/">Gérer les récepteurs</a> &middot; <a href="/fr/guide/navigation/">Naviguer dans l'application</a> &middot; <a href="/fr/guide/search/">Recherche</a> &middot; <a href="/fr/guide/home/">Écran d'accueil</a> &middot; <a href="/fr/guide/volume/">Contrôles de volume</a> &middot; <a href="/fr/guide/remote/">Télécommande</a> &middot; <a href="/fr/guide/multi-zone/">Zones</a> &middot; <a href="/fr/guide/now-playing/">Lecture en cours</a> &middot; <a href="/fr/guide/radio/">Radio (FM/AM)</a> &middot; <a href="/fr/guide/scenes/">Scènes</a> &middot; <a href="/fr/guide/sound/">Son</a> &middot; <a href="/fr/guide/graphic-eq/">Égaliseur graphique</a> &middot; <a href="/fr/guide/speakers/">Enceintes</a> &middot; <a href="/fr/guide/locked-controls/">Pourquoi un contrôle est verrouillé</a> &middot; <a href="/fr/guide/settings/">Réglages</a> &middot; <a href="/fr/guide/widgets/">Widgets</a> &middot; <a href="/fr/guide/custom-icons/">Icônes personnalisées</a> &middot; <a href="/fr/guide/on-screen-display/">Affichage à l'écran</a> &middot; <a href="/fr/guide/languages/">Langues</a> &middot; <a href="/fr/guide/assistant/">L'assistant</a> &middot; <a href="/fr/guide/home-assistant-dashboard/">Tableau de bord Home Assistant</a> &middot; <a href="/fr/guide/backup/">Sauvegarde et restauration</a> &middot; <a href="/fr/guide/glossary/">Glossaire</a></p>
   </div>
@@ -524,13 +575,18 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">Dernière mise à jour <time datetime="2026-11-16">16 novembre 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
     <div class="flinks">
       <a href="/fr/">Accueil</a> <a href="/fr/guide/">Guide de l'utilisateur</a> <a href="/fr/guide/home-assistant-troubleshooting/">Dépannage de Home Assistant</a> &middot; <a href="/fr/guide/getting-started/">Premiers pas</a> <a href="/fr/receivers/">Récepteurs</a> <a href="/fr/audyssey-dirac-control/">Audyssey &amp; Dirac</a> <a href="/fr/audyssey-vs-dirac/">Audyssey vs Dirac</a> <a href="/fr/best-denon-marantz-app/">Pourquoi changer</a> <a href="/fr/help/">Aide</a> <a href="https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro&amp;referrer=utm_source%3Davrmaestro.com%26utm_medium%3Dguide-home-automation">Google Play</a> <a href="https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597">App Store</a> <a href="https://apps.microsoft.com/detail/9P4M7W4J5106">Microsoft Store</a> <a href="https://discord.gg/UmVtxE5fXN">Discord</a> <a href="https://www.facebook.com/groups/avrmaestro">Facebook</a> <a href="https://miyarahub.com">MiyaraHub</a> <a href="https://www.miyarahub.com/privacy.html">Politique de confidentialité</a> <a href="https://www.miyarahub.com/terms.html">Conditions d'utilisation</a>
     </div>
-    <p class="legal">AVR Maestro est une application indépendante de MiyaraHub Technologies LLC, non affiliée à Denon, Marantz, Sound United, Masimo Corporation ni à aucune autre société citée sur cette page, et non approuvée par elles. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant et Siri sont des marques de leurs détenteurs respectifs, utilisées ici à des seules fins d'identification.</p>
+    <p class="legal">AVR Maestro est une application indépendante de MiyaraHub Technologies LLC et n'est ni affiliée à ni approuvée par Denon, Marantz, Sound United (une société HARMAN), Samsung Electronics ou toute autre société citée sur cette page. Denon, Marantz, HEOS, Home Assistant, Hubitat, Audyssey, Dirac Live, Alexa, Google Assistant et Siri sont des marques de leurs propriétaires respectifs, citées ici uniquement pour identification.</p>
   </div>
 </footer>
 

@@ -113,7 +113,9 @@
         "height": 2048
       },
       "sameAs": [
-        "https://github.com/MiyaraHub"
+        "https://github.com/MiyaraHub",
+        "https://discord.gg/UmVtxE5fXN",
+        "https://www.facebook.com/groups/avrmaestro"
       ]
     },
     {
@@ -126,6 +128,39 @@
         "@id": "https://avrmaestro.com/#organization"
       },
       "inLanguage": "hi"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://avrmaestro.com/#app",
+      "name": "AVR Maestro",
+      "url": "https://avrmaestro.com/",
+      "operatingSystem": "Android, iOS, macOS, Windows",
+      "applicationCategory": "MultimediaApplication",
+      "author": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://avrmaestro.com/#organization"
+      },
+      "image": "https://avrmaestro.com/assets/avr-maestro-icon.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://avrmaestro.com/"
+      },
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "installUrl": [
+        "https://play.google.com/store/apps/details?id=com.miyarahub.avr_maestro",
+        "https://apps.apple.com/us/app/avr-maestro-for-denon-marantz/id6762881597",
+        "https://apps.microsoft.com/detail/9P4M7W4J5106"
+      ],
+      "softwareRequirements": "A network-enabled Denon or Marantz AV receiver on the same local network, with Network Control enabled on the receiver"
     },
     {
       "@type": "TechArticle",
@@ -188,7 +223,7 @@
       "name": "क्या मेरी entity ID इस गाइड में दी गई ID से मेल खाएँगी?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "शुरुआत और अंत का पैटर्न मेल खाएगा, बीच का हिस्सा नहीं। AVR Maestro अपनी स्क्रिप्ट के नाम रिसीवर के MAC पते पर रखता है, ताकि नाम बदलने पर वही स्क्रिप्ट अपडेट हो, नई कॉपी न बने। आपकी ID कुछ ऐसी दिखेगी: script.avr_maestro_ फिर आपके अपने बारह अक्षर, फिर कंट्रोल का नाम। अपनी सूची देखने के लिए Home Assistant में Developer Tools, फिर States खोलें और avr_maestro से फ़िल्टर करें।"
+        "text": "पैटर्न रहेगा, बीच का हिस्सा नहीं। AVR Maestro अपनी स्क्रिप्ट के नाम आपके रिसीवर के मॉडल पर रखता है, इसलिए नाम बदलने पर वही स्क्रिप्ट अपडेट होती है, नई कॉपी नहीं बनती। आपकी स्क्रिप्ट का नाम script.avrm_ के बाद आपके मॉडल का लोअरकेस नाम (Cinema 30 के लिए cinema30), फिर कंट्रोल का नाम होगा। Home Assistant में Developer Tools और फिर States खोलें और अपनी सूची देखने के लिए avrm_ से फ़िल्टर करें।"
       }
     }
   ]
@@ -255,6 +290,8 @@
   </div>
 </div>
 
+<section class="otp"><div class="wrap"><nav class="on-this-page" aria-label="इस पेज पर"><p class="otp-title">इस पेज पर</p><ol><li><a href="#before-you-start">शुरू करने से पहले</a></li><li><a href="#install-four-cards-from-hacs">HACS से चार कार्ड इंस्टॉल करें</a></li><li><a href="#find-your-two-entity-ids">अपनी दो entity ID ढूँढें</a></li><li><a href="#create-the-view">व्यू बनाएँ</a></li><li><a href="#add-a-control">एक कंट्रोल जोड़ें</a></li><li><a href="#make-it-light-up-when-it-is-the-live-one">जो चालू है, उसे जलता हुआ दिखाएँ</a></li><li><a href="#give-each-section-a-live-header">हर सेक्शन को लाइव हेडर दें</a></li><li><a href="#show-volume-in-db">वॉल्यूम dB में दिखाएँ</a></li><li><a href="#add-your-scenes">अपने सीन जोड़ें</a></li><li><a href="#add-history">हिस्ट्री जोड़ें</a></li><li><a href="#or-take-the-whole-thing">या पूरा तैयार ले लें</a></li><li><a href="#if-a-tile-never-lights-up">अगर कोई टाइल कभी नहीं जलती</a></li><li><a href="#other-things-worth-knowing">जानने लायक अन्य बातें</a></li><li><a href="#the-dashboard-answered">डैशबोर्ड, सवाल-जवाब</a></li></ol></nav></div></section>
+
 <section>
   <div class="wrap">
     <figure class="hero-shot">
@@ -268,7 +305,7 @@
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>शुरू करने से पहले</h2>
+      <h2 id="before-you-start">शुरू करने से पहले</h2>
     </div>
     <ul class="plain">
       <li><b>AVR Maestro, Home Assistant से लिंक हो चुका है और सिंक हो गया है।</b> इसके बारे में <a href="/hi/guide/home-automation/">सेटअप गाइड</a> में बताया गया है। इसके ऊपर कुछ भी बनाने से पहले आपको अपने कंट्रोल Home Assistant में दिखाई देने चाहिए।</li>
@@ -290,7 +327,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 1</div>
-      <h2>HACS से चार कार्ड इंस्टॉल करें</h2>
+      <h2 id="install-four-cards-from-hacs">HACS से चार कार्ड इंस्टॉल करें</h2>
     </div>
     <p class="lead">चारों डिफ़ॉल्ट HACS स्टोर में उपलब्ध हैं। Home Assistant में: <b>HACS &rsaquo; Frontend &rsaquo; Explore &amp; Download Repositories</b>, नाम खोजें, Download करें, फिर अपना ब्राउज़र रीलोड करें।</p>
     <table class="t">
@@ -310,15 +347,15 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 2</div>
-      <h2>अपनी दो entity ID ढूँढें</h2>
+      <h2 id="find-your-two-entity-ids">अपनी दो entity ID ढूँढें</h2>
     </div>
     <p class="lead">इस पेज के हर स्निपेट में दो प्लेसहोल्डर इस्तेमाल हुए हैं। अपनी ID एक बार ढूँढ लें, बाकी सब कॉपी और पेस्ट है।</p>
     <ul class="plain">
       <li><b><code>media_player.your_receiver</code></b> &rarr; सेटिंग्स &rsaquo; डिवाइस &amp; सेवाएं &rsaquo; आपका रिसीवर &rsaquo; मीडिया प्लेयर एंटिटी। कुछ इस तरह: <code>media_player.marantz_cinema_30</code>।</li>
-      <li><b><code>script.avr_maestro_MAC_...</code></b> &rarr; डेवलपर टूल्स &rsaquo; स्टेट्स, और एंटिटी फ़िल्टर में <code>avr_maestro</code> लिखें। आपकी पूरी कंट्रोल सूची दिख जाएगी।</li>
+      <li><b><code>script.avrm_MODEL_...</code></b> &rarr; डेवलपर टूल्स &rsaquo; स्टेट्स, और एंटिटी फ़िल्टर में <code>avrm_</code> लिखें। आपकी पूरी कंट्रोल सूची दिख जाएगी।</li>
     </ul>
-    <p class="lead">हर स्क्रिप्ट ID का बीच का हिस्सा आपके रिसीवर का MAC पता है: बारह छोटे अक्षर, जो सब पर एक जैसे होते हैं। इसे एक बार कॉपी कर लें। इस पेज पर जहाँ भी <code>MAC</code> लिखा है, वहाँ अपना डालें।</p>
-    <div class="note"><b>जिन पर <code>unavailable</code> लिखा हो, उन्हें अनदेखा करें।</b> पुराने बिल्ड स्क्रिप्ट का नाम MAC की जगह रिसीवर के नाम पर रखते थे। अगर आपने तब सिंक किया था, तो वे पुरानी स्क्रिप्ट अब भी सूची में दिखती हैं और बेकार हैं। चालू स्क्रिप्ट वही हैं जिनके नाम MAC पर हैं।</div>
+    <p class="lead">हर स्क्रिप्ट ID का बीच का हिस्सा आपके रिसीवर का मॉडल लोअरकेस में होता है, ज़्यादा से ज़्यादा बारह अक्षर (Cinema 30 के लिए <code>cinema30</code>), और यह सभी में एक जैसा रहता है। इसे एक बार कॉपी करें। इस पेज पर जहां भी <code>MODEL</code> लिखा है, वहां अपना डालें।</p>
+    <div class="note"><b>जिन पर <code>unavailable</code> लिखा है, उन्हें अनदेखा करें।</b> पुराने बिल्ड स्क्रिप्ट के नाम <code>avr_maestro_</code> से शुरू करके उसके बाद रिसीवर का नाम या MAC रखते थे। अगर आपने तब सिंक किया था, तो वे पुरानी स्क्रिप्ट अब भी सूची में दिख सकती हैं। चालू स्क्रिप्ट <code>avrm_</code> से शुरू होती हैं।</div>
   </div>
 </section>
 
@@ -326,7 +363,7 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 3</div>
-      <h2>व्यू बनाएँ</h2>
+      <h2 id="create-the-view">व्यू बनाएँ</h2>
     </div>
     <ol class="plain">
       <li><b>1.</b> Settings &rsaquo; Dashboards &rsaquo; Add Dashboard &rsaquo; New dashboard from scratch। नाम जो चाहें रखें।</li>
@@ -348,7 +385,7 @@ dense_section_placement: true</pre>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 4</div>
-      <h2>एक कंट्रोल जोड़ें</h2>
+      <h2 id="add-a-control">एक कंट्रोल जोड़ें</h2>
     </div>
     <p class="lead">बोर्ड की सबसे सरल चीज़ से शुरू करें, ताकि कुछ भी जटिल बनाने से पहले पक्का हो जाए कि आपकी entity ID सही हैं। एक सेक्शन जोड़ें, एक कार्ड जोड़ें, Edit in YAML दबाएँ और पेस्ट करें:</p>
 <pre class="code">type: button
@@ -358,7 +395,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_mode_pure_direct</pre>
+    entity_id: script.avrm_MODEL_mode_pure_direct</pre>
     <p class="capt">सामान्य Home Assistant। HACS की ज़रूरत नहीं।</p>
     <p class="lead">इसे दबाएँ। अगर रिसीवर में बदलाव होता है, तो आपकी ID सही हैं और नीचे का सब कुछ चलेगा। कुछ न हो तो चरण 2 पर लौटें।</p>
   </div>
@@ -368,12 +405,12 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 5</div>
-      <h2>जो चालू है, उसे जलता हुआ दिखाएँ</h2>
+      <h2 id="make-it-light-up-when-it-is-the-live-one">जो चालू है, उसे जलता हुआ दिखाएँ</h2>
     </div>
     <p class="lead">यह वह पैटर्न है जिसे सीखना सार्थक है, और बोर्ड की हर सोर्स और सराउंड टाइल इसी की कॉपी है। कार्ड एक स्क्रिप्ट भेजता है और रिसीवर entity से अपना रंग तय करता है, इसलिए जिस इनपुट पर आप सचमुच हैं वह जलता है और बाकी नहीं।</p>
     <figure><img alt="सोर्स ग्रिड, जिसमें Nvidia Shield नारंगी रंग में जल रहा है और बाकी बारह इनपुट बुझे हुए हैं" srcset="/screenshots/ha-dashboard-sources-656.webp 656w, /screenshots/ha-dashboard-sources.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-sources.webp" width="1312" height="342" loading="lazy" decoding="async" /><figcaption>एक टाइल जलती हुई, बारह बुझी हुई</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_input_cd
+entity: script.avrm_MODEL_input_cd
 icon: mdi:disc
 primary: CD
 icon_color: >-
@@ -385,7 +422,7 @@ tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_input_cd
+    entity_id: script.avrm_MODEL_input_cd
 card_mod:
   style: |
     ha-card {
@@ -412,7 +449,7 @@ card_mod:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 6</div>
-      <h2>हर सेक्शन को लाइव हेडर दें</h2>
+      <h2 id="give-each-section-a-live-header">हर सेक्शन को लाइव हेडर दें</h2>
     </div>
     <p class="lead">सादा शीर्षक बेकार जगह घेरता है। उसके नीचे लाइव वैल्यू रखें और "Sources" बन जाता है "Sources / Now on Nvidia Shield"।</p>
 <pre class="code">type: custom:button-card
@@ -447,7 +484,7 @@ styles:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 7</div>
-      <h2>वॉल्यूम dB में दिखाएँ</h2>
+      <h2 id="show-volume-in-db">वॉल्यूम dB में दिखाएँ</h2>
     </div>
     <p class="lead">Home Assistant वॉल्यूम को भिन्न के रूप में बताता है। रिसीवर को "0.67" पर कोई सेट नहीं करता। गणित की एक पंक्ति इसे ठीक कर देती है और पूरा सेक्शन रिसीवर जैसा पढ़ा जाने लगता है।</p>
     <figure><img alt="वॉल्यूम सेक्शन: एक स्लाइडर, ऊपर, नीचे, म्यूट और चार dB प्रीसेट" srcset="/screenshots/ha-dashboard-volume-656.webp 656w, /screenshots/ha-dashboard-volume.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-volume.webp" width="1312" height="420" loading="lazy" decoding="async" /><figcaption>Night, Dialog, Movie और Loud, हर एक पर वह dB लिखा है जो वह सेट करता है</figcaption></figure>
@@ -489,25 +526,25 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 8</div>
-      <h2>अपने सीन जोड़ें</h2>
+      <h2 id="add-your-scenes">अपने सीन जोड़ें</h2>
     </div>
     <p class="lead">नाम टाइप करने के बजाय स्क्रिप्ट से पढ़ें, और AVR Maestro में किसी सीन का नाम बदलते ही टाइल का नाम भी बदल जाएगा, डैशबोर्ड में कुछ बदले बिना।</p>
     <figure><img alt="चार सीन टाइल, हर एक पर वे सेटिंग लिखी हैं जो वह सीन बहाल करता है" src="/screenshots/ha-dashboard-scenes.webp" width="424" height="369" loading="lazy" decoding="async" /><figcaption>हर टाइल बताती है कि उसका सीन असल में क्या बहाल करता है</figcaption></figure>
 <pre class="code">type: custom:mushroom-template-card
-entity: script.avr_maestro_MAC_scene_1234567890123
+entity: script.avrm_MODEL_scene_1234567890123
 icon: mdi:theater
 primary: >-
-  {{ state_attr('script.avr_maestro_MAC_scene_1234567890123','friendly_name')
+  {{ state_attr('script.avrm_MODEL_scene_1234567890123','friendly_name')
      | replace('AVR Maestro - ', '') | replace(' (Your Receiver)', '') }}
 secondary: >-
-  {% set t = states.script['avr_maestro_MAC_scene_1234567890123'].attributes.last_triggered %}
+  {% set t = states.script['avrm_MODEL_scene_1234567890123'].attributes.last_triggered %}
   {{ 'recalled ' ~ relative_time(t) ~ ' ago' if t else 'not run yet' }}
 multiline_secondary: true
 tap_action:
   action: perform-action
   perform_action: script.turn_on
   target:
-    entity_id: script.avr_maestro_MAC_scene_1234567890123</pre>
+    entity_id: script.avrm_MODEL_scene_1234567890123</pre>
     <p class="capt">दोनों replace() कॉल फ़्रेंडली नेम से प्रीफ़िक्स और रिसीवर का नाम हटा देते हैं।</p>
     <p class="lead">दूसरी पंक्ति के लिए एक मिनट और लगाना फ़ायदे का सौदा है। रात 11 बजे फ़िल्मी-से नामों वाले बटनों की दीवार कुछ नहीं बताती; हर बटन क्या बहाल करता है यह बताने वाली एक पंक्ति बता देती है कि कौन सा दबाना है।</p>
   </div>
@@ -517,7 +554,7 @@ tap_action:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 9</div>
-      <h2>हिस्ट्री जोड़ें</h2>
+      <h2 id="add-history">हिस्ट्री जोड़ें</h2>
     </div>
     <p class="lead">रिसीवर की media player entity को Home Assistant किसी भी दूसरी entity की तरह रिकॉर्ड करता है, इसलिए आपको सुनने का इतिहास मुफ़्त में मिल जाता है। नीचे सब कुछ उसी एक entity से आता है: कोई अतिरिक्त सेंसर नहीं, कोई helper नहीं, पहले से कुछ कॉन्फ़िगर नहीं करना।</p>
     <figure><img alt="पाँच हिस्ट्री ग्राफ़: पावर और गतिविधि, dB में मास्टर वॉल्यूम, दिन के हिसाब से वॉल्यूम, इस्तेमाल हुआ सोर्स और सराउंड मोड" srcset="/screenshots/ha-dashboard-history-656.webp 656w, /screenshots/ha-dashboard-history.webp 1312w" sizes="(max-width: 700px) 70vw, 300px" src="/screenshots/ha-dashboard-history.webp" width="1312" height="1533" loading="lazy" decoding="async" /><figcaption>पाँच ग्राफ़, एक entity, सात दिन</figcaption></figure>
@@ -638,12 +675,12 @@ apex_config:
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">चरण 10</div>
-      <h2>या पूरा तैयार ले लें</h2>
+      <h2 id="or-take-the-whole-thing">या पूरा तैयार ले लें</h2>
     </div>
     <p class="lead">पूरा व्यू, हर सेक्शन और हर कार्ड, entity ID की जगह प्लेसहोल्डर के साथ।</p>
     <ol class="plain">
       <li><b>1.</b> <a href="/guide/home-assistant-dashboard/avr-maestro-dashboard.yaml" download>व्यू YAML डाउनलोड करें</a>।</li>
-      <li><b>2.</b> इसे किसी भी टेक्स्ट एडिटर में खोलें और दो स्ट्रिंग जहाँ-जहाँ आएँ वहाँ बदल दें: <code>YOUR_RECEIVER</code> की जगह अपनी media player entity का नाम, और <code>YOURMAC</code> की जगह चरण 2 से अपने रिसीवर के बारह अक्षर।</li>
+      <li><b>2.</b> इसे किसी भी टेक्स्ट एडिटर में खोलें और जहां भी दो स्ट्रिंग दिखें, उन्हें बदल दें: <code>YOUR_RECEIVER</code> की जगह अपने मीडिया प्लेयर एंटिटी का नाम, और <code>YOURMODEL</code> की जगह चरण 2 से अपने रिसीवर का मॉडल।</li>
       <li><b>3.</b> Home Assistant में अपना डैशबोर्ड खोलें, पेंसिल आइकन, तीन-बिंदु मेन्यू, <b>Raw configuration editor</b>, और इसे एक व्यू के रूप में पेस्ट कर दें।</li>
     </ol>
     <div class="note"><b>आपकी सीन ID मेल नहीं खाएँगी।</b> सीन स्क्रिप्ट के नाम इस आधार पर रखे जाते हैं कि सीन कब बनाया गया था, इसलिए फ़ाइल के चारों सीन आपके सिस्टम पर मौजूद नहीं हैं: वे कार्ड दिखेंगे पर कुछ नहीं करेंगे। उनकी entity ID की जगह चरण 2 से अपनी ID डालें, या Scenes सेक्शन हटाकर उसे चरण 8 से दोबारा बनाएँ।</div>
@@ -654,7 +691,7 @@ apex_config:
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>अगर कोई टाइल कभी नहीं जलती</h2>
+      <h2 id="if-a-tile-never-lights-up">अगर कोई टाइल कभी नहीं जलती</h2>
     </div>
     <p class="lead">यह मान लेने से पहले कि आपने गलत बनाया है: उनमें से कुछ जल ही नहीं सकतीं, और यह जानना काम का है कि कौन सी।</p>
     <p class="lead">कोई टाइल अपनी स्थिति तभी दिखा सकती है जब Home Assistant उसे पढ़ सके, और वह आपके रिसीवर को दो जगहों से पढ़ता है। Denon AVR इंटीग्रेशन बुनियादी जानकारी media player entity पर प्रकाशित करता है। बाकी AVR Maestro प्रकाशित करता है: वह एक <b>Status Bridge</b> सेंसर, <code>sensor.avr_maestro_your_receiver</code>, बनाता है और जो रीडिंग उसके पास पहले से हैं उन्हें एट्रिब्यूट के रूप में उस पर लिख देता है।</p>
@@ -684,7 +721,7 @@ secondary: >-
 <section>
   <div class="wrap">
     <div class="section-head">
-      <h2>जानने लायक अन्य बातें</h2>
+      <h2 id="other-things-worth-knowing">जानने लायक अन्य बातें</h2>
     </div>
     <ul class="plain">
       <li><b>टाइलें अपेक्षित चौड़ाई की एक-तिहाई आती हैं।</b> 3 कॉलम में फैले सेक्शन में भीतरी ग्रिड 12 नहीं, <b>36</b> कॉलम का होता है। चार टाइल एक पंक्ति में चाहिए तो <code>grid_options: {columns: 9}</code> सेट करें। छह के लिए, 6।</li>
@@ -702,20 +739,22 @@ secondary: >-
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">आम सवाल</div>
-      <h2>डैशबोर्ड, सवाल-जवाब</h2>
+      <h2 id="the-dashboard-answered">डैशबोर्ड, सवाल-जवाब</h2>
     </div>
     <details open><summary>क्या इसे बनाने के लिए मुझे HACS के कस्टम कार्ड चाहिए?</summary><div class="body">इसे चलाने के लिए नहीं। इस पेज का हर कंट्रोल एक सादे Home Assistant बटन कार्ड से चलता है। Mushroom, button-card, card-mod और apexcharts-card ही उसे वैसा रूप देते हैं जैसा स्क्रीनशॉट में दिखता है, और नीचे हर सेक्शन बताता है कि वह कौन-सा इस्तेमाल करता है और उसके बिना आप क्या खोते हैं।</div></details>
     <details><summary>कुछ बटन क्यों जलते हैं और कुछ नहीं?</summary><div class="body">जब Home Assistant आपके रिसीवर से संबंधित स्थिति पढ़ सकता है, तब बटन जलता है। सोर्स, सराउंड मोड, वॉल्यूम और म्यूट रिसीवर की अपनी media player entity से आते हैं, इसलिए वे हाइलाइट होते हैं। Audyssey कर्व, Dirac स्लॉट, डिमर, ईको मोड और स्पीकर प्रीसेट Denon इंटीग्रेशन प्रकाशित नहीं करता, इसलिए Home Assistant को पता ही नहीं चल पाता कि कौन सा सक्रिय है और बटन तब तक बुझे रहते हैं जब तक आप कोई दबा न दें।</div></details>
     <details><summary>क्या मैं प्रतिशत की जगह असली dB वॉल्यूम दिखा सकता हूँ?</summary><div class="body">हाँ। Home Assistant, volume_level को रिसीवर के मास्टर वॉल्यूम में 100 का भाग देकर प्रकाशित करता है, और Denon व Marantz रिसीवरों पर MV 80 ही 0 dB का संदर्भ बिंदु है। यानी dB = volume_level गुणा 100, घटा 80। 0.67 का volume_level मास्टर वॉल्यूम 67 है, जो -13.0 dB होता है।</div></details>
-    <details><summary>क्या मेरी entity ID इस गाइड में दी गई ID से मेल खाएँगी?</summary><div class="body">शुरुआत और अंत का पैटर्न मेल खाएगा, बीच का हिस्सा नहीं। AVR Maestro अपनी स्क्रिप्ट के नाम रिसीवर के MAC पते पर रखता है, ताकि नाम बदलने पर वही स्क्रिप्ट अपडेट हो, नई कॉपी न बने। आपकी ID कुछ ऐसी दिखेगी: script.avr_maestro_ फिर आपके अपने बारह अक्षर, फिर कंट्रोल का नाम। अपनी सूची देखने के लिए Home Assistant में Developer Tools, फिर States खोलें और avr_maestro से फ़िल्टर करें।</div></details>
+    <details><summary>क्या मेरी entity ID इस गाइड में दी गई ID से मेल खाएँगी?</summary><div class="body">पैटर्न रहेगा, बीच का हिस्सा नहीं। AVR Maestro अपनी स्क्रिप्ट के नाम आपके रिसीवर के मॉडल पर रखता है, इसलिए नाम बदलने पर वही स्क्रिप्ट अपडेट होती है, नई कॉपी नहीं बनती। आपकी स्क्रिप्ट का नाम script.avrm_ के बाद आपके मॉडल का लोअरकेस नाम (Cinema 30 के लिए cinema30), फिर कंट्रोल का नाम होगा। Home Assistant में Developer Tools और फिर States खोलें और अपनी सूची देखने के लिए avrm_ से फ़िल्टर करें।</div></details>
   </div>
 </section>
+
+<section><div class="wrap"><aside class="if-it-fails"><p class="iif-title">अगर यह काम न करे</p><ul><li>आवाज़ नहीं आ रही? <a href="/hi/guide/no-sound/">आवाज़ नहीं</a> से शुरू करें।</li><li>कनेक्ट नहीं हो रहा? <a href="/hi/guide/getting-started/">शुरू करें</a> को फिर से देखें।</li><li>फिर भी समस्या है? <a href="https://github.com/MiyaraHub/avrmaestro-public/issues/new/choose">समस्या रिपोर्ट करें</a> और बताएं कि आपके पास कौन सा रिसीवर है।</li></ul></aside></div></section>
 
 <section>
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">गाइड के और हिस्से</div>
-      <h2>AVR Maestro की अन्य गाइड</h2>
+      <h2 id="other-avr-maestro-guides">AVR Maestro की अन्य गाइड</h2>
     </div>
     <p class="lead"><a href="/hi/guide/getting-started/">शुरुआत करें</a> &middot; <a href="/hi/guide/receivers/">रिसीवर प्रबंधित करें</a> &middot; <a href="/hi/guide/navigation/">ऐप में नेविगेशन</a> &middot; <a href="/hi/guide/search/">खोज</a> &middot; <a href="/hi/guide/home/">होम स्क्रीन</a> &middot; <a href="/hi/guide/volume/">वॉल्यूम नियंत्रण</a> &middot; <a href="/hi/guide/remote/">रिमोट</a> &middot; <a href="/hi/guide/multi-zone/">ज़ोन</a> &middot; <a href="/hi/guide/now-playing/">अभी चल रहा</a> &middot; <a href="/hi/guide/radio/">रेडियो (FM/AM)</a> &middot; <a href="/hi/guide/scenes/">सीन</a> &middot; <a href="/hi/guide/sound/">साउंड</a> &middot; <a href="/hi/guide/graphic-eq/">Graphic EQ</a> &middot; <a href="/hi/guide/speakers/">स्पीकर</a> &middot; <a href="/hi/guide/locked-controls/">कंट्रोल लॉक क्यों है</a> &middot; <a href="/hi/guide/settings/">सेटिंग्स</a> &middot; <a href="/hi/guide/widgets/">विजेट</a> &middot; <a href="/hi/guide/custom-icons/">कस्टम आइकन</a> &middot; <a href="/hi/guide/on-screen-display/">ऑन-स्क्रीन डिस्प्ले</a> &middot; <a href="/hi/guide/languages/">भाषाएं</a> &middot; <a href="/hi/guide/assistant/">असिस्टेंट</a> &middot; <a href="/hi/guide/home-automation/">होम ऑटोमेशन</a> &middot; <a href="/hi/guide/backup/">बैकअप और रीस्टोर</a> &middot; <a href="/hi/guide/glossary/">शब्दावली</a></p>
   </div>
@@ -735,6 +774,11 @@ secondary: >-
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <p style="font-size:.85rem;opacity:.8">अंतिम अपडेट: <time datetime="2026-10-01">1 अक्टूबर 2026</time></p>
+  </div>
+</section>
 </main>
 <footer>
   <div class="wrap">
@@ -756,7 +800,7 @@ secondary: >-
       <a href="https://www.miyarahub.com/privacy.html">गोपनीयता नीति</a>
       <a href="https://www.miyarahub.com/terms.html">उपयोग की शर्तें</a>
     </div>
-    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC का बनाया एक स्वतंत्र ऐप है और Denon, Marantz, Sound United, Masimo Corporation या इस पेज पर नामित किसी भी अन्य कंपनी से संबद्ध या उनके द्वारा समर्थित नहीं है। Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey और Nvidia Shield अपने-अपने स्वामियों के ट्रेडमार्क हैं, जिनका उपयोग यहां केवल पहचान के लिए किया गया है।</p>
+    <p class="legal">AVR Maestro, MiyaraHub Technologies LLC का एक स्वतंत्र ऐप है और इसका Denon, Marantz, Sound United (एक HARMAN कंपनी), Samsung Electronics या इस पृष्ठ पर नामित किसी अन्य कंपनी से कोई संबंध नहीं है, और न ही इनमें से किसी का इसे समर्थन प्राप्त है। Denon, Marantz, HEOS, Home Assistant, Mushroom, HACS, Audyssey और Nvidia Shield अपने-अपने स्वामियों के ट्रेडमार्क या प्रोजेक्ट हैं और यहाँ केवल पहचान के लिए उपयोग किए गए हैं।</p>
   </div>
 </footer>
 
